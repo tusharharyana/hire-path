@@ -32,9 +32,9 @@ export default function TopicPage() {
         {/* Breadcrumb + header */}
         <div className="mb-6 flex items-center gap-3">
           <Link
-            href="/subjects"
+            href={`/subjects/${subjectId}`}
             className="text-muted-foreground hover:text-foreground"
-            aria-label="Back to Subjects"
+            aria-label="Back to Subject"
           >
             <ArrowLeft className="h-5 w-5" aria-hidden="true" />
           </Link>

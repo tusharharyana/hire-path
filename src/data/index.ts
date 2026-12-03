@@ -33,18 +33,20 @@ export function getQuestion(questionId: string) {
 export function getTopicResources(topicId: string) {
   const topic = getTopic(topicId);
   if (!topic) return [];
-  return topic.resourceIds
-    .map((rid) => resources[rid]?.find((r) => r.id === rid))
-    .filter(Boolean);
+  const topicResources = resources[topicId];
+  if (!topicResources) return [];
+  return topicResources.filter((r) => topic.resourceIds.includes(r.id));
 }
 
 // Helper: all resources flat list
 export function getAllResources() {
   const all: { id: string; title: string; website: string; url: string; description: string; type: import("@/types").ResourceType; difficulty: import("@/types").ResourceDifficulty; verified: boolean }[] = [];
   for (const topic of topics) {
-    for (const rid of topic.resourceIds) {
-      const res = resources[rid]?.find((r) => r.id === rid);
-      if (res) all.push(res);
+    const topicResources = resources[topic.id];
+    if (topicResources) {
+      for (const res of topicResources) {
+        if (topic.resourceIds.includes(res.id)) all.push(res);
+      }
     }
   }
   return all;

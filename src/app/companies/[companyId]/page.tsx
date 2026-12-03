@@ -2,9 +2,9 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Building2, ExternalLink, CheckCircle2, Code } from "lucide-react";
+import { ArrowLeft, Building2, ExternalLink, CheckCircle2 } from "lucide-react";
 import { companies, companyById, getCompaniesForSubject } from "@/data/index";
-import { topics } from "@/data/index";
+import { topics, getTopicResources } from "@/data/index";
 import type { Topic } from "@/types";
 
 export default function CompanyDetailPage() {
@@ -23,15 +23,17 @@ export default function CompanyDetailPage() {
     );
   }
 
+  // Get topics related to this company
+  const companyTopics = topics.filter((topic) =>
+    company.askedTopics.some((ct) => topic.name.toLowerCase().includes(ct.toLowerCase()))
+  );
+
   // Get questions related to topics asked by this company
-  const companyQuestions = topics
-    .map((topic) => {
-      const companyTopics = company.askedTopics.some((ct) =>
-        topic.name.toLowerCase().includes(ct.toLowerCase())
-      );
-      return companyTopics ? topic : null;
-    })
-    .filter((t): t is Topic => Boolean(t));
+  const companyQuestions = companyTopics.map((topic) => topic);
+
+  const companyResources = companyTopics.flatMap((topic) =>
+    getTopicResources(topic.id).filter((r): r is NonNullable<typeof r> => Boolean(r))
+  );
 
   return (
     <div className="p-4 md:p-6">
@@ -74,13 +76,13 @@ export default function CompanyDetailPage() {
         </div>
 
         {/* Asked Topics */}
-        <div className="mb-8">
+        <div className="mb-6">
           <h2 className="text-lg font-medium mb-4">Topics Asked</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
             {company.askedTopics.map((topic, i) => (
               <div
                 key={i}
-                className="p-3 rounded bg-muted text-sm text-muted-foreground flex items-center justify-between"
+                className="p-2 rounded bg-muted text-sm text-muted-foreground flex items-center justify-between"
               >
                 <span>{topic}</span>
               </div>
@@ -89,23 +91,26 @@ export default function CompanyDetailPage() {
         </div>
 
         {/* Company-specific Questions */}
-        <div className="mb-8">
-          <h2 className="text-lg font-medium mb-4">Related Practice Questions</h2>
+        <div className="mb-6">
+          <h2 className="text-lg font-medium mb-4">Practice Questions</h2>
           {companyQuestions.length === 0 ? (
             <p className="text-muted-foreground">
               No company-specific questions available yet.
             </p>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {companyQuestions.map((topic) => (
-                <div key={topic.id} className="p-4 rounded border border-border bg-card">
+                <div
+                  key={topic.id}
+                  className="p-3 rounded bg-muted hover:bg-primary/5 transition-colors"
+                >
                   <div className="flex items-start gap-2">
-                    <Code className="h-4 w-4 text-primary flex-shrink-0" aria-hidden="true" />
-                    <div className="min-w-0">
-                      <div className="text-xs font-medium text-muted-foreground mb-1">
+                    <CheckCircle2 className="h-3 w-3 text-primary flex-shrink-0" aria-hidden="true" />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-medium text-primary mb-1">
                         {topic.name}
                       </div>
-                      <p className="text-xs line-clamp-2">{topic.description}</p>
+                      <p className="text-xs line-clamp-3">{topic.description}</p>
                     </div>
                   </div>
                 </div>
@@ -114,13 +119,59 @@ export default function CompanyDetailPage() {
           )}
         </div>
 
-        {/* Student Feedback */}
+        {/* Learning Resources */}
+        <div className="mb-6">
+          <h2 className="text-lg font-medium mb-3">Learning Resources</h2>
+          {companyResources.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {companyResources.map((r) => (
+                <a
+                  key={r.id}
+                  href={r.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 rounded bg-muted hover:border-primary transition-colors block"
+                >
+                  <div className="flex items-start gap-2">
+                    <ExternalLink className="h-3 w-3 text-primary flex-shrink-0" aria-hidden="true" />
+                    <div>
+                      <div className="text-sm font-medium truncate">{r.title}</div>
+                      <div className="text-xs text-muted-foreground">{r.website}</div>
+                      <div className="text-xs text-muted-foreground line-clamp-1">{r.description}</div>
+                    </div>
+                  </div>
+                  </a>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              No learning resources available yet.
+            </p>
+          )}
+        </div>
+
+        {/* Company Feedback */}
         {company.struggle && (
-          <div className="mb-8 p-4 rounded bg-destructive/5 border border-destructive/10">
+          <div className="mb-6 p-4 rounded bg-destructive/5 border border-destructive/10">
             <h2 className="text-lg font-medium mb-3">Student Feedback</h2>
             <p className="text-sm text-destructive/80">{company.struggle}</p>
           </div>
         )}
+
+        {/* Related Topics */}
+        <div className="mb-6">
+          <h2 className="text-lg font-medium mb-3">Related Topics</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            {company.askedTopics.map((topic, i) => (
+              <div
+                key={i}
+                className="p-2 rounded bg-muted text-sm text-muted-foreground flex items-center justify-between"
+              >
+                <span>{topic}</span>
+              </div>
+            ))}
+          </div>
+        </div>
 
         {/* Back button */}
         <div className="mt-8">
