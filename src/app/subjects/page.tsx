@@ -1,21 +1,39 @@
 "use client";
 
 import Link from "next/link";
-import { useState, KeyboardEvent } from "react";
-import { Search, LayoutDashboard, ArrowLeft } from "lucide-react";
+import { useState } from "react";
 import { subjects, subjectById, topics } from "@/data/index";
 import type { Topic } from "@/types";
+import { PageHeader } from "@/components/design/PageHeader";
+import { SearchInput } from "@/components/design/SearchInput";
+import { FilterSelect } from "@/components/design/FilterSelect";
+import { DifficultyBadge } from "@/components/design/badges";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
+import { BookOpen, ExternalLink, ChevronRight } from "lucide-react";
+
+interface SubjectCardProps {
+  subject: {
+    id: string;
+    name: string;
+    shortName: string;
+    color: string;
+    description: string;
+    topicIds: string[];
+  };
+  topicCount: number;
+  completedCount: number;
+  onClick: () => void;
+}
 
 export default function SubjectsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedSubjectId, setSelectedSubjectId] = useState<string | null>(null);
-  const [filterType, setFilterType] = useState<"all" | "dsa" | "dbms" | "sd" | "fs" | "oscn" | "cloud" | "ai">("all");
 
   const filteredSubjects = subjects.filter((subject) => {
     const matchesSearch =
       subject.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       subject.shortName.toLowerCase().includes(searchQuery.toLowerCase());
-    if (filterType !== "all") return matchesSearch && subject.id === filterType;
     return matchesSearch;
   });
 
@@ -27,48 +45,58 @@ export default function SubjectsPage() {
   };
 
   return (
-    <main className="flex-1 bg-background min-h-screen py-4 md:py-6">
-      <div className="max-w-7xl mx-auto">
-
-        {/* Header */}
-        <div className="mb-6 flex items-center gap-2">
-          <div className="w-8 h-8 rounded bg-primary text-white flex items-center justify-center">
-            <LayoutDashboard className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <div>
-            <h1 className="text-2xl font-bold">Subjects</h1>
-            <p className="text-muted-foreground text-sm">7 technical domains</p>
-          </div>
-        </div>
+    <main className="flex-1 min-h-0">
+      <div className="page-container">
+        <PageHeader
+          title="Subjects"
+          description={
+            <>
+              Choose a domain to explore its topics, learning resources, and practice questions.
+            </>
+          }
+          action={
+            <Link
+              href="/roadmap"
+              className="inline-flex items-center gap-1.5 rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent"
+            >
+              Go to Roadmap
+            </Link>
+          }
+        />
 
         {/* Search */}
-        <div className="relative mb-6">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-          <input
-            type="text"
+        <div className="mb-6 w-full max-w-md">
+          <SearchInput
             placeholder="Search subjects or topics..."
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-8 pr-4 py-2 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-primary text-sm"
+            onChange={setSearchQuery}
           />
         </div>
 
-        {/* Subject Cards Grid */}
+        {/* Subject cards grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredSubjects.map((subject) => (
-            <SubjectCard key={subject.id} subject={subject} onClick={() => setSelectedSubjectId(subject.id)} />
-          ))}
+          {filteredSubjects.map((subject) => {
+            const subjectTopics = getSubjectTopics(subject.id);
+            return (
+              <SubjectCard
+                key={subject.id}
+                subject={subject}
+                topicCount={subjectTopics.length}
+                completedCount={0}
+                onClick={() => setSelectedSubjectId(subject.id)}
+              />
+            );
+          })}
+          {filteredSubjects.length === 0 && (
+            <div className="col-span-3 p-12 text-center text-muted-foreground">
+              <p>No subjects match your search.</p>
+            </div>
+          )}
         </div>
 
+        {/* Inline subject detail */}
         {selectedSubjectId ? (
-          <div className="mt-8 bg-card p-6 rounded-lg border border-border shadow-sm">
-            <button
-              onClick={() => setSelectedSubjectId(null)}
-              className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              Back to Subjects
-            </button>
+          <div className="mt-8 bg-card rounded-xl border border-border shadow-sm">
             <SubjectDetail subjectId={selectedSubjectId} getSubjectTopics={getSubjectTopics} />
           </div>
         ) : null}
@@ -77,31 +105,57 @@ export default function SubjectsPage() {
   );
 }
 
-/* ----- Components ----- */
+function SubjectCard({
+  subject,
+  topicCount,
+  onClick,
+}: SubjectCardProps) {
+  const colorMap: Record<string, string> = {
+    "bg-blue-500": "bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400",
+    "bg-emerald-500": "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400",
+    "bg-violet-500": "bg-violet-100 text-violet-600 dark:bg-violet-900/30 dark:text-violet-400",
+    "bg-amber-500": "bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400",
+    "bg-rose-500": "bg-rose-100 text-rose-600 dark:bg-rose-900/30 dark:text-rose-400",
+    "bg-sky-500": "bg-sky-100 text-sky-600 dark:bg-sky-900/30 dark:text-sky-400",
+    "bg-pink-500": "bg-pink-100 text-pink-600 dark:bg-pink-900/30 dark:text-pink-400",
+  };
 
-function SubjectCard({ subject, onClick }: { subject: { id: string; name: string; shortName: string; color: string; description: string }; onClick: () => void }) {
   return (
-    <div
-      className={`group p-4 rounded-lg border border-border bg-card hover:border-primary transition-all cursor-pointer`}
+    <Link
+      href={`/subjects/${subject.id}`}
+      className={cn(
+        "group rounded-xl border border-border bg-card p-5 card-hover flex flex-col",
+        "flex items-center gap-3 cursor-pointer",
+      )}
       onClick={onClick}
       role="button"
       tabIndex={0}
-      onKeyDown={(e: KeyboardEvent) => {
-        if (e.key === "Enter") onClick();
-      }}
     >
-      <div className="flex items-start gap-3">
-        <div className="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-medium text-white border border-white/30"
-             style={{ backgroundColor: getSubjectColor(subject.color) }}>
-          {subject.shortName}
+      <div className="flex items-center justify-between w-full">
+        <div className="flex items-center gap-3">
+          <div
+            className="h-10 w-10 rounded-lg flex items-center justify-center font-bold text-sm shadow-sm"
+            style={{ backgroundColor: getSubjectColor(subject.color) }}
+          >
+            {subject.shortName}
+          </div>
+          <div className="min-w-0">
+            <h3 className="font-semibold leading-tight">{subject.name}</h3>
+            <p className="text-[11px] text-muted-foreground leading-none">
+              {subject.shortName}
+            </p>
+          </div>
         </div>
-        <div>
-          <h3 className="font-medium">{subject.name}</h3>
-          <p className="text-xs text-muted-foreground">{subject.shortName}</p>
-          <p className="text-sm text-muted-foreground line-clamp-2 mt-1">{subject.description}</p>
-        </div>
+        <span className={cn("inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-medium", colorMap[subject.color])}>
+          {topicCount} topics
+        </span>
       </div>
-    </div>
+      <p className="mt-2 text-xs text-muted-foreground line-clamp-2">{subject.description}</p>
+      <div className="mt-auto pt-3 flex items-center gap-2 text-xs font-medium text-muted-foreground">
+        <span>Explore topics</span>
+        <ChevronRight className="h-3 w-3 opacity-50 group-hover:opacity-100 transition-opacity" />
+      </div>
+    </Link>
   );
 }
 
@@ -113,61 +167,72 @@ function SubjectDetail({ subjectId, getSubjectTopics }: { subjectId: string; get
 
   return (
     <div>
-      <h2 className="text-xl font-bold mb-4">{subject.name}</h2>
-      <p className="text-muted-foreground mb-6">{subject.description}</p>
+      <div className="flex items-start gap-3 mb-6">
+        <div className="flex-shrink-0 h-12 w-12 rounded-xl flex items-center justify-center text-white shadow-lg">
+          {subject.shortName}
+        </div>
+        <div className="flex-1 min-w-0">
+          <Link
+            href="/subjects"
+            className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-primary transition-colors mb-1"
+          >
+            <span aria-hidden="true">←</span>
+            Back to Subjects
+          </Link>
+          <h2 className="text-2xl font-bold tracking-tight">{subject.name}</h2>
+          <p className="text-muted-foreground text-sm mt-1">{subject.description}</p>
+          <div className="mt-3 flex items-center gap-1.5">
+            <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+              {subjectTopics.length} topics
+            </span>
+          </div>
+        </div>
+      </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse border border-border">
-          <thead>
-            <tr className="bg-muted border-b border-border">
-              <th className="p-3 text-left text-xs font-medium text-muted-foreground">Topic</th>
-              <th className="p-3 text-left text-xs font-medium text-muted-foreground">Description</th>
-              <th className="p-3 text-left text-xs font-medium text-muted-foreground text-center">Questions</th>
-              <th className="p-3 text-left text-xs font-medium text-muted-foreground text-center">Difficulty</th>
-              <th className="p-3 text-left text-xs font-medium text-muted-foreground text-center">Action</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border">
-            {subjectTopics.map((topic) => (
-              <tr key={topic.id} className="hover:bg-muted/50 transition-colors">
-                <td className="p-3 text-sm font-medium">{topic.name}</td>
-                <td className="p-3 text-sm text-muted-foreground line-clamp-2">{topic.description}</td>
-                <td className="p-3 text-sm text-center">{topic.questionIds.length}</td>
-                <td className="p-3 text-sm text-center">
-                  <Badge difficulty={topic.difficulty || "Medium"} />
-                </td>
-                <td className="p-3 text-sm text-center">
-                  <Link
-                    href={`/subjects/${subject.id}/${topic.id}`}
-                    className="text-xs text-primary underline hover:text-primary/80"
-                  >
-                    View Topic
-                  </Link>
-                </td>
-              </tr>
-            ))}
-            {subjectTopics.length === 0 && (
-              <tr>
-                <td colSpan={5} className="p-4 text-center text-muted-foreground text-sm">No topics found for this subject</td>
-              </tr>
-            )}
-          </tbody>
-        </table>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {subjectTopics.map((topic) => (
+          <TopicCard key={topic.id} topic={topic} subjectId={subject.id} />
+        ))}
+        {subjectTopics.length === 0 && (
+          <div className="col-span-3 p-12 text-center text-muted-foreground">
+            <p>No topics found for this subject.</p>
+          </div>
+        )}
       </div>
     </div>
   );
 }
 
-function Badge({ difficulty }: { difficulty: string }) {
-  const bgColors: Record<string, string> = {
-    Easy: "bg-green-100 text-green-800",
-    Medium: "bg-yellow-100 text-yellow-800",
-    Hard: "bg-red-100 text-red-800",
-  };
+function TopicCard({ topic, subjectId }: { topic: Topic; subjectId: string }) {
+  const topicResources = topic.resourceIds.length;
   return (
-    <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${bgColors[difficulty] || bgColors["Medium"]}`}>
-      {difficulty}
-    </span>
+    <Card className="p-4 card-hover">
+      <div className="flex items-start justify-between mb-3">
+        <h3 className="font-semibold leading-snug">{topic.name}</h3>
+        <DifficultyBadge difficulty={topic.difficulty || "Medium"} />
+      </div>
+      <p className="text-xs text-muted-foreground line-clamp-2 mb-3">{topic.description}</p>
+      <div className="flex items-center justify-between gap-2 mt-auto pt-3">
+        <div className="flex items-center gap-3 text-[10px] font-medium text-muted-foreground">
+          <span className="flex items-center gap-1">
+            <BookOpen className="h-3 w-3" aria-hidden="true" />
+            {topic.concepts.length} concepts
+          </span>
+          {topicResources > 0 && (
+            <span className="flex items-center gap-1">
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              {topicResources} resources
+            </span>
+          )}
+        </div>
+        <Link
+          href={`/subjects/${subjectId}/${topic.id}`}
+          className="inline-flex items-center gap-1 text-xs font-medium text-primary underline-offset-4 hover:underline transition-colors"
+        >
+          View topic <span className="hidden sm:inline">→</span>
+        </Link>
+      </div>
+    </Card>
   );
 }
 
@@ -187,3 +252,5 @@ function getSubjectColor(color: string): string {
   };
   return mapping[color] || "#6b7280";
 }
+
+export {};

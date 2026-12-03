@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import MainLayout from "@/components/layout/layout";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -14,8 +15,23 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HirePath",
-  description: "HirePath - Placement preparation platform for CSE/IT students",
+  metadataBase: new URL("https://hirepath.example.com"),
+  title: {
+    default: "HirePath",
+    template: "%s | HirePath",
+  },
+  description:
+    "HirePath - Premium placement preparation platform for CSE/IT students. Master subjects, track progress, and practice interview questions.",
+  openGraph: {
+    title: "HirePath — Placement Preparation Platform",
+    description: "Prepare for technical interviews and assessments across all domains.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "HirePath — Placement Preparation Platform",
+    description: "Prepare for technical interviews and assessments across all domains.",
+  },
 };
 
 export default function RootLayout({
@@ -26,8 +42,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </head>
       <body className="min-h-full flex flex-col">
         <MainLayout>{children}</MainLayout>
       </body>

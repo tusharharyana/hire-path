@@ -1,8 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { Search, LayoutDashboard, Heart, Menu, Trash } from "lucide-react";
+import { Search } from "lucide-react";
 import { feedback } from "@/data/index";
+import { PageHeader } from "@/components/design/PageHeader";
+import { SearchInput } from "@/components/design/SearchInput";
+import { FilterSelect } from "@/components/design/FilterSelect";
+import { Card } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 export default function FeedbackPage() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -33,148 +39,120 @@ export default function FeedbackPage() {
       .filter((c): c is string => typeof c === "string" && c !== undefined),
   ];
 
+  const categoryLabels: Record<string, string> = {
+    experience: "Experience",
+    struggle: "Struggled",
+    request: "Requested",
+    tip: "Tip",
+  };
+
   return (
-    <main className="p-4 md:p-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-6 flex items-center gap-2">
-          <div className="w-8 h-8 rounded bg-primary text-white flex items-center justify-center">
-            <Heart className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <div>
-            <h1 className="text-2xl font-bold">Student Feedback &amp; Experiences</h1>
-            <p className="text-muted-foreground text-sm">Insights from placement drives</p>
-          </div>
-        </div>
+    <main className="flex-1 min-h-0">
+      <div className="page-container">
+        <PageHeader
+          title="Student Feedback &amp; Experiences"
+          description="Insights from placement drives — what students found difficult, what worked, and what to prepare for."
+          action={
+            <Link
+              href="/subjects"
+              className="inline-flex items-center gap-1.5 rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent"
+            >
+              Browse subjects
+            </Link>
+          }
+        />
+
+        {/* About */}
+        <Card className="p-4 mb-6 rounded-xl border-primary/20 bg-primary/5">
+          <h3 className="text-sm font-medium mb-1">About Student Feedback</h3>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            Insights from placement drives: what students found difficult, which questions were asked, and what to prepare for. Helps prioritize weak spots and understand real interview expectations.
+          </p>
+        </Card>
 
         {/* Filters */}
         <div className="flex flex-wrap gap-2 mb-6">
-          <input
-            type="text"
+          <SearchInput
             placeholder="Search feedback..."
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-4 pr-10 py-2 rounded-lg border border-border text-sm focus:outline-none focus:ring-2 focus:ring-primary w-64"
+            onChange={(v) => setSearchQuery(v)}
           />
-          <select
+          <FilterSelect
+            label="Company"
             value={filterCompany}
-            onChange={(e) => setFilterCompany(e.target.value)}
-            className="py-2 px-3 rounded-lg border border-border text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-          >
-            <option value="all">All Companies</option>
-            {companies.map((c) => (
-              <option key={c} value={c}>{c}</option>
-            ))}
-          </select>
-          <select
+            onChange={(v) => setFilterCompany(v)}
+            options={[
+              { value: "all", label: "All Companies" },
+              ...companies.map((c) => ({ value: c, label: c })),
+            ]}
+          />
+          <FilterSelect
+            label="Category"
             value={filterCategory}
-            onChange={(e) => setFilterCategory(e.target.value)}
-            className="py-2 px-3 rounded-lg border border-border text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-          >
-            <option value="all">All Categories</option>
-            <option value="experience">Experience</option>
-            <option value="struggle">Struggled</option>
-            <option value="request">Requested</option>
-            <option value="tip">Tip</option>
-          </select>
+            onChange={(v) => setFilterCategory(v)}
+            options={[
+              { value: "all", label: "All Categories" },
+              { value: "experience", label: "Experience" },
+              { value: "struggle", label: "Struggled" },
+              { value: "request", label: "Requested" },
+              { value: "tip", label: "Tip" },
+            ]}
+          />
           <label className="flex items-center gap-2 text-sm cursor-pointer">
             <input
               type="checkbox"
               checked={showOnlyUnreviewed}
               onChange={(e) => setShowOnlyUnreviewed(e.target.checked)}
-              className="rounded border-border text-primary focus:ring-primary"
+              className="rounded border-input text-primary focus:ring-ring"
             />
             Only unverreviewed
           </label>
         </div>
 
-        {/* Feedback Items */}
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse border border-border">
-            <thead>
-              <tr className="bg-muted border-b border-border">
-                <th className="p-3 text-left text-xs font-medium text-muted-foreground">Company</th>
-                <th className="p-3 text-left text-xs font-medium text-muted-foreground">Feedback</th>
-                <th className="p-3 text-left text-xs font-medium text-muted-foreground">Category</th>
-                <th className="p-3 text-left text-xs font-medium text-muted-foreground w-24"></th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {filteredFeedback.length === 0 ? (
-                <tr>
-                  <td colSpan={4} className="p-8 text-center text-muted-foreground">
-                    No feedback matches your filters.
-                  </td>
-                </tr>
-              ) : (
-                filteredFeedback.map((item) => (
-                  <FeedbackRow key={item.id} item={item} />
-                ))
-              )}
-            </tbody>
-          </table>
+        {/* Feedback list */}
+        <div className="space-y-3">
+          {filteredFeedback.length === 0 ? (
+            <div className="p-12 text-center text-muted-foreground">
+              <p>No feedback matches your filters.</p>
+            </div>
+          ) : (
+            filteredFeedback.map((item) => (
+              <FeedbackCard key={item.id} item={item} categoryLabels={categoryLabels} />
+            ))
+          )}
         </div>
       </div>
     </main>
   );
 }
 
-/* ----- Components ----- */
-
-function FeedbackRow({ item }: { item: { id: string; company?: string; text: string; category: string } }) {
+function FeedbackCard({
+  item,
+  categoryLabels,
+}: {
+  item: { id: string; company?: string; text: string; category: string };
+  categoryLabels: Record<string, string>;
+}) {
   const categoryStyles: Record<string, string> = {
-    experience: "bg-primary/5 text-primary",
-    struggle: "bg-destructive/5 text-destructive",
-    request: "bg-accent/5 text-accent",
-    tip: "bg-success/5 text-success",
+    experience: "bg-primary/10 text-primary",
+    struggle: "bg-destructive/10 text-destructive",
+    request: "bg-accent/10 text-accent-foreground",
+    tip: "bg-success/10 text-success",
   };
 
   return (
-    <tr className="hover:bg-muted/50 transition-colors">
-      <td className="p-3 font-medium">{item.company || "Anonymous"}</td>
-      <td className="p-3 line-clamp-2">{item.text}</td>
-      <td className="p-3">
-        <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${categoryStyles[item.category] || categoryStyles.experience}`}>
-          {item.category}
-        </span>
-      </td>
-      <td className="p-3 text-right">
-        <button
-          className="text-xs text-primary underline hover:text-primary/80"
-          aria-label="Edit feedback"
-        >
-          Edit
-        </button>
-        <button
-          className="text-xs text-destructive underline hover:text-destructive/80 ml-2"
-          aria-label="Delete feedback"
-        >
-          Delete
-        </button>
-      </td>
-    </tr>
-  );
-}
-
-function SelectFilter({
-  label,
-  value,
-  onChange,
-  options,
-}: {
-  label: string;
-  value: string;
-  onChange: (v: string) => void;
-  options: Array<{ value: string; label: string }>;
-}) {
-  return (
-    <select
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className="py-2 px-3 rounded-lg border border-border text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-    >
-      {options.map((opt) => (
-        <option key={opt.value} value={opt.value}>{opt.label}</option>
-      ))}
-    </select>
+    <Card className="p-4 card-hover">
+      <div className="flex items-start justify-between gap-3 mb-2">
+        <div className="flex items-center gap-2">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-muted text-muted-foreground">
+            {item.company || "Anonymous"}
+          </span>
+          <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium ${categoryStyles[item.category] ?? categoryStyles.experience}`}>
+            {categoryLabels[item.category] ?? item.category}
+          </span>
+        </div>
+      </div>
+      <p className="text-sm text-muted-foreground leading-relaxed">{item.text}</p>
+    </Card>
   );
 }

@@ -1,20 +1,27 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpAZ, CheckCircle2 } from "lucide-react";
 import { useProgress } from "@/hooks/use-progress";
 import { roadmap, topics } from "@/data/index";
+import { PageHeader } from "@/components/design/PageHeader";
+import { StatCard } from "@/components/design/StatCard";
+import { Progress } from "@/components/ui/progress";
+import { Card } from "@/components/ui/card";
+import { CheckCircle2 } from "lucide-react";
+
+type PhaseId = "beginner" | "intermediate" | "advanced";
 
 export default function RoadmapPage() {
   const progress = useProgress();
-  const [activePhase, setActivePhase] = useState<"beginner" | "intermediate" | "advanced" | "all">("all");
+  const [activePhase, setActivePhase] = useState<PhaseId | "all">("all");
 
   const phases = roadmap.filter((p) => activePhase === "all" ? true : p.id === activePhase);
 
   const allTopicIds = new Set(roadmap.flatMap((p) => p.topicIds));
-  const overallProgress = progress.getProgressPercentage(allTopicIds.size);
+  const totalProgress = progress.getProgressPercentage(allTopicIds.size);
+  const completedCount = progress.getCompletedCount();
 
-  // Phase filter options
   const phaseOptions = [
     { id: "beginner", label: "Beginner" },
     { id: "intermediate", label: "Intermediate" },
@@ -23,52 +30,76 @@ export default function RoadmapPage() {
   ] as const;
 
   return (
-    <main className="p-4 md:p-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-6 flex items-center gap-2">
-          <div className="w-8 h-8 rounded bg-primary text-white flex items-center justify-center">
-            <ArrowUpAZ className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <div>
-            <h1 className="text-2xl font-bold">Preparation Roadmap</h1>
-            <p className="text-muted-foreground text-sm">Suggested order of study (not an official sequence from the PDF)</p>
-          </div>
-        </div>
-
-        <div className="mb-6 p-4 rounded-lg border border-border bg-card">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-sm font-medium">Overall Progress</span>
-            <span className="text-sm font-medium">{overallProgress}%</span>
-          </div>
-          <div className="w-full bg-muted rounded-full h-2">
-            <div
-              className="bg-primary h-2 rounded-full transition-all duration-300"
-              style={{ width: `${overallProgress}%` }}
-            />
-          </div>
-          <div className="mt-2 flex justify-between text-xs text-muted-foreground">
-            <span>Beginner</span>
-            <span>Intermediate</span>
-            <span>Advanced</span>
-          </div>
-        </div>
-
-        <div className="flex gap-2 mb-6">
-          {phaseOptions.map(({ id, label }) => (
-            <button
-              key={id}
-              onClick={() => setActivePhase(id)}
-              className={`px-4 py-2 rounded-lg border text-sm font-medium transition-colors ${
-                activePhase === id
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-background text-muted-foreground hover:bg-muted"
-              }`}
+    <main className="flex-1 min-h-0">
+      <div className="page-container">
+        <PageHeader
+          title="Preparation Roadmap"
+          description="Suggested order of study (not an official sequence from the PDF)."
+          action={
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent"
             >
-              {label}
-            </button>
-          ))}
+              Dashboard
+            </Link>
+          }
+        />
+
+        {/* Stats row */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <StatCard
+            label="Overall Progress"
+            value={`${Math.round(totalProgress)}%`}
+            hint={`${completedCount.topics} of ${allTopicIds.size} roadmap topics completed`}
+          />
+          <StatCard
+            label="Solved Questions"
+            value={completedCount.questions}
+            hint="Questions marked as solved"
+          />
+          <div className="rounded-xl border bg-card p-5 flex flex-col justify-center">
+            <p className="text-sm text-muted-foreground">Phase Progress</p>
+            <div className="mt-2 flex gap-1.5">
+              {phaseOptions.map(({ id, label }) => (
+                <button
+                  key={id}
+                  onClick={() => setActivePhase(id as PhaseId)}
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                    activePhase === id
+                      ? "border border-primary text-primary"
+                      : "border border-border bg-background text-muted-foreground hover:bg-muted"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="rounded-xl border bg-card p-5 flex flex-col justify-center">
+            <p className="text-sm text-muted-foreground">Per-phase completion</p>
+            <div className="mt-2 space-y-1.5">
+              {phases.map((phase) => {
+                const phaseTopics = phase.topicIds
+                  .map((tid) => topics.find((t) => t.id === tid))
+                  .filter((t): t is typeof topics[number] => Boolean(t));
+                const completed = phaseTopics.filter((t) => progress.topicStatus[t.id] === "completed").length;
+                const total = phaseTopics.length;
+                const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+                return (
+                  <div key={phase.id} className="flex items-center gap-2 text-xs">
+                    <span className="w-20 truncate text-muted-foreground">{phase.name.replace(" (", "").replace(")", "")}</span>
+                    <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
+                      <div className="h-full bg-primary rounded-full" style={{ width: `${pct}%` }} />
+                    </div>
+                    <span className="w-10 text-right text-muted-foreground">{pct}%</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
+        {/* Phase cards */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {phases.map((phase) => (
             <PhaseCard key={phase.id} phase={phase} progress={progress} />
@@ -88,64 +119,66 @@ function PhaseCard({
 }) {
   const phaseTopics = phase.topicIds
     .map((tid) => topics.find((t) => t.id === tid))
-    .filter((t): t is NonNullable<typeof t> => Boolean(t));
+    .filter((t): t is typeof topics[number] => Boolean(t));
   const completedCount = phase.topicIds.filter((tid) => progress.topicStatus[tid] === "completed").length;
   const phaseProgress = phase.topicIds.length ? Math.round((completedCount / phase.topicIds.length) * 100) : 0;
-
-  const handleMarkComplete = () => {
-    // Mark all topics in this phase as completed
-    for (const topicId of phase.topicIds) {
-      progress.markTopicCompleted(topicId);
-    }
-  };
-
-  const handleMarkIncomplete = () => {
-    // Reset all topics in this phase to not-started
-    for (const topicId of phase.topicIds) {
-      progress.toggleTopic(topicId);
-    }
-  };
-
   const allComplete = completedCount === phase.topicIds.length && phase.topicIds.length > 0;
 
   return (
-    <div className="p-6 rounded-lg border border-border bg-card flex flex-col">
+    <Card className="p-6 border-hover flex flex-col h-full">
+      <div className="flex items-center justify-between mb-3">
+        <h3 className="text-lg font-bold">{phase.name}</h3>
+        <span className="text-sm font-medium">{phaseProgress}%</span>
+      </div>
+      <p className="text-sm text-muted-foreground mb-4 line-clamp-2">{phase.description}</p>
+
       <div className="mb-4">
-        <div className="flex items-center justify-between mb-2">
-          <h3 className="text-lg font-bold">{phase.name}</h3>
-          <span className="text-xs font-medium">{phaseProgress}%</span>
+        <div className="flex items-center justify-between mb-1 text-xs">
+          <span className="text-muted-foreground">{phaseProgress}% complete</span>
+          <span className="text-muted-foreground">{completedCount}/{phase.topicIds.length}</span>
         </div>
-        <p className="text-sm text-muted-foreground">{phase.description}</p>
+        <Progress value={phaseProgress} className="h-2" />
       </div>
 
-      <div className="mb-4 flex-1 overflow-y-auto max-h-80">
-        <ul className="space-y-2">
-          {phaseTopics.map((topic) => {
-            const isCompleted = progress.topicStatus[topic.id] === "completed";
-            return (
-              <li key={topic.id} className="flex items-start gap-2 text-sm">
-                {isCompleted && (
-                  <CheckCircle2 className="h-4 w-4 text-green-500 flex-shrink-0" aria-hidden="true" />
-                )}
-                <span className={`text-sm ${isCompleted ? "line-through text-muted-foreground" : "text-foreground"}`}>{topic.name}</span>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      <ul className="space-y-2 flex-1">
+        {phaseTopics.map((topic) => {
+          const isCompleted = progress.topicStatus[topic.id] === "completed";
+          return (
+            <li key={topic.id} className="flex items-start gap-2 text-sm">
+              {isCompleted && (
+                <CheckCircle2 className="h-4 w-4 text-green-500 flex-shrink-0" aria-hidden="true" />
+              )}
+              <span className={`text-sm ${isCompleted ? "line-through text-muted-foreground" : "text-foreground"}`}>{topic.name}</span>
+            </li>
+          );
+        })}
+      </ul>
 
       <div className="mt-auto pt-4 border-t border-border">
-        <button
-          onClick={allComplete ? handleMarkIncomplete : handleMarkComplete}
-          className={`w-full py-2 rounded-lg border text-sm font-medium transition-colors ${
-            allComplete
-              ? "border-destructive text-destructive hover:bg-destructive hover:text-white"
-              : "border-primary text-primary hover:bg-primary hover:text-primary-foreground"
-          }`}
-        >
-          {allComplete ? "Mark Phase Incomplete" : "Mark Phase Complete"}
-        </button>
+        {allComplete ? (
+          <button
+            onClick={() => {
+              for (const topicId of phase.topicIds) {
+                progress.toggleTopic(topicId);
+              }
+            }}
+            className="w-full py-2 rounded-lg border border-destructive text-destructive text-sm font-medium transition-colors hover:bg-destructive hover:text-white"
+          >
+            Mark Phase Incomplete
+          </button>
+        ) : (
+          <button
+            onClick={() => {
+              for (const topicId of phase.topicIds) {
+                progress.markTopicCompleted(topicId);
+              }
+            }}
+            className="w-full py-2 rounded-lg border border-primary text-primary text-sm font-medium transition-colors hover:bg-primary hover:text-primary-foreground"
+          >
+            Mark Phase Complete
+          </button>
+        )}
       </div>
-    </div>
+    </Card>
   );
 }
