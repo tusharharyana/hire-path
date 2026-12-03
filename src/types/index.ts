@@ -4,6 +4,16 @@ export type QuestionType = "mcq" | "coding" | "output" | "short-answer" | "conce
 export type ResourceType = "Article" | "Video" | "Interactive Tutorial" | "Practice";
 export type FeedbackCategory = "struggle" | "strength" | "request" | "experience" | "tip";
 
+export interface Company {
+  id: string;
+  name: string;
+  description: string;
+  askedInSubjects: string[];
+  askedTopics: string[];
+  feedbackType: string;
+  struggle?: string;
+}
+
 export interface Subject {
   id: string;
   name: string;

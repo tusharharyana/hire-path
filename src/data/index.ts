@@ -4,6 +4,7 @@ import { questions } from "./questions";
 import { feedback } from "./feedback";
 import { resources } from "./resources";
 import { roadmap } from "./roadmap";
+import { companies, companyById, getCompaniesForSubject, getCompaniesForTopic, getCompaniesWithFeedback } from "./companies";
 
 export { subjects, subjectById };
 export { topics };
@@ -11,6 +12,7 @@ export { questions };
 export { feedback };
 export { resources };
 export { roadmap };
+export { companies, companyById, getCompaniesForSubject, getCompaniesForTopic, getCompaniesWithFeedback };
 
 // Helper: get topic by id
 export function getTopic(topicId: string) {

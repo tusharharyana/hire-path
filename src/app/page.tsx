@@ -7,6 +7,7 @@ import {
   ArrowUpAZ,
   Menu,
   Search,
+  ExternalLink,
 } from "lucide-react";
 import React from "react";
 
@@ -162,6 +163,18 @@ export default function Dashboard() {
               <div>
                 <h4 className="font-medium">Resources</h4>
                 <p className="text-xs text-muted-foreground">Verified learning links</p>
+              </div>
+            </div>
+          </Link>
+          <Link
+            href="/companies"
+            className="group p-4 rounded-lg border border-border bg-card hover:border-primary transition-colors"
+          >
+            <div className="flex items-start gap-3">
+              <ExternalLink className="h-6 w-6 text-primary flex-shrink-0 mt-1" aria-hidden="true" />
+              <div>
+                <h4 className="font-medium">Companies</h4>
+                <p className="text-xs text-muted-foreground">Company asked topics</p>
               </div>
             </div>
           </Link>

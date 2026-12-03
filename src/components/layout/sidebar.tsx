@@ -4,6 +4,8 @@ import {
   Grid3X3,
   ArrowUpAZ,
   X,
+  Building2,
+  ExternalLink,
 } from "lucide-react";
 
 interface SidebarProps {
@@ -15,6 +17,7 @@ const menuItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/subjects", label: "Subjects", icon: Grid3X3 },
   { href: "/roadmap", label: "Roadmap", icon: ArrowUpAZ },
+  { href: "/companies", label: "Companies", icon: ExternalLink },
 ];
 
 export function Sidebar({ isMobile = false, onNavigate }: SidebarProps) {
