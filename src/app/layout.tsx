@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Placement Preparation",
-  description: "Placement preparation platform for CSE/IT students",
+  title: "HirePath",
+  description: "HirePath - Placement preparation platform for CSE/IT students",
 };
 
 export default function RootLayout({

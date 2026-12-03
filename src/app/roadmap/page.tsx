@@ -92,6 +92,22 @@ function PhaseCard({
   const completedCount = phase.topicIds.filter((tid) => progress.topicStatus[tid] === "completed").length;
   const phaseProgress = phase.topicIds.length ? Math.round((completedCount / phase.topicIds.length) * 100) : 0;
 
+  const handleMarkComplete = () => {
+    // Mark all topics in this phase as completed
+    for (const topicId of phase.topicIds) {
+      progress.markTopicCompleted(topicId);
+    }
+  };
+
+  const handleMarkIncomplete = () => {
+    // Reset all topics in this phase to not-started
+    for (const topicId of phase.topicIds) {
+      progress.toggleTopic(topicId);
+    }
+  };
+
+  const allComplete = completedCount === phase.topicIds.length && phase.topicIds.length > 0;
+
   return (
     <div className="p-6 rounded-lg border border-border bg-card flex flex-col">
       <div className="mb-4">
@@ -119,8 +135,15 @@ function PhaseCard({
       </div>
 
       <div className="mt-auto pt-4 border-t border-border">
-        <button className="w-full py-2 rounded-lg border border-primary text-primary text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors">
-          Mark Phase Complete
+        <button
+          onClick={allComplete ? handleMarkIncomplete : handleMarkComplete}
+          className={`w-full py-2 rounded-lg border text-sm font-medium transition-colors ${
+            allComplete
+              ? "border-destructive text-destructive hover:bg-destructive hover:text-white"
+              : "border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+          }`}
+        >
+          {allComplete ? "Mark Phase Incomplete" : "Mark Phase Complete"}
         </button>
       </div>
     </div>

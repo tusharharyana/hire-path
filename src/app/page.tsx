@@ -58,16 +58,11 @@ export default function Dashboard() {
   const total = allTopicIds.length;
   const overallProgress = progress.getProgressPercentage(total);
 
-  const recentFeedback = [
-    { company: "Blue Yonder", text: "Asked: Sliding Window Maximum, SQL MCQs", type: "experience" },
-    { company: "KPMG India", text: "Asked: Linked list reversal, GenAI questions", type: "experience" },
-  ];
-
   return (
     <main className="flex-1 bg-background min-h-screen py-8 px-4 md:px-6">
       <div className="max-w-7xl mx-auto">
         <section className="mb-8 p-6 rounded-lg border border-border bg-card">
-          <h2 className="text-2xl font-bold mb-4">Welcome to Placement Prep</h2>
+          <h2 className="text-2xl font-bold mb-4">Welcome to HirePath</h2>
           <p className="text-muted-foreground text-lg">
             Prepare for technical interviews and assessments across 7 domains. Use the sidebar to navigate subjects, track your progress, and access practice questions.
           </p>
@@ -178,18 +173,6 @@ export default function Dashboard() {
               </div>
             </div>
           </Link>
-        </section>
-
-        <section className="mt-8 p-6 rounded-lg border border-border bg-card">
-          <h3 className="text-xl font-bold mb-4">Recent Student Experiences</h3>
-          <div className="space-y-3 text-sm">
-            {recentFeedback.map((item) => (
-              <div key={item.company} className="p-3 rounded bg-muted">
-                <p className="font-medium text-primary">{item.company}</p>
-                <p className="text-muted-foreground line-clamp-2">{item.text}</p>
-              </div>
-            ))}
-          </div>
         </section>
       </div>
     </main>

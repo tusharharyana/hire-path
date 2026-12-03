@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, KeyboardEvent } from "react";
 import { Search, LayoutDashboard, ArrowLeft } from "lucide-react";
 import { subjects, subjectById, topics } from "@/data/index";
@@ -136,7 +137,12 @@ function SubjectDetail({ subjectId, getSubjectTopics }: { subjectId: string; get
                   <Badge difficulty={topic.difficulty || "Medium"} />
                 </td>
                 <td className="p-3 text-sm text-center">
-                  <button className="text-xs text-primary underline hover:text-primary/80">View Topic</button>
+                  <Link
+                    href={`/subjects/${subject.id}/${topic.id}`}
+                    className="text-xs text-primary underline hover:text-primary/80"
+                  >
+                    View Topic
+                  </Link>
                 </td>
               </tr>
             ))}

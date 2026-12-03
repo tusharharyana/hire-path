@@ -28,7 +28,7 @@ export function useProgress(initialState?: ProgressState) {
     try {
       const stored = localStorage.getItem(storageKey);
       if (stored) return JSON.parse(stored);
-    } catch (e) {
+    } catch {
       // localStorage not available or error
     }
 
@@ -44,7 +44,7 @@ export function useProgress(initialState?: ProgressState) {
   useEffect(() => {
     try {
       localStorage.setItem(storageKey, JSON.stringify(state));
-    } catch (e) {
+    } catch {
       // Ignore localStorage errors
     }
   }, [state]);

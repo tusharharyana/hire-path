@@ -4,7 +4,6 @@ import {
   Grid3X3,
   ArrowUpAZ,
   X,
-  Building2,
   ExternalLink,
 } from "lucide-react";
 
@@ -29,7 +28,7 @@ export function Sidebar({ isMobile = false, onNavigate }: SidebarProps) {
       aria-label="Main navigation"
     >
       <div className="flex items-center justify-between p-4 border-b border-border">
-        <h2 className="text-xl font-bold">Placement Prep</h2>
+        <h2 className="text-xl font-bold">HirePath</h2>
         {isMobile && (
           <button
             onClick={onNavigate}
@@ -60,7 +59,7 @@ export function Sidebar({ isMobile = false, onNavigate }: SidebarProps) {
 
       <div className="mt-8 pt-8 border-t border-border text-center text-xs text-muted-foreground px-4">
         <p className="mb-2">Local progress is stored in your browser.</p>
-        <p className="text-xs font-medium">Placement preparation platform</p>
+        <p className="text-xs font-medium">HirePath - Placement preparation platform</p>
       </div>
     </nav>
   );

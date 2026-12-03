@@ -1,11 +1,11 @@
 "use client";
 
-import { useRouter, usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { ArrowLeft, ExternalLink, CheckCircle2 } from "lucide-react";
 import { topics, getTopicResources, subjectById } from "@/data/index";
 
 export default function TopicPage() {
-  const router = useRouter();
   const pathname = usePathname();
 
   // Extract subject and topic from pathname: /subjects/[subjectId]/[topicId]
@@ -31,13 +31,13 @@ export default function TopicPage() {
       <div className="max-w-5xl mx-auto">
         {/* Breadcrumb + header */}
         <div className="mb-6 flex items-center gap-3">
-          <button
-            onClick={() => router.push(`/subjects/${subjectId}`)}
+          <Link
+            href="/subjects"
             className="text-muted-foreground hover:text-foreground"
-            aria-label="Back"
+            aria-label="Back to Subjects"
           >
             <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-          </button>
+          </Link>
           <div>
             <span className="text-xs font-medium text-primary">{subject.shortName}</span>
             <h1 className="text-2xl font-bold">{topic.name}</h1>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Search, Building2, ExternalLink } from "lucide-react";
 import { companies } from "@/data/index";
@@ -47,7 +48,7 @@ export default function CompaniesPage() {
           <div>
             <h1 className="text-2xl font-bold">Companies</h1>
             <p className="text-muted-foreground text-sm">
-              Placement companies and their asked topics from the syllabus
+              Placement companies and their asked topics from the HirePath syllabus
             </p>
           </div>
         </div>
@@ -56,7 +57,7 @@ export default function CompaniesPage() {
         <div className="mb-6 p-4 rounded-lg border border-border bg-muted/50">
           <h3 className="text-sm font-medium mb-2">About Company Data</h3>
           <p className="text-xs text-muted-foreground">
-            Company information extracted from the placement syllabus PDF. Each company shows what topics they asked, which subjects they covered, and any student feedback about the experience. This helps target preparation to specific companies.
+            Company information extracted from the HirePath syllabus PDF. Each company shows what topics they asked, which subjects they covered, and any student feedback about the experience. This helps target preparation to specific companies.
           </p>
         </div>
 
@@ -159,58 +160,60 @@ function CompanyCard({
   };
 }) {
   return (
-    <div className="p-4 rounded-lg border border-border bg-card hover:border-primary transition-all">
-      <div className="flex items-start gap-3">
-        <div className="w-10 h-10 rounded bg-primary/10 flex items-center justify-center flex-shrink-0">
-          <Building2 className="h-5 w-5 text-primary" aria-hidden="true" />
-        </div>
-        <div className="min-w-0 flex-1">
-          <h3 className="font-medium text-sm">{company.name}</h3>
-          <p className="text-xs text-muted-foreground line-clamp-2 mt-1">{company.description}</p>
+    <Link href={`/companies/${company.id}`} className="block">
+      <div className="p-4 rounded-lg border border-border bg-card hover:border-primary transition-all">
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 rounded bg-primary/10 flex items-center justify-center flex-shrink-0">
+            <Building2 className="h-5 w-5 text-primary" aria-hidden="true" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <h3 className="font-medium text-sm">{company.name}</h3>
+            <p className="text-xs text-muted-foreground line-clamp-2 mt-1">{company.description}</p>
 
-          <div className="flex items-center gap-2 mt-2 flex-wrap">
-            {company.feedbackType === "struggle" && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-destructive/10 text-destructive">
-                Struggle
-              </span>
+            <div className="flex items-center gap-2 mt-2 flex-wrap">
+              {company.feedbackType === "struggle" && (
+                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-destructive/10 text-destructive">
+                  Struggle
+                </span>
+              )}
+              {company.feedbackType === "experience" && (
+                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-primary/10 text-primary">
+                  Experience
+                </span>
+              )}
+            </div>
+
+            {company.askedTopics.length > 0 && (
+              <div className="mt-2">
+                <p className="text-xs font-medium text-muted-foreground mb-1">Asked:</p>
+                <div className="flex flex-wrap gap-1">
+                  {company.askedTopics.slice(0, 4).map((topic, i) => (
+                    <span
+                      key={i}
+                      className="inline-flex items-center px-1.5 py-0.5 rounded text-xs bg-muted text-muted-foreground"
+                    >
+                      {topic}
+                    </span>
+                  ))}
+                  {company.askedTopics.length > 4 && (
+                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs bg-muted text-muted-foreground">
+                      +{company.askedTopics.length - 4} more
+                    </span>
+                  )}
+                </div>
+              </div>
             )}
-            {company.feedbackType === "experience" && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-primary/10 text-primary">
-                Experience
-              </span>
+
+            {company.struggle && (
+              <div className="mt-2 p-2 rounded bg-destructive/5">
+                <p className="text-xs text-destructive">
+                  <strong>Struggled:</strong> {company.struggle}
+                </p>
+              </div>
             )}
           </div>
-
-          {company.askedTopics.length > 0 && (
-            <div className="mt-2">
-              <p className="text-xs font-medium text-muted-foreground mb-1">Asked:</p>
-              <div className="flex flex-wrap gap-1">
-                {company.askedTopics.slice(0, 4).map((topic, i) => (
-                  <span
-                    key={i}
-                    className="inline-flex items-center px-1.5 py-0.5 rounded text-xs bg-muted text-muted-foreground"
-                  >
-                    {topic}
-                  </span>
-                ))}
-                {company.askedTopics.length > 4 && (
-                  <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs bg-muted text-muted-foreground">
-                    +{company.askedTopics.length - 4} more
-                  </span>
-                )}
-              </div>
-            </div>
-          )}
-
-          {company.struggle && (
-            <div className="mt-2 p-2 rounded bg-destructive/5">
-              <p className="text-xs text-destructive">
-                <strong>Struggled:</strong> {company.struggle}
-              </p>
-            </div>
-          )}
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
