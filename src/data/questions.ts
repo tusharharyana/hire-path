@@ -11,6 +11,8 @@ export const questions: Question[] = [
     text: "Given an array of integers and a window size k, find the maximum value in each sliding window of size k.",
     source: ["Blue Yonder", "GreyB"],
     needsReview: false,
+    practiceUrl: "https://leetcode.com/problems/sliding-window-maximum/",
+    practiceSite: "LeetCode",
   },
   {
     id: "q2",
@@ -22,6 +24,8 @@ export const questions: Question[] = [
     text: "Reverse a singly linked list (iterative and recursive approaches).",
     source: ["KPMG"],
     needsReview: false,
+    practiceUrl: "https://leetcode.com/problems/reverse-linked-list/",
+    practiceSite: "LeetCode",
   },
   {
     id: "q3",
@@ -33,6 +37,8 @@ export const questions: Question[] = [
     text: "Reverse a string and check whether it is a palindrome.",
     source: ["Cubastion"],
     needsReview: false,
+    practiceUrl: "https://www.google.com/search?q=site%3Ageeksforgeeks.org+reverse+string+palindrome+practice+problem",
+    practiceSite: "GeeksforGeeks search",
   },
   {
     id: "q4",
@@ -44,6 +50,8 @@ export const questions: Question[] = [
     text: "Given a binary tree, return the right view (rightmost node at each level).",
     source: ["Vehant"],
     needsReview: false,
+    practiceUrl: "https://leetcode.com/problems/binary-tree-right-side-view/",
+    practiceSite: "LeetCode",
   },
   {
     id: "q5",
@@ -55,6 +63,8 @@ export const questions: Question[] = [
     text: "Given an array of integers, count the number of pairs (i, j) such that the GCD of arr[i] and arr[j] equals a given value.",
     source: ["Vehant"],
     needsReview: false,
+    practiceUrl: "https://www.google.com/search?q=GCD+pair+counting+coding+problem+practice",
+    practiceSite: "Problem search",
   },
   {
     id: "q6",
@@ -66,6 +76,8 @@ export const questions: Question[] = [
     text: "Find the number of trailing zeros in n! and perform a bit rotation on an integer.",
     source: ["Cubastion"],
     needsReview: false,
+    practiceUrl: "https://www.google.com/search?q=trailing+zeroes+in+factorial+coding+problem+practice",
+    practiceSite: "Problem search",
   },
   {
     id: "q7",
@@ -84,6 +96,8 @@ export const questions: Question[] = [
       "Which clause sorts rows within groups?",
     ],
     answer: "Which clause filters rows after grouping?",
+    practiceUrl: "https://www.google.com/search?q=GeeksforGeeks+SQL+MCQ+practice+questions",
+    practiceSite: "GeeksforGeeks search",
   },
   {
     id: "q8",
@@ -95,6 +109,8 @@ export const questions: Question[] = [
     text: "Write SQL queries that combine raw data with data engineering basics (e.g., join raw tables to reconcile a reported metric).",
     source: ["Navikenz"],
     needsReview: false,
+    practiceUrl: "https://www.google.com/search?q=SQL+data+engineering+practice+problems",
+    practiceSite: "Problem search",
   },
   {
     id: "q9",
@@ -106,6 +122,8 @@ export const questions: Question[] = [
     text: "Reconcile a reported finance metric from raw data using joins. Write a short note explaining the approach and assumptions with the query.",
     source: ["Xeno"],
     needsReview: false,
+    practiceUrl: "https://www.google.com/search?q=SQL+finance+metric+joins+practice+problem",
+    practiceSite: "Problem search",
   },
   {
     id: "q10",
@@ -117,6 +135,8 @@ export const questions: Question[] = [
     text: "Count the number of pairs of points that satisfy a given condition (as reported by students in the feedback sheet).",
     source: ["Vehant"],
     needsReview: true,
+    practiceUrl: "https://www.google.com/search?q=counting+point+pairs+coding+challenge",
+    practiceSite: "Problem search",
   },
   {
     id: "q11",
@@ -128,6 +148,8 @@ export const questions: Question[] = [
     text: "Predict the output of given C++ code snippets (operator precedence, pre/post increment, static variables, scope, integer overflow, pass by value vs reference).",
     source: ["Vehant"],
     needsReview: false,
+    practiceUrl: "https://www.google.com/search?q=C%2B%2B+output+prediction+practice+questions",
+    practiceSite: "GeeksforGeeks search",
   },
   {
     id: "q12",
@@ -139,5 +161,7 @@ export const questions: Question[] = [
     text: "Write Python code to solve the given data manipulation task (lists, dictionaries, comprehensions, file handling).",
     source: ["Navikenz"],
     needsReview: false,
+    practiceUrl: "https://www.google.com/search?q=GeeksforGeeks+Python+coding+practice+problems",
+    practiceSite: "GeeksforGeeks search",
   },
 ];

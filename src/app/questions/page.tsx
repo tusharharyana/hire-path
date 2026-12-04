@@ -173,7 +173,7 @@ export default function QuestionsPage() {
             </div>
           ) : (
             sortedQuestions.map((q: typeof questions[number]) => (
-              <QuestionCard key={q.id} question={q} />
+          <QuestionCard key={q.id} question={q} />
             ))
           )}
         </div>
@@ -182,7 +182,7 @@ export default function QuestionsPage() {
   );
 }
 
-function QuestionCard({ question }: { question: { id: string; title: string; subjectId: string; topicId: string; type: string; difficulty: string; text: string; source?: string[]; needsReview?: boolean } }) {
+function QuestionCard({ question }: { question: { id: string; title: string; subjectId: string; topicId: string; type: string; difficulty: string; text: string; source?: string[]; needsReview?: boolean; practiceUrl?: string; practiceSite?: string } }) {
   const subject = subjects.find((s) => s.id === question.subjectId);
   const topic = topics.find((t: typeof topics[number]) => t.id === question.topicId);
 
@@ -217,12 +217,15 @@ function QuestionCard({ question }: { question: { id: string; title: string; sub
             Needs Review
           </span>
         )}
-        <Link
-          href={`/questions`}
-          className="inline-flex items-center gap-1 text-xs font-medium text-primary underline-offset-4 hover:underline transition-colors"
+        <a
+          href={question.practiceUrl ?? `https://www.google.com/search?q=${encodeURIComponent(`${question.title} coding practice LeetCode GeeksforGeeks`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-primary underline-offset-4 hover:underline transition-colors"
+          aria-label={`Open ${question.title} on ${question.practiceSite ?? "a practice site"}`}
         >
-          Open question <ChevronRight className="h-3 w-3" aria-hidden="true" />
-        </Link>
+          Open on {question.practiceSite ?? "practice site"} <ChevronRight className="h-3 w-3" aria-hidden="true" />
+        </a>
       </div>
     </Card>
   );

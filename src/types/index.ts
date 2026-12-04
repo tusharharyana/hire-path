@@ -45,6 +45,8 @@ export interface Question {
   difficulty: Difficulty;
   text: string;
   source?: string[];
+  practiceUrl?: string;
+  practiceSite?: string;
   answer?: string;
   options?: string[];
   notes?: string;
