@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { BookOpen, ExternalLink, ChevronLeft, ChevronRight, Code2, Check, CheckCircle2 } from "lucide-react";
 import { useProgress } from "@/hooks/use-progress";
 import { hackerRankSubjectById } from "@/data/hackerrank-syllabus";
+import { getLessonSlugForSubtopic } from "@/data/topic-lessons";
 import { PageHeader, BreadcrumbItem, BreadcrumbSeparator } from "@/components/design/PageHeader";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -246,12 +247,24 @@ export default function HackerRankSubjectPage() {
                               {/* Subtopics - displayed as a compact list */}
                               {topic.subtopics.length > 0 && (
                                 <div className="mt-3 ml-7 text-xs text-muted-foreground space-y-1">
-                                  {topic.subtopics.map((subtopic, si) => (
-                                    <span key={si} className="flex items-center gap-1">
-                                      <Check className="h-2 w-2 text-emerald-400 flex-shrink-0 mt-0.5" aria-hidden="true" />
-                                      {subtopic}
-                                    </span>
-                                  ))}
+                                  {topic.subtopics.map((subtopic, si) => {
+                                    const lessonSlug = getLessonSlugForSubtopic(subtopic);
+                                    return (
+                                      <span key={si} className="flex items-center gap-1">
+                                        <Check className="h-2 w-2 text-emerald-400 flex-shrink-0 mt-0.5" aria-hidden="true" />
+                                        {lessonSlug ? (
+                                          <Link
+                                            href={`/hackerrank-preparation/subject/${subjectId}/topic/${lessonSlug}`}
+                                            className="text-xs font-medium text-primary underline-offset-4 hover:underline transition-colors"
+                                          >
+                                            {subtopic}
+                                          </Link>
+                                        ) : (
+                                          subtopic
+                                        )}
+                                      </span>
+                                    );
+                                  })}
                                 </div>
                               )}
 
