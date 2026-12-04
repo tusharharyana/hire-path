@@ -5,6 +5,7 @@ export interface ProgressState {
   solvedQuestions: string[];
   bookmarkedQuestions: string[];
   topicStatus: Record<string, "not-started" | "in-progress" | "completed">;
+  lastVisitedUnits?: Record<string, string>;
 }
 
 /**
@@ -14,6 +15,7 @@ export interface ProgressState {
  * - Mark questions as solved
  * - Bookmark questions
  * - Track preparation progress
+ * - Resume from last visited unit
  *
  * Keep progress-related logic separate so it can later be connected
  * to user accounts and a database.
@@ -27,7 +29,17 @@ export function useProgress(initialState?: ProgressState) {
 
     try {
       const stored = localStorage.getItem(storageKey);
-      if (stored) return JSON.parse(stored);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        // Merge with defaults: ensure all fields exist
+        return {
+          completedTopics: parsed.completedTopics ?? [],
+          solvedQuestions: parsed.solvedQuestions ?? [],
+          bookmarkedQuestions: parsed.bookmarkedQuestions ?? [],
+          topicStatus: parsed.topicStatus ?? {},
+          lastVisitedUnits: parsed.lastVisitedUnits ?? {},
+        };
+      }
     } catch {
       // localStorage not available or error
     }
@@ -37,6 +49,7 @@ export function useProgress(initialState?: ProgressState) {
       solvedQuestions: [],
       bookmarkedQuestions: [],
       topicStatus: {},
+      lastVisitedUnits: {},
     };
   });
 
@@ -65,6 +78,7 @@ export function useProgress(initialState?: ProgressState) {
         topicStatus: newTopicStatus,
         solvedQuestions: prev.solvedQuestions,
         bookmarkedQuestions: prev.bookmarkedQuestions,
+        lastVisitedUnits: prev.lastVisitedUnits,
       };
     });
   };
@@ -76,6 +90,7 @@ export function useProgress(initialState?: ProgressState) {
       topicStatus: prev.topicStatus,
       solvedQuestions: [...new Set([...prev.solvedQuestions, questionId])],
       bookmarkedQuestions: prev.bookmarkedQuestions,
+      lastVisitedUnits: prev.lastVisitedUnits,
     }));
   };
 
@@ -86,6 +101,7 @@ export function useProgress(initialState?: ProgressState) {
       topicStatus: prev.topicStatus,
       solvedQuestions: prev.solvedQuestions,
       bookmarkedQuestions: [...new Set([...prev.bookmarkedQuestions, questionId])],
+      lastVisitedUnits: prev.lastVisitedUnits,
     }));
   };
 
@@ -94,6 +110,7 @@ export function useProgress(initialState?: ProgressState) {
     setState((prev) => ({
       ...prev,
       bookmarkedQuestions: prev.bookmarkedQuestions.filter((id) => id !== questionId),
+      lastVisitedUnits: prev.lastVisitedUnits,
     }));
   };
 
@@ -115,6 +132,7 @@ export function useProgress(initialState?: ProgressState) {
           [topicId]: "not-started",
         },
         completedTopics: prev.completedTopics.filter((id) => id !== topicId),
+        lastVisitedUnits: prev.lastVisitedUnits,
       }));
     }
   };
@@ -138,12 +156,60 @@ export function useProgress(initialState?: ProgressState) {
     };
   };
 
+  // Reset progress
+  const resetProgress = () => {
+    setState({
+      completedTopics: [],
+      solvedQuestions: [],
+      bookmarkedQuestions: [],
+      topicStatus: {},
+      lastVisitedUnits: {},
+    });
+  };
+
+  // Set last visited unit for a subject
+  const setLastVisitedUnit = (subjectId: string, unitId: string) => {
+    setState((prev) => ({
+      ...prev,
+      lastVisitedUnits: {
+        ...prev.lastVisitedUnits,
+        [subjectId]: unitId,
+      },
+    }));
+  };
+
+  // Get last visited unit for a subject
+  const getLastVisitedUnit = (subjectId: string): string | undefined => {
+    return state.lastVisitedUnits?.[subjectId];
+  };
+
+  // Get progress for a subject (completed topics / total topics)
+  const getSubjectProgress = (totalTopics: number) => {
+    if (totalTopics === 0) return { percentage: 0, completed: 0 };
+    const completed = Object.values(state.topicStatus).filter(
+      (status) => status === "completed"
+    ).length;
+    return {
+      percentage: Math.round((completed / totalTopics) * 100),
+      completed,
+    };
+  };
+
+  // Get overall completion across all subject topics
+  const getOverallCompletion = (allTopicIds: string[]) => {
+    if (allTopicIds.length === 0) return 0;
+    const completed = allTopicIds.filter((tid) => state.topicStatus[tid] === "completed")
+      .length;
+    return Math.round((completed / allTopicIds.length) * 100);
+  };
+
   return {
     // State
     completedTopics: state.completedTopics,
     solvedQuestions: state.solvedQuestions,
     bookmarkedQuestions: state.bookmarkedQuestions,
     topicStatus: state.topicStatus,
+    lastVisitedUnits: state.lastVisitedUnits,
 
     // Actions
     markTopicCompleted,
@@ -151,19 +217,16 @@ export function useProgress(initialState?: ProgressState) {
     bookmarkQuestion,
     unbookmarkQuestion,
     toggleTopic,
+    setLastVisitedUnit,
+    getLastVisitedUnit,
+    getSubjectProgress,
+    getOverallCompletion,
 
     // Derived
     getProgressPercentage,
     getCompletedCount,
 
     // Reset
-    resetProgress: () => {
-      setState({
-        completedTopics: [],
-        solvedQuestions: [],
-        bookmarkedQuestions: [],
-        topicStatus: {},
-      });
-    },
+    resetProgress,
   };
 }

@@ -77,6 +77,7 @@ export interface ProgressState {
   solvedQuestions: string[];
   bookmarkedQuestions: string[];
   topicStatus: Record<string, "not-started" | "in-progress" | "completed">;
+  lastVisitedUnits?: Record<string, string>;
 }
 
 export interface RoadmapPhase {

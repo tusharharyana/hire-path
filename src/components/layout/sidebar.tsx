@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Grid3X3, ArrowUpAZ, ChevronLeft, ChevronRight, BookOpen, Building2, Heart, FileText } from "lucide-react";
+import { LayoutDashboard, Grid3X3, ArrowUpAZ, ChevronLeft, ChevronRight, BookOpen, Building2, Heart, FileText, Code2 } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +15,7 @@ interface SidebarProps {
 const menuItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/subjects", label: "Subjects", icon: Grid3X3 },
+  { href: "/hackerrank-preparation", label: "HackerRank Preparation", icon: Code2 },
   { href: "/roadmap", label: "Roadmap", icon: ArrowUpAZ },
   { href: "/questions", label: "Questions", icon: FileText },
   { href: "/resources", label: "Resources", icon: BookOpen },
