@@ -63,18 +63,18 @@ export default function CompaniesPage() {
 
         {/* Filters */}
         <div className="mb-5 rounded-2xl border border-border/70 bg-card p-3 shadow-sm sm:p-4"><div className="flex flex-wrap gap-2">
-          <SearchInput
+          <div className="w-full sm:min-w-[220px] sm:flex-[2]"><SearchInput
             placeholder="Search companies..."
             value={searchQuery}
             onChange={(v) => setSearchQuery(v)}
-          />
-          <FilterSelect
+          /></div>
+          <FilterSelect className="sm:max-w-[220px]"
             label="Subject"
             value={filterSubject}
             onChange={(v) => setFilterSubject(v)}
             options={subjects}
           />
-          <FilterSelect
+          <FilterSelect className="sm:max-w-[190px]"
             label="Type"
             value={filterType}
             onChange={(v) => setFilterType(v)}

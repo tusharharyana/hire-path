@@ -137,7 +137,7 @@ export default function QuestionsPage() {
             ]}
           />
 
-          <label className="flex h-10 items-center gap-2 rounded-md border border-input bg-background px-3 text-sm cursor-pointer">
+          <label className="flex h-10 shrink-0 items-center gap-2 rounded-lg border border-input bg-background px-3 text-sm cursor-pointer">
             <input
               type="checkbox"
               checked={bookmarkedOnly}
@@ -152,7 +152,7 @@ export default function QuestionsPage() {
         {/* Results count */}
         <div className="mb-4 flex items-center justify-between">
           <p className="text-sm text-muted-foreground">Showing <span className="font-semibold text-foreground">{sortedQuestions.length}</span> of {questions.length} questions</p>
-          <FilterSelect
+          <FilterSelect className="sm:max-w-[200px]"
             label="Sort by"
             value={sortBy}
             onChange={(v) => setSortBy(v)}

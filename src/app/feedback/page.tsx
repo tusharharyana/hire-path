@@ -65,12 +65,12 @@ export default function FeedbackPage() {
 
         {/* Filters */}
         <div className="mb-5 rounded-2xl border border-border/70 bg-card p-3 shadow-sm sm:p-4"><div className="flex flex-wrap gap-2">
-          <SearchInput
+          <div className="w-full sm:min-w-[220px] sm:flex-[2]"><SearchInput
             placeholder="Search feedback..."
             value={searchQuery}
             onChange={(v) => setSearchQuery(v)}
-          />
-          <FilterSelect
+          /></div>
+          <FilterSelect className="sm:max-w-[240px]"
             label="Company"
             value={filterCompany}
             onChange={(v) => setFilterCompany(v)}
@@ -79,7 +79,7 @@ export default function FeedbackPage() {
               ...companies.map((c) => ({ value: c, label: c })),
             ]}
           />
-          <FilterSelect
+          <FilterSelect className="sm:max-w-[210px]"
             label="Category"
             value={filterCategory}
             onChange={(v) => setFilterCategory(v)}

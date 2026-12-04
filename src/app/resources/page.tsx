@@ -80,14 +80,14 @@ export default function ResourcesPage() {
         {/* Filters */}
         <div className="mb-5 rounded-2xl border border-border/70 bg-card p-3 shadow-sm sm:p-4">
         <div className="flex flex-wrap gap-2">
-          <div className="w-full sm:flex-1 sm:min-w-[220px] sm:max-w-md">
+          <div className="w-full sm:min-w-[220px] sm:flex-[2]">
             <SearchInput
               placeholder="Search resources..."
               value={searchQuery}
               onChange={(v) => setSearchQuery(v)}
             />
           </div>
-          <FilterSelect
+          <FilterSelect className="sm:max-w-[220px]"
             label="Type"
             value={filterType}
             onChange={(v) => setFilterType(v as "all" | ResourceType)}
@@ -99,7 +99,7 @@ export default function ResourcesPage() {
               { value: "Practice", label: "Practice" },
             ]}
           />
-          <FilterSelect
+          <FilterSelect className="sm:max-w-[190px]"
             label="Level"
             value={filterDifficulty}
             onChange={(v) => setFilterDifficulty(v as "all" | ResourceDifficulty)}
