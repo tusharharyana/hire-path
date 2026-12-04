@@ -33,7 +33,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
             </SheetContent>
           </Sheet>
         </div>
-        <Logo className="h-10 w-auto" />
+        <Logo className="h-14 w-auto" />
       </div>
 
       {/* Desktop sidebar */}

@@ -43,7 +43,7 @@ export function Sidebar({ isMobile = false, onNavigate }: SidebarProps) {
       {/* Header */}
       <div className="flex min-h-[76px] items-center justify-between px-4 py-3 border-b border-sidebar-border">
         <div className={cn("flex items-center gap-2", collapsed && !isMobile && "justify-center")}>
-          <Logo className={cn("h-11 w-auto shrink-0", collapsed && !isMobile && "hidden")} />
+          <Logo className={cn("h-20 w-auto shrink-0", collapsed && !isMobile && "hidden")} />
         </div>
         {!isMobile && (
           <button
