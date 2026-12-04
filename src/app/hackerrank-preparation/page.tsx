@@ -148,12 +148,7 @@ export default function HackerRankPreparationPage() {
               Pick a subject to begin. Topics are arranged from basic to advanced.
             </p>
           </div>
-          <Link
-            href="#"
-            className="inline-flex items-center gap-1 text-xs font-medium text-primary underline-offset-4 hover:underline transition-colors"
-          >
-            View all resources <ExternalLink className="h-3 w-3" aria-hidden="true" />
-          </Link>
+
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
