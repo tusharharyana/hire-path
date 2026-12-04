@@ -5,13 +5,13 @@ import { cn } from "@/lib/utils";
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <div className={cn("flex items-center gap-2 min-w-[160px]", className)}>
+    <div className={cn("flex items-center gap-2 min-w-0", className)}>
       <Image
         src="/logo.png"
         alt="HirePath"
         width={240}
         height={160}
-        className="flex-shrink-0 h-20 w-auto object-contain"
+        className="flex-shrink-0 h-full w-auto object-contain"
         priority
       />
     </div>

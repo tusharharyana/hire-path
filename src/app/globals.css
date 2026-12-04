@@ -4,15 +4,15 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 220 25% 98%;
+    --foreground: 224 35% 12%;
     --card: 0 0% 100%;
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 239 84% 57%;
+    --primary: 246 72% 54%;
     --primary-foreground: 210 40% 98%;
-    --primary-hover: 239 84% 50%;
+    --primary-hover: 246 72% 47%;
     --secondary: 220 14% 96%;
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 220 14% 96%;
@@ -28,11 +28,11 @@
     --warning: 38 92% 50%;
     --warning-foreground: 222.2 47.4% 11.2%;
     --warning-soft: 38 92% 95%;
-    --border: 220 13% 90%;
-    --input: 220 13% 90%;
-    --ring: 239 84% 57%;
-    --radius: 0.5rem;
-    --sidebar: 220 14% 98%;
+    --border: 220 18% 90%;
+    --input: 220 18% 88%;
+    --ring: 246 72% 54%;
+    --radius: 0.85rem;
+    --sidebar: 225 28% 97%;
     --sidebar-foreground: 222.2 47.4% 11.2%;
     --sidebar-border: 220 13% 90%;
     --sidebar-accent: 239 84% 96%;
@@ -77,6 +77,24 @@
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
+    font-feature-settings: "ss01" on;
+  }
+
+  .page-container {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 2.5rem clamp(1rem, 3vw, 2.5rem) 4rem;
+  }
+
+  .card-hover {
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-2px);
+    border-color: hsl(var(--primary) / 0.22);
+    box-shadow: 0 12px 30px -20px hsl(224 35% 12% / 0.28);
   }
 
   ::-webkit-scrollbar {
@@ -105,5 +123,9 @@
   :focus-visible {
     outline: none;
     box-shadow: 0 0 0 2px hsl(var(--ring));
+  }
+
+  @media (max-width: 767px) {
+    .page-container { padding-top: 1.5rem; padding-bottom: 3rem; }
   }
 }

@@ -2,15 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { subjects, subjectById, topics } from "@/data/index";
-import type { Topic } from "@/types";
+import { useProgress } from "@/hooks/use-progress";
+import { subjects } from "@/data/index";
 import { PageHeader } from "@/components/design/PageHeader";
 import { SearchInput } from "@/components/design/SearchInput";
-import { FilterSelect } from "@/components/design/FilterSelect";
-import { DifficultyBadge } from "@/components/design/badges";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { BookOpen, ExternalLink, ChevronRight } from "lucide-react";
+import { BookOpen, ChevronRight, Layers3, SearchX, Sparkles } from "lucide-react";
 
 interface SubjectCardProps {
   subject: {
@@ -23,12 +20,11 @@ interface SubjectCardProps {
   };
   topicCount: number;
   completedCount: number;
-  onClick: () => void;
 }
 
 export default function SubjectsPage() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedSubjectId, setSelectedSubjectId] = useState<string | null>(null);
+  const progress = useProgress();
 
   const filteredSubjects = subjects.filter((subject) => {
     const matchesSearch =
@@ -37,69 +33,72 @@ export default function SubjectsPage() {
     return matchesSearch;
   });
 
-  const getSubjectTopics = (subjectId: string) => {
-    const topicIds = subjectById[subjectId]?.topicIds || [];
-    return topicIds
-      .map((id: string) => topics.find((t: Topic) => t.id === id))
-      .filter((t): t is Topic => Boolean(t));
-  };
-
   return (
     <main className="flex-1 min-h-0">
       <div className="page-container">
         <PageHeader
-          title="Subjects"
+          title="Explore subjects"
           description={
             <>
-              Choose a domain to explore its topics, learning resources, and practice questions.
+              Build a strong interview foundation, one focused domain at a time.
             </>
           }
           action={
             <Link
               href="/roadmap"
-              className="inline-flex items-center gap-1.5 rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-input bg-background px-4 py-2.5 text-sm font-medium shadow-sm transition-colors hover:bg-accent"
             >
               Go to Roadmap
             </Link>
           }
         />
 
-        {/* Search */}
-        <div className="mb-6 w-full max-w-md">
+        <section className="relative mb-7 overflow-hidden rounded-2xl border border-primary/10 bg-gradient-to-br from-primary/[0.08] via-card to-card p-5 sm:p-7">
+          <div className="absolute -right-12 -top-20 h-56 w-56 rounded-full bg-primary/[0.06] blur-2xl" />
+          <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-xl">
+              <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary"><Sparkles className="h-3.5 w-3.5" /> Your learning library</span>
+              <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">What do you want to get better at?</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Browse {subjects.length} interview domains and choose a topic that fits your next step.</p>
+            </div>
+            <div className="flex shrink-0 items-center gap-3 rounded-xl border border-border/70 bg-background/80 px-4 py-3 shadow-sm">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><Layers3 className="h-5 w-5" /></div>
+              <div><p className="text-lg font-semibold leading-none">{subjects.reduce((sum, subject) => sum + subject.topicIds.length, 0)}</p><p className="mt-1 text-xs text-muted-foreground">topics to explore</p></div>
+            </div>
+          </div>
+        </section>
+
+        <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="w-full max-w-md">
           <SearchInput
-            placeholder="Search subjects or topics..."
+            placeholder="Search a subject..."
             value={searchQuery}
             onChange={setSearchQuery}
           />
         </div>
+        <p className="text-xs font-medium text-muted-foreground">Showing <span className="text-foreground">{filteredSubjects.length}</span> of {subjects.length} subjects</p>
+        </div>
 
         {/* Subject cards grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {filteredSubjects.map((subject) => {
-            const subjectTopics = getSubjectTopics(subject.id);
             return (
               <SubjectCard
                 key={subject.id}
                 subject={subject}
-                topicCount={subjectTopics.length}
-                completedCount={0}
-                onClick={() => setSelectedSubjectId(subject.id)}
+                topicCount={subject.topicIds.length}
+                completedCount={subject.topicIds.filter((id) => progress.topicStatus[id] === "completed").length}
               />
             );
           })}
           {filteredSubjects.length === 0 && (
-            <div className="col-span-3 p-12 text-center text-muted-foreground">
-              <p>No subjects match your search.</p>
+            <div className="col-span-full rounded-2xl border border-dashed border-border bg-card px-6 py-14 text-center">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground"><SearchX className="h-5 w-5" /></div>
+              <p className="font-semibold">No subjects found</p><p className="mt-1 text-sm text-muted-foreground">Try another search term.</p>
             </div>
           )}
         </div>
 
-        {/* Inline subject detail */}
-        {selectedSubjectId ? (
-          <div className="mt-8 bg-card rounded-xl border border-border shadow-sm">
-            <SubjectDetail subjectId={selectedSubjectId} getSubjectTopics={getSubjectTopics} />
-          </div>
-        ) : null}
       </div>
     </main>
   );
@@ -108,7 +107,7 @@ export default function SubjectsPage() {
 function SubjectCard({
   subject,
   topicCount,
-  onClick,
+  completedCount,
 }: SubjectCardProps) {
   const colorMap: Record<string, string> = {
     "bg-blue-500": "bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400",
@@ -124,120 +123,37 @@ function SubjectCard({
     <Link
       href={`/subjects/${subject.id}`}
       className={cn(
-        "group rounded-xl border border-border bg-card p-5 card-hover flex flex-col",
-        "flex items-center gap-3 cursor-pointer",
+        "group relative flex min-h-[242px] flex-col overflow-hidden rounded-2xl border border-border/80 bg-card p-5 shadow-sm card-hover",
       )}
-      onClick={onClick}
-      role="button"
-      tabIndex={0}
     >
-      <div className="flex items-center justify-between w-full">
+      <div className="absolute inset-x-0 top-0 h-1 opacity-80" style={{ backgroundColor: getSubjectColor(subject.color) }} />
+      <div className="flex items-start justify-between gap-3 w-full">
         <div className="flex items-center gap-3">
           <div
-            className="h-10 w-10 rounded-lg flex items-center justify-center font-bold text-sm shadow-sm"
-            style={{ backgroundColor: getSubjectColor(subject.color) }}
+            className="h-12 w-12 rounded-2xl flex items-center justify-center font-bold text-xs shadow-sm ring-4 ring-background"
+            style={{ backgroundColor: `${getSubjectColor(subject.color)}18`, color: getSubjectColor(subject.color) }}
           >
-            {subject.shortName}
+            {subject.shortName.slice(0, 4)}
           </div>
           <div className="min-w-0">
             <h3 className="font-semibold leading-tight">{subject.name}</h3>
-            <p className="text-[11px] text-muted-foreground leading-none">
+            <p className="mt-1 text-[11px] text-muted-foreground leading-none">
               {subject.shortName}
             </p>
           </div>
         </div>
-        <span className={cn("inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-medium", colorMap[subject.color])}>
-          {topicCount} topics
+        <span className={cn("inline-flex shrink-0 items-center gap-1 px-2.5 py-1.5 rounded-full text-[10px] font-semibold", colorMap[subject.color])}>
+          <BookOpen className="h-3 w-3" /> {topicCount}
         </span>
       </div>
-      <p className="mt-2 text-xs text-muted-foreground line-clamp-2">{subject.description}</p>
-      <div className="mt-auto pt-3 flex items-center gap-2 text-xs font-medium text-muted-foreground">
-        <span>Explore topics</span>
-        <ChevronRight className="h-3 w-3 opacity-50 group-hover:opacity-100 transition-opacity" />
+      <p className="mt-5 text-sm leading-relaxed text-muted-foreground line-clamp-3">{subject.description}</p>
+      <div className="mt-auto pt-5">
+        <div className="mb-3 flex items-center justify-between text-xs"><span className="text-muted-foreground">Progress</span><span className="font-medium text-foreground">{completedCount} / {topicCount} topics</span></div>
+        <div className="h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full transition-all" style={{ width: `${topicCount ? Math.round((completedCount / topicCount) * 100) : 0}%`, backgroundColor: getSubjectColor(subject.color) }} /></div>
+        <div className="mt-4 flex items-center justify-between text-xs font-semibold text-primary"><span>Explore subject</span><span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 transition-all group-hover:translate-x-0.5 group-hover:bg-primary group-hover:text-white"><ChevronRight className="h-4 w-4" /></span></div>
       </div>
     </Link>
   );
-}
-
-function SubjectDetail({ subjectId, getSubjectTopics }: { subjectId: string; getSubjectTopics: (id: string) => Topic[] }) {
-  const subject = getSubjectById(subjectId);
-  const subjectTopics = getSubjectTopics(subjectId);
-
-  if (!subject) return null;
-
-  return (
-    <div>
-      <div className="flex items-start gap-3 mb-6">
-        <div className="flex-shrink-0 h-12 w-12 rounded-xl flex items-center justify-center text-white shadow-lg">
-          {subject.shortName}
-        </div>
-        <div className="flex-1 min-w-0">
-          <Link
-            href="/subjects"
-            className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-primary transition-colors mb-1"
-          >
-            <span aria-hidden="true">←</span>
-            Back to Subjects
-          </Link>
-          <h2 className="text-2xl font-bold tracking-tight">{subject.name}</h2>
-          <p className="text-muted-foreground text-sm mt-1">{subject.description}</p>
-          <div className="mt-3 flex items-center gap-1.5">
-            <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-              {subjectTopics.length} topics
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {subjectTopics.map((topic) => (
-          <TopicCard key={topic.id} topic={topic} subjectId={subject.id} />
-        ))}
-        {subjectTopics.length === 0 && (
-          <div className="col-span-3 p-12 text-center text-muted-foreground">
-            <p>No topics found for this subject.</p>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function TopicCard({ topic, subjectId }: { topic: Topic; subjectId: string }) {
-  const topicResources = topic.resourceIds.length;
-  return (
-    <Card className="p-4 card-hover">
-      <div className="flex items-start justify-between mb-3">
-        <h3 className="font-semibold leading-snug">{topic.name}</h3>
-        <DifficultyBadge difficulty={topic.difficulty || "Medium"} />
-      </div>
-      <p className="text-xs text-muted-foreground line-clamp-2 mb-3">{topic.description}</p>
-      <div className="flex items-center justify-between gap-2 mt-auto pt-3">
-        <div className="flex items-center gap-3 text-[10px] font-medium text-muted-foreground">
-          <span className="flex items-center gap-1">
-            <BookOpen className="h-3 w-3" aria-hidden="true" />
-            {topic.concepts.length} concepts
-          </span>
-          {topicResources > 0 && (
-            <span className="flex items-center gap-1">
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
-              {topicResources} resources
-            </span>
-          )}
-        </div>
-        <Link
-          href={`/subjects/${subjectId}/${topic.id}`}
-          className="inline-flex items-center gap-1 text-xs font-medium text-primary underline-offset-4 hover:underline transition-colors"
-        >
-          View topic <span className="hidden sm:inline">→</span>
-        </Link>
-      </div>
-    </Card>
-  );
-}
-
-function getSubjectById(id: string) {
-  return subjects.find((s) => s.id === id);
 }
 
 function getSubjectColor(color: string): string {
@@ -252,5 +168,3 @@ function getSubjectColor(color: string): string {
   };
   return mapping[color] || "#6b7280";
 }
-
-export {};

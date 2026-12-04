@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Search } from "lucide-react";
+import { Bookmark, ChevronRight, SearchX, Sparkles } from "lucide-react";
 import { questions, subjects, topics } from "@/data/index";
+import { useProgress } from "@/hooks/use-progress";
 import { PageHeader } from "@/components/design/PageHeader";
 import { SearchInput } from "@/components/design/SearchInput";
 import { FilterSelect } from "@/components/design/FilterSelect";
 import { DifficultyBadge } from "@/components/design/badges";
 import { Card } from "@/components/ui/card";
 import Link from "next/link";
-import { Star, ChevronRight } from "lucide-react";
 
 type QuestionType = "mcq" | "coding" | "output" | "short-answer" | "concept" | "assignment";
 type Difficulty = "Easy" | "Medium" | "Hard";
@@ -22,6 +22,7 @@ export default function QuestionsPage() {
   const [filterType, setFilterType] = useState<QuestionType | "all">("all");
   const [bookmarkedOnly, setBookmarkedOnly] = useState(false);
   const [sortBy, setSortBy] = useState<string>("difficulty");
+  const progress = useProgress();
 
   const filteredQuestions = questions.filter((q: typeof questions[number]) => {
     const matchesSearch =
@@ -33,7 +34,8 @@ export default function QuestionsPage() {
     const matchesDifficulty = filterDifficulty === "all" || q.difficulty === filterDifficulty;
     const matchesType = filterType === "all" || q.type === filterType;
 
-    return matchesSearch && matchesSubject && matchesTopic && matchesDifficulty && matchesType;
+    const matchesBookmark = !bookmarkedOnly || progress.bookmarkedQuestions.includes(q.id);
+    return matchesSearch && matchesSubject && matchesTopic && matchesDifficulty && matchesType && matchesBookmark;
   });
 
   const sortedQuestions = [...filteredQuestions].sort((a: typeof questions[number], b: typeof questions[number]) => {
@@ -58,24 +60,31 @@ export default function QuestionsPage() {
     <main className="flex-1 min-h-0">
       <div className="page-container">
         <PageHeader
-          title="Practice Questions"
+          title="Practice questions"
           description={
             <>
-              {questions.length} questions across all subjects. Filter by subject, topic, difficulty, and type.
+              Build interview confidence with {questions.length} curated questions across every subject.
             </>
           }
           action={
             <Link
               href="/roadmap"
-              className="inline-flex items-center gap-1.5 rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-input bg-background px-4 py-2.5 text-sm font-medium shadow-sm transition-colors hover:bg-accent"
             >
               Go to Roadmap
             </Link>
           }
         />
 
-        {/* Search */}
-        <div className="mb-6 w-full max-w-md">
+        <section className="relative mb-6 overflow-hidden rounded-2xl border border-primary/10 bg-gradient-to-br from-primary/[0.08] via-card to-card p-5 sm:p-7">
+          <div className="absolute -right-10 -top-16 h-48 w-48 rounded-full bg-primary/[0.07] blur-2xl" />
+          <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div><span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary"><Sparkles className="h-3.5 w-3.5" /> Practice library</span><h2 className="text-xl font-semibold tracking-tight">Find your next challenge</h2><p className="mt-1 text-sm text-muted-foreground">Narrow the list by subject, topic, level, or format.</p></div>
+            <div className="flex items-center gap-3 rounded-xl border border-border/70 bg-background/80 px-4 py-3 shadow-sm"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><Bookmark className="h-5 w-5" /></div><div><p className="text-lg font-semibold leading-none">{progress.bookmarkedQuestions.length}</p><p className="mt-1 text-xs text-muted-foreground">saved questions</p></div></div>
+          </div>
+        </section>
+
+        <div className="mb-4 w-full max-w-xl">
           <SearchInput
             placeholder="Search questions by title or content..."
             value={searchQuery}
@@ -84,7 +93,8 @@ export default function QuestionsPage() {
         </div>
 
         {/* Filters */}
-        <div className="flex flex-wrap gap-2 mb-6">
+        <div className="mb-5 rounded-2xl border border-border/70 bg-card p-3 shadow-sm sm:p-4">
+        <div className="flex flex-wrap gap-2">
           <FilterSelect
             label="Subject"
             value={filterSubject}
@@ -127,7 +137,7 @@ export default function QuestionsPage() {
             ]}
           />
 
-          <label className="flex items-center gap-2 text-sm cursor-pointer">
+          <label className="flex h-10 items-center gap-2 rounded-md border border-input bg-background px-3 text-sm cursor-pointer">
             <input
               type="checkbox"
               checked={bookmarkedOnly}
@@ -137,10 +147,11 @@ export default function QuestionsPage() {
             Bookmarked only
           </label>
         </div>
+        </div>
 
         {/* Results count */}
         <div className="mb-4 flex items-center justify-between">
-          <p className="text-sm text-muted-foreground">{sortedQuestions.length} question(s) found</p>
+          <p className="text-sm text-muted-foreground">Showing <span className="font-semibold text-foreground">{sortedQuestions.length}</span> of {questions.length} questions</p>
           <FilterSelect
             label="Sort by"
             value={sortBy}
@@ -155,10 +166,10 @@ export default function QuestionsPage() {
         </div>
 
         {/* Questions grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4">
           {sortedQuestions.length === 0 ? (
-            <div className="col-span-3 p-12 text-center text-muted-foreground">
-              <p>No questions match your filters.</p>
+            <div className="col-span-full rounded-2xl border border-dashed border-border bg-card px-6 py-14 text-center">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground"><SearchX className="h-5 w-5" /></div><p className="font-semibold">No questions found</p><p className="mt-1 text-sm text-muted-foreground">Try adjusting your search or filters.</p>
             </div>
           ) : (
             sortedQuestions.map((q: typeof questions[number]) => (
@@ -176,12 +187,12 @@ function QuestionCard({ question }: { question: { id: string; title: string; sub
   const topic = topics.find((t: typeof topics[number]) => t.id === question.topicId);
 
   return (
-    <Card className="p-4 card-hover">
+    <Card className="flex min-h-[230px] flex-col rounded-2xl border-border/80 p-5 shadow-sm card-hover">
       <div className="flex items-start justify-between mb-3">
         <h3 className="font-semibold leading-snug">{question.title}</h3>
         <DifficultyBadge difficulty={question.difficulty} />
       </div>
-      <p className="text-xs text-muted-foreground line-clamp-2 mb-3">{question.text}</p>
+      <p className="text-sm leading-relaxed text-muted-foreground line-clamp-3 mb-3">{question.text}</p>
       <div className="mt-3 flex flex-wrap gap-2 mb-auto">
         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-primary/10 text-primary">
           <span className="capitalize">{question.type}</span>
@@ -197,7 +208,7 @@ function QuestionCard({ question }: { question: { id: string; title: string; sub
           </span>
         )}
       </div>
-      <div className="mt-auto pt-3 flex items-center gap-3">
+      <div className="mt-auto pt-4 flex flex-wrap items-center gap-3 border-t border-border/70">
         <p className="text-[10px] text-muted-foreground">
           Sources: {question.source ? question.source.join(", ") : "—"}
         </p>

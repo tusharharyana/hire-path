@@ -34,16 +34,16 @@ export function Sidebar({ isMobile = false, onNavigate }: SidebarProps) {
   return (
     <nav
       className={cn(
-        "flex flex-col h-full border-r border-border bg-background transition-all duration-200",
+        "flex flex-col h-full border-r border-sidebar-border bg-sidebar transition-all duration-200",
         isMobile ? "w-[280px]" : "fixed left-0 top-0 h-screen",
         !isMobile && collapsed ? "w-16" : "w-64",
       )}
       aria-label="Main navigation"
     >
       {/* Header */}
-      <div className="flex items-center justify-between p-4 border-b border-border">
+      <div className="flex min-h-[76px] items-center justify-between px-4 py-3 border-b border-sidebar-border">
         <div className={cn("flex items-center gap-2", collapsed && !isMobile && "justify-center")}>
-          <Logo className={cn("h-7 w-auto shrink-0", collapsed && !isMobile && "hidden")} />
+          <Logo className={cn("h-11 w-auto shrink-0", collapsed && !isMobile && "hidden")} />
         </div>
         {!isMobile && (
           <button
@@ -57,7 +57,7 @@ export function Sidebar({ isMobile = false, onNavigate }: SidebarProps) {
       </div>
 
       {/* Navigation */}
-      <ul className="flex-1 py-3 space-y-1 overflow-y-auto px-2" role="navigation">
+      <ul className="flex-1 py-5 space-y-1.5 overflow-y-auto px-3" role="navigation">
         {menuItems.map((item) => {
           const Icon = item.icon;
           const active = isActive(item.href);
@@ -66,9 +66,9 @@ export function Sidebar({ isMobile = false, onNavigate }: SidebarProps) {
               <Link
                 href={item.href}
                 className={cn(
-                  "relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors group",
+                  "relative flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all group",
                   active
-                    ? "bg-primary/10 text-primary"
+                    ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-sm"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
                   collapsed && !isMobile && "justify-center px-2",
                 )}
@@ -79,7 +79,7 @@ export function Sidebar({ isMobile = false, onNavigate }: SidebarProps) {
                 <Icon className={cn("h-5 w-5 flex-shrink-0", active && "text-primary")} aria-hidden="true" />
                 {(!collapsed || isMobile) && <span>{item.label}</span>}
                 {active && !collapsed && !isMobile && (
-                  <span className="absolute right-2 top-1/2 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-primary" />
+                  <span className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-[3px] rounded-r-full bg-primary" />
                 )}
               </Link>
             </li>
@@ -89,9 +89,11 @@ export function Sidebar({ isMobile = false, onNavigate }: SidebarProps) {
 
       {/* Footer */}
       {!isMobile && (
-        <div className={cn("p-4 border-t border-border text-center", collapsed ? "hidden" : "block")}>
-          <p className="text-xs text-muted-foreground">Local progress is stored in your browser.</p>
-          <p className="mt-1 text-[11px] font-medium text-muted-foreground">HirePath — Placement preparation platform</p>
+        <div className={cn("p-4 border-t border-sidebar-border", collapsed ? "hidden" : "block")}>
+          <div className="rounded-xl bg-background/70 p-3">
+            <p className="text-xs font-medium text-foreground">Your progress, your pace</p>
+            <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">Progress is saved privately in this browser.</p>
+          </div>
         </div>
       )}
     </nav>

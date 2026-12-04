@@ -2,13 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Search, ChevronRight, ExternalLink } from "lucide-react";
+import { ChevronRight, ExternalLink, Building2, SearchX, Sparkles } from "lucide-react";
 import { companies } from "@/data/index";
 import { PageHeader } from "@/components/design/PageHeader";
 import { SearchInput } from "@/components/design/SearchInput";
 import { FilterSelect } from "@/components/design/FilterSelect";
 import { Card } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
 
 export default function CompaniesPage() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -47,12 +46,12 @@ export default function CompaniesPage() {
     <main className="flex-1 min-h-0">
       <div className="page-container">
         <PageHeader
-          title="Companies"
-          description="Placement companies and their asked topics from the HirePath syllabus."
+          title="Company insights"
+          description="See which topics come up in placement drives and plan your preparation with context."
           action={
             <Link
               href="/roadmap"
-              className="inline-flex items-center gap-1.5 rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-input bg-background px-4 py-2.5 text-sm font-medium shadow-sm transition-colors hover:bg-accent"
             >
               Roadmap
             </Link>
@@ -60,15 +59,10 @@ export default function CompaniesPage() {
         />
 
         {/* About */}
-        <Card className="p-4 mb-6 rounded-xl border-primary/20 bg-primary/5">
-          <h3 className="text-sm font-medium mb-1">About Company Data</h3>
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            Company information extracted from the HirePath syllabus PDF. Each company shows what topics they asked, which subjects they covered, and any student feedback about the experience. This helps target preparation to specific companies.
-          </p>
-        </Card>
+        <section className="relative mb-6 overflow-hidden rounded-2xl border border-primary/10 bg-gradient-to-br from-primary/[0.08] via-card to-card p-5 sm:p-7"><div className="absolute -right-12 -top-16 h-52 w-52 rounded-full bg-primary/[0.07] blur-2xl" /><div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div><span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary"><Sparkles className="h-3.5 w-3.5" /> Placement intelligence</span><h2 className="text-xl font-semibold tracking-tight">Prepare for the interviews that matter to you</h2><p className="mt-1 max-w-xl text-sm text-muted-foreground">Explore company patterns, recurring topics, and student experiences from placement drives.</p></div><div className="flex items-center gap-3 rounded-xl border border-border/70 bg-background/80 px-4 py-3 shadow-sm"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><Building2 className="h-5 w-5" /></div><div><p className="text-lg font-semibold leading-none">{companies.length}</p><p className="mt-1 text-xs text-muted-foreground">company profiles</p></div></div></div></section>
 
         {/* Filters */}
-        <div className="flex flex-wrap gap-2 mb-6">
+        <div className="mb-5 rounded-2xl border border-border/70 bg-card p-3 shadow-sm sm:p-4"><div className="flex flex-wrap gap-2">
           <SearchInput
             placeholder="Search companies..."
             value={searchQuery}
@@ -90,18 +84,18 @@ export default function CompaniesPage() {
               { value: "struggle", label: "Struggle" },
             ]}
           />
-        </div>
+        </div></div>
 
         {/* Results count */}
         <div className="mb-4">
-          <p className="text-sm text-muted-foreground">{filteredCompanies.length} company(ies) found</p>
+          <p className="text-sm text-muted-foreground">Showing <span className="font-semibold text-foreground">{filteredCompanies.length}</span> of {companies.length} companies</p>
         </div>
 
         {/* Companies grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredCompanies.length === 0 ? (
-            <div className="col-span-3 p-12 text-center text-muted-foreground">
-              <p>No companies match your filters.</p>
+            <div className="col-span-full rounded-2xl border border-dashed border-border bg-card px-6 py-14 text-center">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground"><SearchX className="h-5 w-5" /></div><p className="font-semibold">No companies found</p><p className="mt-1 text-sm text-muted-foreground">Try adjusting your search or filters.</p>
             </div>
           ) : (
             filteredCompanies.map((company) => (
@@ -128,14 +122,14 @@ function CompanyCard({
   };
 }) {
   return (
-    <Card className="p-5 border-hover">
+    <Card className="flex min-h-[260px] flex-col rounded-2xl border-border/80 p-5 shadow-sm card-hover">
       <div className="flex items-start gap-3 mb-3">
-        <div className="w-12 h-10 rounded bg-primary/10 flex items-center justify-center flex-shrink-0">
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 flex-shrink-0">
           <ExternalLink className="h-5 w-5 text-primary" aria-hidden="true" />
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="font-medium text-sm">{company.name}</h3>
-          <p className="text-xs text-muted-foreground line-clamp-2">{company.description}</p>
+          <h3 className="font-semibold text-sm">{company.name}</h3>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground line-clamp-3">{company.description}</p>
         </div>
       </div>
 
@@ -183,7 +177,7 @@ function CompanyCard({
 
       <Link
         href={`/companies/${company.id}`}
-        className="inline-flex items-center gap-2 text-xs text-primary underline-offset-4 hover:underline transition-colors"
+        className="mt-auto inline-flex items-center gap-2 pt-4 text-xs font-semibold text-primary underline-offset-4 hover:underline transition-colors"
       >
         View company profile <ChevronRight className="h-3 w-3" aria-hidden="true" />
       </Link>
