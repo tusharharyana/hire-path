@@ -36,15 +36,16 @@ export default function MainLayout({ children }: MainLayoutProps) {
         <Logo className="h-14 w-auto" />
       </div>
 
-      {/* Desktop sidebar */}
-      <div className="hidden md:block">
-        <Sidebar isMobile={false} />
-      </div>
+      <div className="flex min-h-screen min-w-0 flex-1">
+        {/* Desktop sidebar */}
+        <div className="hidden shrink-0 md:block">
+          <Sidebar isMobile={false} />
+        </div>
 
-      {/* Main content — md:ml-64 clears the fixed desktop sidebar */}
-      <main className="flex-1 min-w-0 pt-14 md:pt-0 md:ml-64">
-        {children}
-      </main>
+        <main className="min-w-0 flex-1 pt-14 md:pt-0">
+          {children}
+        </main>
+      </div>
     </div>
   );
 }

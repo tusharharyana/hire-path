@@ -82,8 +82,8 @@
 
   .page-container {
     width: 100%;
-    max-width: 1200px;
-    margin-inline: auto;
+    max-width: none;
+    margin-inline: 0;
     padding: 2.5rem clamp(1rem, 3vw, 2.5rem) 4rem;
   }
 

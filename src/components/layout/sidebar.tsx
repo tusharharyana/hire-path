@@ -36,7 +36,7 @@ export function Sidebar({ isMobile = false, onNavigate }: SidebarProps) {
     <nav
       className={cn(
         "flex flex-col h-full border-r border-sidebar-border bg-sidebar transition-all duration-200",
-        isMobile ? "w-[280px]" : "fixed left-0 top-0 h-screen",
+        isMobile ? "w-[280px]" : "sticky top-0 h-screen",
         !isMobile && collapsed ? "w-16" : "w-64",
       )}
       aria-label="Main navigation"
