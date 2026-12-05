@@ -49,11 +49,11 @@ export default function Dashboard() {
       {/* Header */}
       <div className="page-container">
         <PageHeader
-          title="Your preparation hub"
+          title="A Guided Path to Your Dream Career."
           description={
             <>
-              A focused plan for your next opportunity. Build confidence across{" "}
-              <span className="font-medium">{subjects.length} core domains</span> and keep your momentum going.
+              Prepare for your next opportunity across{" "}
+              <span className="font-medium">{subjects.length} core domains</span> with guided learning, coding practice, and interview preparation — all in one place.
             </>
           }
           action={
