@@ -19,8 +19,11 @@ export default function RoadmapPage() {
   const phases = roadmap.filter((p) => activePhase === "all" ? true : p.id === activePhase);
 
   const allTopicIds = new Set(roadmap.flatMap((p) => p.topicIds));
-  const totalProgress = progress.getProgressPercentage(allTopicIds.size);
-  const completedCount = progress.getCompletedCount();
+  const totalProgress = progress.getProgressPercentage([...allTopicIds]);
+  const completedCount = {
+    topics: progress.getDomainProgress([...allTopicIds]).completed,
+    questions: progress.getCompletedCount().questions,
+  };
 
   const phaseOptions = [
     { id: "beginner", label: "Beginner" },
@@ -34,7 +37,7 @@ export default function RoadmapPage() {
       <div className="page-container">
         <PageHeader
           title="Preparation Roadmap"
-          description="Suggested order of study (not an official sequence from the PDF)."
+          description="Comming soon..."
           action={
             <Link
               href="/"
@@ -64,11 +67,10 @@ export default function RoadmapPage() {
                 <button
                   key={id}
                   onClick={() => setActivePhase(id as PhaseId)}
-                  className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                    activePhase === id
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${activePhase === id
                       ? "border border-primary text-primary"
                       : "border border-border bg-background text-muted-foreground hover:bg-muted"
-                  }`}
+                    }`}
                 >
                   {label}
                 </button>

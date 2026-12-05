@@ -28,6 +28,9 @@ export default function DomainDetailPage() {
     .map((id) => topics.find((t) => t.id === id))
     .filter((t): t is Topic => Boolean(t));
 
+  // Domain progress is calculated from all topic ids of the domain
+  const domainProgress = progress.getDomainProgress(domainTopics.map((topic) => topic.id));
+
   return (
     <main className="flex-1 min-h-0">
       <div className="page-container">
@@ -55,8 +58,8 @@ export default function DomainDetailPage() {
             </div>
           </div>
           <div className="relative mt-6 max-w-lg">
-            <div className="mb-2 flex items-center justify-between text-xs"><span className="text-muted-foreground">Your progress</span><span className="font-semibold">{domainTopics.filter((topic) => progress.topicStatus[topic.id] === "completed").length} of {domainTopics.length} complete</span></div>
-            <div className="h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full transition-all" style={{ width: `${domainTopics.length ? Math.round((domainTopics.filter((topic) => progress.topicStatus[topic.id] === "completed").length / domainTopics.length) * 100) : 0}%`, backgroundColor: getDomainColor(domain.color) }} /></div>
+            <div className="mb-2 flex items-center justify-between text-xs"><span className="text-muted-foreground">Your progress</span><span className="font-semibold">{domainProgress.completed}/{domainProgress.total} Completed</span></div>
+            <div className="h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full transition-all" style={{ width: `${domainProgress.percentage}%`, backgroundColor: getDomainColor(domain.color) }} /></div>
           </div>
         </section>
 

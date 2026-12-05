@@ -28,8 +28,11 @@ export default function Dashboard() {
 
   const allTopicIds = domains.flatMap((s) => s.topicIds);
   const total = allTopicIds.length;
-  const overallProgress = progress.getProgressPercentage(total);
-  const completedCount = progress.getCompletedCount();
+  const overallProgress = progress.getProgressPercentage(allTopicIds);
+  const completedCount = {
+    topics: progress.getDomainProgress(allTopicIds).completed,
+    questions: progress.getCompletedCount().questions,
+  };
 
   // domain progress
   const domainProgress = domains.map((domain) => {

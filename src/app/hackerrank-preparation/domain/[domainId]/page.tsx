@@ -26,7 +26,7 @@ export default function HackerRankDomainPage() {
     );
   }
 
-  // Progress tracking for this domain
+  // Progress tracking for this domain (topic ids collected by slug)
   const domainTopicIds: string[] = [];
   domain.units.forEach((unit) => {
     unit.topics.forEach((topic) => {
@@ -34,25 +34,14 @@ export default function HackerRankDomainPage() {
     });
   });
 
-  // Initialize lastVisitedUnit if not set
-  const storedLastVisited = progress.getLastVisitedUnit(domainId);
-  if (!storedLastVisited) {
-    progress.setLastVisitedUnit(domainId, domain.units[0]?.id ?? "");
-  }
-
   const lastVisitedUnitId = progress.getLastVisitedUnit(domainId) ?? domain.units[0]?.id ?? "";
 
   // Current unit index
   const currentUnitIndex = domain.units.findIndex((u) => u.id === lastVisitedUnitId);
 
-  // Total topics for this domain
-  const totalDomainTopics = domainTopicIds.length;
-  const { percentage: domainPct } = progress.getDomainProgress(totalDomainTopics);
-
-  // Calculate overall completion for this domain from progress
-  const completedTopicCount = Object.values(progress.topicStatus).filter(
-    (status) => status === "completed"
-  ).length;
+  // Domain progress is calculated from all topic ids of the domain
+  const { percentage: domainPct, completed: domainCompletedCount, total: totalDomainTopics } =
+    progress.getDomainProgress(domainTopicIds);
 
   // Determine previous and next units
   const prevUnit = currentUnitIndex > 0 ? domain.units[currentUnitIndex - 1] : null;
@@ -97,7 +86,7 @@ export default function HackerRankDomainPage() {
           <section className="relative mt-6 max-w-lg">
             <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
               <span className="text-muted-foreground">Your progress</span>
-              <span className="font-semibold">{completedTopicCount} of {totalDomainTopics} complete</span>
+              <span className="font-semibold">{domainCompletedCount}/{totalDomainTopics} Completed</span>
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-muted">
               <Progress value={domainPct} />
@@ -114,7 +103,7 @@ export default function HackerRankDomainPage() {
             </div>
             <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
               <span>{domain.units.length} units</span>
-              {domainPct > 0 ? ` — {completedTopicCount} complete` : ""}
+              {domainPct > 0 ? ` — ${domainCompletedCount}/${totalDomainTopics} Completed` : ""}
             </div>
           </div>
 
@@ -122,12 +111,11 @@ export default function HackerRankDomainPage() {
           <div className="space-y-3">
             {domain.units.map((unit, unitIndex) => {
               const unitTopicCount = unit.topics.length;
-              const unitCompletedCount = unit.topics.filter(
-                (t) => progress.topicStatus[t.id] === "completed"
-              ).length;
-              const unitPct = unitTopicCount > 0 ? Math.round((unitCompletedCount / unitTopicCount) * 100) : 0;
+              const unitProgress = progress.getUnitProgress(unit);
+              const unitCompletedCount = unitProgress.completed;
+              const unitPct = unitProgress.percentage;
               const isLastVisited = unit.id === lastVisitedUnitId;
-              const isCompleted = unitCompletedCount === unitTopicCount && unitTopicCount > 0;
+              const isCompleted = unitTopicCount > 0 && unitCompletedCount === unitTopicCount;
 
               return (
                 <Accordion key={unit.id} type="single" collapsible defaultValue={isLastVisited ? unit.id : undefined}>
@@ -144,7 +132,7 @@ export default function HackerRankDomainPage() {
                             "inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10px] font-semibold",
                             isCompleted
                               ? "bg-emerald-500 text-emerald-100 dark:bg-emerald-900/30 dark:text-emerald-300"
-                              : unitPct > 0
+                              : unitCompletedCount > 0
                                 ? "bg-primary/20 text-primary"
                                 : "bg-muted/30 text-muted-foreground"
                           )}>
@@ -153,15 +141,15 @@ export default function HackerRankDomainPage() {
                                 <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                                 Completed
                               </>
-                            ) : unitPct > 0 ? (
+                            ) : unitTopicCount > 0 ? (
                               <>
                                 <Progress value={unitPct} className="h-2 w-16 rounded" />
-                                {unitPct}%
+                                {unitCompletedCount}/{unitTopicCount} Completed
                               </>
                             ) : (
                               <>
                                 <BookOpen className="h-3 w-3" />
-                                {unitTopicCount} topics
+                                No topics
                               </>
                             )}
                           </span>
@@ -212,7 +200,7 @@ export default function HackerRankDomainPage() {
                                 <div className="flex items-center gap-2 flex-shrink-0">
                                   {/* Checkbox for marking topic completed */}
                                   <button
-                                    onClick={() => progress.markTopicCompleted(topic.id)}
+                                    onClick={() => progress.toggleTopic(topic.id)}
                                     type="button"
                                     className={cn(
                                       "flex h-5 w-5 items-center justify-center rounded-full border-2 transition-colors",
@@ -220,7 +208,7 @@ export default function HackerRankDomainPage() {
                                         ? "bg-emerald-500 text-emerald-100 border-emerald-500"
                                         : "bg-background border-muted hover:bg-primary/20 dark:hover:bg-primary/20 dark:border-muted"
                                     )}
-                                    aria-label={isTopicCompleted ? "Mark topic as not started" : "Mark topic as completed"}
+                                    aria-label={isTopicCompleted ? "Mark topic as incomplete" : "Mark topic as completed"}
                                   >
                                     {isTopicCompleted ? (
                                       <CheckCircle2 className="h-3 w-3 text-emerald-300" aria-hidden="true" />
@@ -238,7 +226,7 @@ export default function HackerRankDomainPage() {
                                   {isTopicCompleted ? (
                                     <span className="text-emerald-600">Completed</span>
                                   ) : (
-                                    <span className="text-amber-600 text-[10px] font-medium">Medium</span>
+                                    <span className="text-muted-foreground text-[10px] font-medium">Not started</span>
                                   )}
                                 </div>
                               </div>

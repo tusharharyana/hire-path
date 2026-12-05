@@ -1,232 +1,195 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+import {
+  createDefaultProgressState,
+  getProgressState,
+  setProgressState,
+  subscribeProgress,
+  type ProgressState,
+  type ProgressSummary,
+  type TopicStatus,
+} from "@/lib/progress-store";
 
-export interface ProgressState {
+export type { ProgressState, TopicStatus, ProgressSummary };
+
+export interface ProgressUnit {
+  topics: { id: string }[];
+}
+
+export interface ProgressApi {
+  // State (mirrors ProgressState)
   completedTopics: string[];
   solvedQuestions: string[];
   bookmarkedQuestions: string[];
-  topicStatus: Record<string, "not-started" | "in-progress" | "completed">;
+  topicStatus: Record<string, TopicStatus>;
   lastVisitedUnits?: Record<string, string>;
+
+  // Actions
+  markTopicCompleted: (topicId: string) => void;
+  toggleTopic: (topicId: string) => void;
+  markQuestionSolved: (questionId: string) => void;
+  bookmarkQuestion: (questionId: string) => void;
+  unbookmarkQuestion: (questionId: string) => void;
+  setLastVisitedUnit: (domainId: string, unitId: string) => void;
+  resetProgress: () => void;
+
+  // Derived helpers
+  getLastVisitedUnit: (domainId: string) => string | undefined;
+  getDomainProgress: (topicIds: string[]) => ProgressSummary;
+  getUnitProgress: (unit: ProgressUnit) => ProgressSummary;
+  getOverallCompletion: (topicIds: string[]) => number;
+  getProgressPercentage: (topicIds: string[]) => number;
+  getCompletedCount: () => { topics: number; questions: number };
 }
 
-/**
- * Progress hook using localStorage.
- * Allows students to:
- * - Mark topics as completed
- * - Mark questions as solved
- * - Bookmark questions
- * - Track preparation progress
- * - Resume from last visited unit
- *
- * Keep progress-related logic separate so it can later be connected
- * to user accounts and a database.
- */
-export function useProgress(initialState?: ProgressState) {
-  const storageKey = "placement-prep-progress";
+function summarizeProgress(completed: number, total: number): ProgressSummary {
+  if (total <= 0) return { completed: 0, total: 0, percentage: 0 };
+  return { completed, total, percentage: Math.round((completed / total) * 100) };
+}
 
-  // Initialize from localStorage or provided initial state
-  const [state, setState] = useState<ProgressState>(() => {
-    if (initialState) return initialState;
+function createProgressApi(): ProgressApi {
+  // Derived values always read the latest store state so they can never be
+  // stale if called with an api created before the last update.
+  const currentState = (): ProgressState => getProgressState();
 
-    try {
-      const stored = localStorage.getItem(storageKey);
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        // Merge with defaults: ensure all fields exist
-        return {
-          completedTopics: parsed.completedTopics ?? [],
-          solvedQuestions: parsed.solvedQuestions ?? [],
-          bookmarkedQuestions: parsed.bookmarkedQuestions ?? [],
-          topicStatus: parsed.topicStatus ?? {},
-          lastVisitedUnits: parsed.lastVisitedUnits ?? {},
-        };
-      }
-    } catch {
-      // localStorage not available or error
-    }
+  const isTopicCompleted = (topicId: string): boolean =>
+    currentState().topicStatus[topicId] === "completed";
 
-    return {
-      completedTopics: [],
-      solvedQuestions: [],
-      bookmarkedQuestions: [],
-      topicStatus: {},
-      lastVisitedUnits: {},
-    };
-  });
+  const countCompletedIn = (topicIds: string[]): number =>
+    topicIds.filter((id) => isTopicCompleted(id)).length;
 
-  // Sync to localStorage whenever state changes
-  useEffect(() => {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(state));
-    } catch {
-      // Ignore localStorage errors
-    }
-  }, [state]);
-
-  // Mark a topic as completed
-  const markTopicCompleted = (topicId: string) => {
-    setState((prev) => {
-      const newTopicStatus = {
-        ...prev.topicStatus,
-        [topicId]: "completed",
-      } as Record<string, "not-started" | "in-progress" | "completed">;
-      const newCompletedTopics = prev.completedTopics.includes(topicId)
-        ? prev.completedTopics
-        : [...prev.completedTopics, topicId];
-
-      return {
-        completedTopics: newCompletedTopics,
-        topicStatus: newTopicStatus,
-        solvedQuestions: prev.solvedQuestions,
-        bookmarkedQuestions: prev.bookmarkedQuestions,
-        lastVisitedUnits: prev.lastVisitedUnits,
-      };
-    });
+  const getDomainProgress = (topicIds: string[]): ProgressSummary => {
+    const completed = countCompletedIn(topicIds);
+    return summarizeProgress(completed, topicIds.length);
   };
 
-  // Mark a question as solved
-  const markQuestionSolved = (questionId: string) => {
-    setState((prev) => ({
-      completedTopics: prev.completedTopics,
-      topicStatus: prev.topicStatus,
-      solvedQuestions: [...new Set([...prev.solvedQuestions, questionId])],
-      bookmarkedQuestions: prev.bookmarkedQuestions,
-      lastVisitedUnits: prev.lastVisitedUnits,
-    }));
+  const getUnitProgress = (unit: ProgressUnit): ProgressSummary => {
+    return getDomainProgress(unit.topics.map((topic) => topic.id));
   };
 
-  // Bookmark a question
-  const bookmarkQuestion = (questionId: string) => {
-    setState((prev) => ({
-      completedTopics: prev.completedTopics,
-      topicStatus: prev.topicStatus,
-      solvedQuestions: prev.solvedQuestions,
-      bookmarkedQuestions: [...new Set([...prev.bookmarkedQuestions, questionId])],
-      lastVisitedUnits: prev.lastVisitedUnits,
-    }));
-  };
+  const getOverallCompletion = (topicIds: string[]): number => getDomainProgress(topicIds).percentage;
+  const getProgressPercentage = (topicIds: string[]): number => getOverallCompletion(topicIds);
 
-  // Unbookmark a question
-  const unbookmarkQuestion = (questionId: string) => {
-    setState((prev) => ({
-      ...prev,
-      bookmarkedQuestions: prev.bookmarkedQuestions.filter((id) => id !== questionId),
-      lastVisitedUnits: prev.lastVisitedUnits,
-    }));
-  };
-
-  // Toggle topic status
-  const toggleTopic = (topicId: string) => {
-    const currentStatus = state.topicStatus[topicId];
-
-    if (currentStatus === "not-started") {
-      markTopicCompleted(topicId);
-    } else if (currentStatus === "in-progress") {
-      // Mark as completed
-      markTopicCompleted(topicId);
-    } else if (currentStatus === "completed") {
-      // Mark as not started
-      setState((prev) => ({
-        ...prev,
-        topicStatus: {
-          ...prev.topicStatus,
-          [topicId]: "not-started",
-        },
-        completedTopics: prev.completedTopics.filter((id) => id !== topicId),
-        lastVisitedUnits: prev.lastVisitedUnits,
-      }));
-    }
-  };
-
-  // Get progress percentage
-  const getProgressPercentage = (totalTopics: number) => {
-    if (totalTopics === 0) return 0;
-    const completed = Object.values(state.topicStatus).filter(
+  const getCompletedCount = (): { topics: number; questions: number } => {
+    const topics = Object.values(currentState().topicStatus).filter(
       (status) => status === "completed"
     ).length;
-    return Math.round((completed / totalTopics) * 100);
+    return { topics, questions: currentState().solvedQuestions.length };
   };
 
-  // Get completed topics count
-  const getCompletedCount = () => {
-    return {
-      topics: Object.values(state.topicStatus).filter(
-        (status) => status === "completed"
-      ).length,
-      questions: state.solvedQuestions.length,
-    };
+  const getLastVisitedUnit = (domainId: string): string | undefined => {
+    return currentState().lastVisitedUnits?.[domainId];
   };
 
-  // Reset progress
-  const resetProgress = () => {
-    setState({
-      completedTopics: [],
-      solvedQuestions: [],
-      bookmarkedQuestions: [],
-      topicStatus: {},
-      lastVisitedUnits: {},
+  // Actions
+
+  const markTopicCompleted = (topicId: string): void => {
+    setProgressState((prev) => {
+      const topicStatus: Record<string, TopicStatus> = {
+        ...prev.topicStatus,
+        [topicId]: "completed",
+      };
+      const completedTopics = prev.completedTopics.includes(topicId)
+        ? prev.completedTopics
+        : [...prev.completedTopics, topicId];
+      return { ...prev, topicStatus, completedTopics };
     });
   };
 
-  // Set last visited unit for a domain
-  const setLastVisitedUnit = (domainId: string, unitId: string) => {
-    setState((prev) => ({
+  // Toggle a topic between completed and not completed.
+  const toggleTopic = (topicId: string): void => {
+    setProgressState((prev) => {
+      const wasCompleted = prev.topicStatus[topicId] === "completed";
+      const topicStatus: Record<string, TopicStatus> = { ...prev.topicStatus };
+      if (wasCompleted) {
+        topicStatus[topicId] = "not-started";
+        return {
+          ...prev,
+          topicStatus,
+          completedTopics: prev.completedTopics.filter((id) => id !== topicId),
+        };
+      }
+      topicStatus[topicId] = "completed";
+      const completedTopics = prev.completedTopics.includes(topicId)
+        ? prev.completedTopics
+        : [...prev.completedTopics, topicId];
+      return { ...prev, topicStatus, completedTopics };
+    });
+  };
+
+  const markQuestionSolved = (questionId: string): void => {
+    setProgressState((prev) => ({
+      ...prev,
+      solvedQuestions: [...new Set([...prev.solvedQuestions, questionId])],
+    }));
+  };
+
+  const bookmarkQuestion = (questionId: string): void => {
+    setProgressState((prev) => ({
+      ...prev,
+      bookmarkedQuestions: [...new Set([...prev.bookmarkedQuestions, questionId])],
+    }));
+  };
+
+  const unbookmarkQuestion = (questionId: string): void => {
+    setProgressState((prev) => ({
+      ...prev,
+      bookmarkedQuestions: prev.bookmarkedQuestions.filter((id) => id !== questionId),
+    }));
+  };
+
+  const setLastVisitedUnit = (domainId: string, unitId: string): void => {
+    setProgressState((prev) => ({
       ...prev,
       lastVisitedUnits: {
-        ...prev.lastVisitedUnits,
+        ...(prev.lastVisitedUnits ?? {}),
         [domainId]: unitId,
       },
     }));
   };
 
-  // Get last visited unit for a domain
-  const getLastVisitedUnit = (domainId: string): string | undefined => {
-    return state.lastVisitedUnits?.[domainId];
+  const resetProgress = (): void => {
+    setProgressState(() => createDefaultProgressState());
   };
 
-  // Get progress for a domain (completed topics / total topics)
-  const getDomainProgress = (totalTopics: number) => {
-    if (totalTopics === 0) return { percentage: 0, completed: 0 };
-    const completed = Object.values(state.topicStatus).filter(
-      (status) => status === "completed"
-    ).length;
-    return {
-      percentage: Math.round((completed / totalTopics) * 100),
-      completed,
-    };
-  };
-
-  // Get overall completion across all domain topics
-  const getOverallCompletion = (allTopicIds: string[]) => {
-    if (allTopicIds.length === 0) return 0;
-    const completed = allTopicIds.filter((tid) => state.topicStatus[tid] === "completed")
-      .length;
-    return Math.round((completed / allTopicIds.length) * 100);
-  };
+  const current = currentState();
 
   return {
     // State
-    completedTopics: state.completedTopics,
-    solvedQuestions: state.solvedQuestions,
-    bookmarkedQuestions: state.bookmarkedQuestions,
-    topicStatus: state.topicStatus,
-    lastVisitedUnits: state.lastVisitedUnits,
+    completedTopics: current.completedTopics,
+    solvedQuestions: current.solvedQuestions,
+    bookmarkedQuestions: current.bookmarkedQuestions,
+    topicStatus: current.topicStatus,
+    lastVisitedUnits: current.lastVisitedUnits,
 
     // Actions
     markTopicCompleted,
+    toggleTopic,
     markQuestionSolved,
     bookmarkQuestion,
     unbookmarkQuestion,
-    toggleTopic,
     setLastVisitedUnit,
-    getLastVisitedUnit,
-    getDomainProgress,
-    getOverallCompletion,
+    resetProgress,
 
     // Derived
+    getLastVisitedUnit,
+    getDomainProgress,
+    getUnitProgress,
+    getOverallCompletion,
     getProgressPercentage,
     getCompletedCount,
-
-    // Reset
-    resetProgress,
   };
+}
+
+/**
+ * Progress hook.
+ *
+ * Progress is stored in IndexedDB (with a localStorage copy for legacy
+ * data). All progress state lives in a module-level store, so every
+ * component using this hook sees the same, up-to-date state.
+ */
+export function useProgress(): ProgressApi {
+  // Subscribe to the progress store so the component re-renders whenever
+  // progress changes; the api reads the latest store state.
+  useSyncExternalStore(subscribeProgress, getProgressState, getProgressState);
+  return createProgressApi();
 }

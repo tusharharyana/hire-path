@@ -51,9 +51,7 @@ export default function HackerRankPreparationPage() {
     });
   });
   const overallProgress = progress.getOverallCompletion(allDomainTopicIds);
-  const completedTopics = Object.values(progress.topicStatus).filter(
-    (status) => status === "completed"
-  ).length;
+  const completedTopics = progress.getDomainProgress(allDomainTopicIds).completed;
 
   const unitByDomain: Record<string, number> = {};
   domains.forEach((s) => {
@@ -154,11 +152,8 @@ export default function HackerRankPreparationPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {domains.map((domain) => {
             const unitCount = unitByDomain[domain.id] ?? 0;
-            const totalTopicsInDomain = domain.units.reduce(
-              (sum, u) => sum + u.topics.length,
-              0
-            );
-            const { percentage } = progress.getDomainProgress(totalTopicsInDomain);
+            const domainTopicIds = domain.units.flatMap((u) => u.topics.map((t) => t.id));
+            const { completed: domainCompleted, total: domainTotal, percentage } = progress.getDomainProgress(domainTopicIds);
             const colorHex = getDomainColorHex(domain.color);
             return (
               <Link
@@ -195,6 +190,9 @@ export default function HackerRankPreparationPage() {
                   <div className="h-1.5 overflow-hidden rounded-full bg-muted">
                     <div className="h-full rounded-full transition-all" style={{ width: `${percentage}%`, backgroundColor: colorHex }} />
                   </div>
+                  <p className="mt-1 text-[11px] text-muted-foreground">
+                    {domainCompleted}/{domainTotal} Completed
+                  </p>
                 </div>
                 <div className="mt-4 flex items-center gap-2">
                   <span className="text-[11px] font-medium text-muted-foreground">

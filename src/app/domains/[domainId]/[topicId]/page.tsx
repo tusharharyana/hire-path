@@ -4,9 +4,11 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, BookOpen, ExternalLink, CheckCircle2, ChevronRight } from "lucide-react";
 import { topics, getTopicResources, domainById } from "@/data/index";
+import { useProgress } from "@/hooks/use-progress";
 import { PageHeader, BreadcrumbItem, BreadcrumbSeparator } from "@/components/design/PageHeader";
 import { DifficultyBadge } from "@/components/design/badges";
 import { Card } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 export default function TopicPage() {
   const pathname = usePathname();
@@ -18,6 +20,7 @@ export default function TopicPage() {
 
   const domain = domainById[domainId];
   const topic = topics.find((t) => t.id === topicId);
+  const progress = useProgress();
 
   if (!domain || !topic) {
     return (
@@ -28,6 +31,7 @@ export default function TopicPage() {
   }
 
   const topicResources = getTopicResources(topicId).filter((r) => Boolean(r));
+  const isTopicCompleted = progress.topicStatus[topic.id] === "completed";
 
   return (
     <div className="page-container">
@@ -51,8 +55,25 @@ export default function TopicPage() {
           <span className="text-xs font-medium text-primary">{domain.shortName}</span>
           <h1 className="text-2xl md:text-3xl font-semibold tracking-tight">{topic.name}</h1>
           <p className="text-muted-foreground text-sm mt-1">{topic.description}</p>
-          <div className="mt-2 flex items-center gap-2">
+          <div className="mt-2 flex flex-wrap items-center gap-2">
             <DifficultyBadge difficulty={topic.difficulty || "Medium"} />
+            <span
+              className={cn(
+                "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-semibold",
+                isTopicCompleted
+                  ? "bg-emerald-500 text-emerald-100 dark:bg-emerald-900/30 dark:text-emerald-300"
+                  : "bg-muted text-muted-foreground"
+              )}
+            >
+              {isTopicCompleted ? "Completed" : "Not started"}
+            </span>
+            <button
+              type="button"
+              onClick={() => progress.toggleTopic(topic.id)}
+              className="inline-flex h-8 items-center rounded-md border border-input bg-background px-3 text-xs font-medium text-primary transition-colors hover:bg-accent"
+            >
+              {isTopicCompleted ? "Mark as incomplete" : "Mark as completed"}
+            </button>
           </div>
         </div>
       </div>
