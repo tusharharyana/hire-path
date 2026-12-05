@@ -1,11 +1,11 @@
 import type { Topic } from "@/types";
 
-// --- Subject 1: Data Structures & Algorithms ---
+// --- domain 1: Data Structures & Algorithms ---
 
 // t1: Programming Language Foundations
 export const t1: Topic = {
   id: "t1-programming-language-foundations",
-  subjectId: "dsa",
+  domainId: "dsa",
   name: "Programming Language Foundations",
   description:
     "Data types, operators, control flow, functions, recursion, pointers / references, strings, standard library (STL / Collections / Python built-ins).",
@@ -32,7 +32,7 @@ export const t1: Topic = {
 // t2: Arrays and Strings
 export const t2: Topic = {
   id: "t2-arrays-strings",
-  subjectId: "dsa",
+  domainId: "dsa",
   name: "Arrays and Strings",
   description:
     "Prefix sums, two pointers, sliding window (fixed and variable size), Kadane's algorithm, string reversal, palindromes, anagrams, frequency counting.",
@@ -58,7 +58,7 @@ export const t2: Topic = {
 // t3: Linked Lists
 export const t3: Topic = {
   id: "t3-linked-lists",
-  subjectId: "dsa",
+  domainId: "dsa",
   name: "Linked Lists",
   description:
     "Reverse (iterative and recursive), detect and remove a loop, find the middle, merge two sorted lists.",
@@ -81,7 +81,7 @@ export const t3: Topic = {
 // t4: Stacks and Queues
 export const t4: Topic = {
   id: "t4-stacks-queues",
-  subjectId: "dsa",
+  domainId: "dsa",
   name: "Stacks and Queues",
   description:
     "Balanced brackets, next greater element, monotonic stack, deque for Sliding Window Maximum, queue using stacks.",
@@ -107,7 +107,7 @@ export const t4: Topic = {
 // t5: Hashing
 export const t5: Topic = {
   id: "t5-hashing",
-  subjectId: "dsa",
+  domainId: "dsa",
   name: "Hashing",
   description:
     "HashMap / HashSet, counting pairs, subarray sum equals k, first non-repeating character.",
@@ -131,7 +131,7 @@ export const t5: Topic = {
 // t6: Trees
 export const t6: Topic = {
   id: "t6-trees",
-  subjectId: "dsa",
+  domainId: "dsa",
   name: "Trees",
   description:
     "Traversals (in/pre/post/level order), height, diameter, left and right view, lowest common ancestor, binary search tree insert / delete / search.",
@@ -156,7 +156,7 @@ export const t6: Topic = {
 // t7: Heaps and Priority Queues
 export const t7: Topic = {
   id: "t7-heaps-priority-queues",
-  subjectId: "dsa",
+  domainId: "dsa",
   name: "Heaps and Priority Queues",
   description:
     "k largest elements, merge k sorted lists, median of a stream.",
@@ -179,7 +179,7 @@ export const t7: Topic = {
 // t8: Graphs
 export const t8: Topic = {
   id: "t8-graphs",
-  subjectId: "dsa",
+  domainId: "dsa",
   name: "Graphs",
   description:
     "BFS, DFS, cycle detection, topological sort, shortest path (Dijkstra), connected components, grids as graphs.",
@@ -205,7 +205,7 @@ export const t8: Topic = {
 // t9: Tries
 export const t9: Topic = {
   id: "t9-tries",
-  subjectId: "dsa",
+  domainId: "dsa",
   name: "Tries",
   description:
     "Prefix search data structure for efficient retrieval of keys in a dataset of strings.",
@@ -228,7 +228,7 @@ export const t9: Topic = {
 // t10: Algorithm Design (DAA)
 export const t10: Topic = {
   id: "t10-algorithm-design-daa",
-  subjectId: "dsa",
+  domainId: "dsa",
   name: "Algorithm Design (DAA)",
   description:
     "Time and space complexity (Big-O), best / average / worst case; sorting (merge sort, quick sort, counting sort), searching (binary search), recursion and backtracking (subsets, permutations, N-Queens), greedy (activity selection, interval scheduling, coin change), DP (1D and 2D DP, knapsack, LCS, LIS, grid paths), number theory (GCD/LCM, primes sieve, modular arithmetic, trailing zeros in factorial, bit manipulation).",
@@ -263,7 +263,7 @@ export const t10: Topic = {
 // t11: Competitive Coding Practice
 export const t11: Topic = {
   id: "t11-competitive-coding",
-  subjectId: "dsa",
+  domainId: "dsa",
   name: "Competitive Coding Practice",
   description:
     "Timed practice on HackerRank / CodeChef / LeetCode style platforms: 2-3 questions in 60-90 minutes; reading constraints to pick the right approach (brute force vs optimised); explaining the approach and dry-running code in the interview, including writing code on a plain notepad with no IDE.",
@@ -284,12 +284,12 @@ export const t11: Topic = {
   resourceIds: ["r18", "r19", "r20"],
 };
 
-// --- Subject 2: DBMS ---
+// --- domain 2: DBMS ---
 
 // t12: DBMS Concepts
 export const t12: Topic = {
   id: "t12-dbms-concepts",
-  subjectId: "dbms",
+  domainId: "dbms",
   name: "DBMS Concepts",
   description:
     "DBMS vs file system, data models, 3-schema architecture, data independence; ER model: entities, attributes, relationships, cardinality, converting ER diagram to tables; relational model: keys (primary, candidate, foreign, composite, super), integrity constraints; normalisation: 1NF, 2NF, 3NF, BCNF, functional dependencies, when to denormalise.",
@@ -316,7 +316,7 @@ export const t12: Topic = {
 // t13: SQL (Hands-on)
 export const t13: Topic = {
   id: "t13-sql-hands-on",
-  subjectId: "dbms",
+  domainId: "dbms",
   name: "SQL (Hands-on)",
   description:
     "DDL, DML, DCL, TCL commands; constraints; data types; SELECT with WHERE, ORDER BY, GROUP BY, HAVING, DISTINCT, LIMIT; Joins (inner, left, right, full, self, cross); Subqueries and correlated subqueries; EXISTS / IN; CTEs (WITH clause); Window functions: ROW_NUMBER, RANK, DENSE_RANK, LAG / LEAD, running totals; Classic interview queries: Nth highest salary, duplicates, employees earning more than their manager, month-wise totals; Views, stored procedures, functions, triggers (basic).",
@@ -342,7 +342,7 @@ export const t13: Topic = {
 // t14: Transactions, Indexing and Storage
 export const t14: Topic = {
   id: "t14-transactions-indexing",
-  subjectId: "dbms",
+  domainId: "dbms",
   name: "Transactions, Indexing and Storage",
   description:
     "ACID properties, transaction states, commit and rollback; concurrency control: locks, deadlocks, isolation levels, dirty / phantom reads; indexing: B-tree / B+ tree, clustered vs non-clustered index, query optimisation basics (EXPLAIN).",
@@ -366,7 +366,7 @@ export const t14: Topic = {
 // t15: Data Analysis with SQL
 export const t15: Topic = {
   id: "t15-data-analysis-sql",
-  subjectId: "dbms",
+  domainId: "dbms",
   name: "Data Analysis with SQL",
   description:
     "Cleaning raw data, handling NULLs and duplicates, reconciling a reported number from raw tables; writing a short note that explains the approach and assumptions with the query.",
@@ -385,7 +385,7 @@ export const t15: Topic = {
 // t16: NoSQL Basics
 export const t16: Topic = {
   id: "t16-nosql",
-  subjectId: "dbms",
+  domainId: "dbms",
   name: "NoSQL Basics",
   description:
     "SQL vs NoSQL, CAP theorem, types of NoSQL (document, key-value, column, graph); MongoDB: documents, collections, CRUD, simple aggregation; Redis as a cache.",
@@ -405,12 +405,12 @@ export const t16: Topic = {
   resourceIds: ["r1", "r29", "r30"],
 };
 
-// --- Subject 3: System Design ---
+// --- domain 3: System Design ---
 
 // t17: Object-Oriented Programming and Design
 export const t17: Topic = {
   id: "t17-oop-design",
-  subjectId: "sd",
+  domainId: "sd",
   name: "Object-Oriented Programming and Design",
   description:
     "Classes and objects, encapsulation, abstraction, inheritance, polymorphism (compile time and run time), interfaces vs abstract classes; constructors, method overloading and overriding, access modifiers, static vs instance members; SOLID principles, composition vs inheritance; exception handling and basic multithreading concepts.",
@@ -440,7 +440,7 @@ export const t17: Topic = {
 // t18: Low-Level Design (LLD)
 export const t18: Topic = {
   id: "t18-low-level-design",
-  subjectId: "sd",
+  domainId: "sd",
   name: "Low-Level Design (LLD)",
   description:
     "Design patterns: Singleton, Factory, Builder, Strategy, Observer, Adapter; UML basics: class diagram, sequence diagram; practice problems: parking lot, library management, ATM, elevator, BookMyShow seat booking, splitwise.",
@@ -467,7 +467,7 @@ export const t18: Topic = {
 // t19: High-Level Design (HLD)
 export const t19: Topic = {
   id: "t19-high-level-design",
-  subjectId: "sd",
+  domainId: "sd",
   name: "High-Level Design (HLD)",
   description:
     "Client-server model, monolith vs microservices, REST APIs; scalability: vertical vs horizontal scaling, load balancers, stateless services; caching (Redis, CDN), database replication, sharding and partitioning; message queues (Kafka / RabbitMQ) and asynchronous processing; consistency, availability, latency and the CAP trade-off; practice problems: URL shortener, chat app, news feed, rate limiter, file storage.",
@@ -498,7 +498,7 @@ export const t19: Topic = {
 // t20: Explaining Your Own Project's Design
 export const t20: Topic = {
   id: "t20-project-design",
-  subjectId: "sd",
+  domainId: "sd",
   name: "Explaining Your Own Project's Design",
   description:
     "Draw the architecture of your project: front end, back end, database, external APIs, deployment; explain why each technology was chosen and what you would change to support 10x users.",
@@ -520,12 +520,12 @@ export const t20: Topic = {
   resourceIds: ["r1", "r38"],
 };
 
-// --- Subject 4: Full Stack Development ---
+// --- domain 4: Full Stack Development ---
 
 // t21: Web Fundamentals and Front End
 export const t21: Topic = {
   id: "t21-web-fundamentals-frontend",
-  subjectId: "fs",
+  domainId: "fs",
   name: "Web Fundamentals and Front End",
   description:
     "How the web works: HTTP / HTTPS, request-response, status codes, DNS, cookies, sessions, CORS; HTML5 (semantic tags, forms), CSS3 (box model, flexbox, grid, responsive design), Bootstrap / Tailwind; JavaScript: ES6+, closures, hoisting, promises, async/await, event loop, DOM manipulation, fetch API; TypeScript basics; React: components, props, state, hooks (useState, useEffect, useContext), routing, forms, calling APIs, state management (Redux / Context).",
@@ -562,7 +562,7 @@ export const t21: Topic = {
 // t22: Back End and APIs
 export const t22: Topic = {
   id: "t22-back-end-apis",
-  subjectId: "fs",
+  domainId: "fs",
   name: "Back End and APIs",
   description:
     "Node.js with Express, or Java with Spring Boot, or Python with Django / Flask / FastAPI; REST API design: routes, HTTP methods, request validation, error handling, pagination; Authentication and authorisation: sessions, JWT, OAuth basics, password hashing; Connecting to databases with an ORM (Mongoose, Hibernate / JPA, SQLAlchemy); Basic security: SQL injection, XSS, CSRF, input validation; Unit testing basics (JUnit, Jest, PyTest).",
@@ -588,7 +588,7 @@ export const t22: Topic = {
 // t23: Version Control and Project Delivery
 export const t23: Topic = {
   id: "t23-version-control",
-  subjectId: "fs",
+  domainId: "fs",
   name: "Version Control and Project Delivery",
   description:
     "Git: clone, branch, commit, merge, rebase, pull requests, resolving conflicts; GitHub profile with clean READMEs; one complete deployed full stack project (login, CRUD, database, deployed on a cloud host) that the student can explain end to end.",
@@ -606,12 +606,12 @@ export const t23: Topic = {
   resourceIds: ["r1", "r45", "r46"],
 };
 
-// --- Subject 5: Operating Systems & Computer Networks ---
+// --- domain 5: Operating Systems & Computer Networks ---
 
 // t24: Operating Systems
 export const t24: Topic = {
   id: "t24-operating-systems",
-  subjectId: "oscn",
+  domainId: "oscn",
   name: "Operating Systems",
   description:
     "OS types and functions, kernel, system calls, user vs kernel mode; processes and threads (PCB, process states, context switching, multithreading); CPU scheduling (FCFS, SJF, Round Robin, Priority); calculating waiting and turnaround time; synchronisation (critical section, mutex, semaphores, producer-consumer, dining philosophers); deadlocks (conditions, prevention, avoidance with Banker's algorithm, detection); memory management (paging, segmentation, virtual memory, page replacement FIFO / LRU / Optimal, thrashing); file systems and disk scheduling basics.",
@@ -648,7 +648,7 @@ export const t24: Topic = {
 // t25: Linux and Shell
 export const t25: Topic = {
   id: "t25-linux-shell",
-  subjectId: "oscn",
+  domainId: "oscn",
   name: "Linux and Shell",
   description:
     "File and directory commands, permissions (chmod, chown), processes (ps, top, kill), grep, find, pipes and redirection; basic shell scripting, cron jobs, package managers, SSH.",
@@ -672,7 +672,7 @@ export const t25: Topic = {
 // t26: Computer Networks
 export const t26: Topic = {
   id: "t26-computer-networks",
-  subjectId: "oscn",
+  domainId: "oscn",
   name: "Computer Networks",
   description:
     "OSI and TCP/IP models, what happens at each layer; IP addressing, subnetting, CIDR, IPv4 vs IPv6, MAC addresses, ARP; TCP vs UDP, three-way handshake, flow and congestion control; application protocols: HTTP / HTTPS, DNS, DHCP, FTP, SMTP; routing and switching basics, NAT, VLAN, firewalls, proxies; what happens when you type a URL in the browser (end-to-end).",
@@ -700,7 +700,7 @@ export const t26: Topic = {
 // t27: Security Basics
 export const t27: Topic = {
   id: "t27-security-basics",
-  subjectId: "oscn",
+  domainId: "oscn",
   name: "Security Basics",
   description:
     "CIA triad, encryption (symmetric vs asymmetric), hashing, SSL / TLS, digital certificates; common attacks: phishing, DoS / DDoS, man-in-the-middle, SQL injection, XSS; OWASP Top 10.",
@@ -725,7 +725,7 @@ export const t27: Topic = {
 // t28: Digital and Computer Organisation
 export const t28: Topic = {
   id: "t28-digital-computer-org",
-  subjectId: "oscn",
+  domainId: "oscn",
   name: "Digital and Computer Organisation",
   description:
     "Number systems and conversion (hex to binary), logic gates (XOR), flip-flops; microprocessor vs microcontroller, basics of IoT and sensors.",
@@ -744,12 +744,12 @@ export const t28: Topic = {
   resourceIds: ["r1", "r57", "r58"],
 };
 
-// --- Subject 6: Cloud & DevOps ---
+// --- domain 6: Cloud & DevOps ---
 
 // t29: Cloud Fundamentals
 export const t29: Topic = {
   id: "t29-cloud-fundamentals",
-  subjectId: "cloud",
+  domainId: "cloud",
   name: "Cloud Fundamentals",
   description:
     "Cloud models: IaaS, PaaS, SaaS; public, private, hybrid cloud; shared responsibility model; virtualisation and hypervisors, regions and availability zones, elasticity and autoscaling; core AWS services: EC2, S3, RDS, Lambda, VPC, IAM, CloudWatch (with Azure / GCP equivalents); serverless and managed services, pricing basics; cloud security: IAM roles and policies, encryption at rest and in transit.",
@@ -781,7 +781,7 @@ export const t29: Topic = {
 // t30: Containers and Orchestration
 export const t30: Topic = {
   id: "t30-containers-orchestration",
-  subjectId: "cloud",
+  domainId: "cloud",
   name: "Containers and Orchestration",
   description:
     "Docker: images, containers, Dockerfile, volumes, networking, DockerCompose; Kubernetes basics: pods, deployments, services, scaling.",
@@ -803,7 +803,7 @@ export const t30: Topic = {
 // t31: DevOps Practices
 export const t31: Topic = {
   id: "t31-devops-practices",
-  subjectId: "cloud",
+  domainId: "cloud",
   name: "DevOps Practices",
   description:
     "DevOps lifecycle, Agile and Scrum basics, SDLC models; CI/CD pipelines with GitHub Actions or Jenkins: build, test, deploy; Infrastructure as Code basics (Terraform); monitoring and logging basics (Prometheus, Grafana, ELK awareness).",
@@ -828,7 +828,7 @@ export const t31: Topic = {
 // t32: Hands-on (Cloud Deployment)
 export const t32: Topic = {
   id: "t32-cloud-hands-on",
-  subjectId: "cloud",
+  domainId: "cloud",
   name: "Hands-on: Cloud Deployment",
   description:
     "Deploy the student's full stack project on AWS / Azure using Docker and an automated CI/CD pipeline; preparation for an entry-level certification (AWS Cloud Practitioner or Azure AZ-900) is a plus.",
@@ -844,12 +844,12 @@ export const t32: Topic = {
   resourceIds: ["r1", "r67", "r68"],
 };
 
-// --- Subject 7: Generative AI / LLM / Machine Learning ---
+// --- domain 7: Generative AI / LLM / Machine Learning ---
 
 // t33: Python for Data and ML
 export const t33: Topic = {
   id: "t33-python-data-ml",
-  subjectId: "ai",
+  domainId: "ai",
   name: "Python for Data and ML",
   description:
     "Python: lists, dictionaries, comprehensions, functions, OOP in Python, file handling; NumPy, Pandas (cleaning, grouping, merging), Matplotlib / Seaborn for plots; Statistics and probability basics: mean, median, variance, distributions, correlation, hypothesis testing.",
@@ -876,7 +876,7 @@ export const t33: Topic = {
 // t34: Machine Learning
 export const t34: Topic = {
   id: "t34-machine-learning",
-  subjectId: "ai",
+  domainId: "ai",
   name: "Machine Learning",
   description:
     "Supervised vs unsupervised learning, the ML workflow (data, features, train, validate, test); regression (linear, logistic), decision trees, random forest, SVM, KNN, Naive Bayes, K-means; overfitting vs underfitting, bias-variance, cross-validation, regularisation; metrics: accuracy, precision, recall, F1, confusion matrix, ROC-AUC, RMSE; feature engineering, handling missing and imbalanced data; scikit-learn pipelines.",
@@ -907,7 +907,7 @@ export const t34: Topic = {
 // t35: Deep Learning Basics
 export const t35: Topic = {
   id: "t35-deep-learning",
-  subjectId: "ai",
+  domainId: "ai",
   name: "Deep Learning Basics",
   description:
     "Neural networks, activation functions, backpropagation, loss functions, optimisers; CNNs for images, RNN / LSTM idea, transfer learning; TensorFlow / PyTorch basics.",
@@ -932,7 +932,7 @@ export const t35: Topic = {
 // t36: Generative AI and LLMs
 export const t36: Topic = {
   id: "t36-generative-ai-llm",
-  subjectId: "ai",
+  domainId: "ai",
   name: "Generative AI and LLMs",
   description:
     "Transformers and attention (concept level), tokens, embeddings, context window; prompt engineering: zero-shot, few-shot, chain-of-thought, structured output; Retrieval-Augmented Generation (RAG): chunking, embeddings, vector databases (FAISS, Chroma, Pinecone), retrieval and answer generation; using LLM APIs (OpenAI, Gemini, Claude, Hugging Face models); LangChain / LlamaIndex basics; AI agents and tool calling (awareness); fine-tuning vs RAG; hallucination and evaluation; responsible AI: bias, privacy, safe use of AI tools.",
@@ -962,7 +962,7 @@ export const t36: Topic = {
 // t37: Hands-on (ML / GenAI)
 export const t37: Topic = {
   id: "t37-ml-genai-hands-on",
-  subjectId: "ai",
+  domainId: "ai",
   name: "Hands-on: ML / GenAI Projects",
   description:
     "One ML project (prediction or classification on a real dataset) and one GenAI project (for example a RAG chatbot on documents), both on GitHub and explainable in the interview.",

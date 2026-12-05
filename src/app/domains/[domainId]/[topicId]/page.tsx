@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, BookOpen, ExternalLink, CheckCircle2, ChevronRight } from "lucide-react";
-import { topics, getTopicResources, subjectById } from "@/data/index";
+import { topics, getTopicResources, domainById } from "@/data/index";
 import { PageHeader, BreadcrumbItem, BreadcrumbSeparator } from "@/components/design/PageHeader";
 import { DifficultyBadge } from "@/components/design/badges";
 import { Card } from "@/components/ui/card";
@@ -11,18 +11,18 @@ import { Card } from "@/components/ui/card";
 export default function TopicPage() {
   const pathname = usePathname();
 
-  // Extract subject and topic from pathname: /subjects/[subjectId]/[topicId]
+  // Extract domain and topic from pathname: /domains/[domainId]/[topicId]
   const parts = pathname.split("/").filter(Boolean);
-  const subjectId = parts[parts.length - 2] || "";
+  const domainId = parts[parts.length - 2] || "";
   const topicId = parts[parts.length - 1] || "";
 
-  const subject = subjectById[subjectId];
+  const domain = domainById[domainId];
   const topic = topics.find((t) => t.id === topicId);
 
-  if (!subject || !topic) {
+  if (!domain || !topic) {
     return (
       <div className="page-container">
-        <PageHeader title="Topic not found" description="This topic could not be found." action={<Link href="/subjects" className="text-primary underline">← Back to Subjects</Link>} />
+        <PageHeader title="Topic not found" description="This topic could not be found." action={<Link href="/domains" className="text-primary underline">← Back to Domains</Link>} />
       </div>
     );
   }
@@ -35,9 +35,9 @@ export default function TopicPage() {
       <nav className="mb-4 flex items-center gap-1.5 text-sm text-muted-foreground" aria-label="Breadcrumb">
         <BreadcrumbItem href="/">Home</BreadcrumbItem>
         <BreadcrumbSeparator />
-        <BreadcrumbItem href="/subjects">Subjects</BreadcrumbItem>
+        <BreadcrumbItem href="/domains">Domains</BreadcrumbItem>
         <BreadcrumbSeparator />
-        <BreadcrumbItem href={`/subjects/${subjectId}`}>{subject.shortName}</BreadcrumbItem>
+        <BreadcrumbItem href={`/domains/${domainId}`}>{domain.shortName}</BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem isActive>{topic.name}</BreadcrumbItem>
       </nav>
@@ -48,7 +48,7 @@ export default function TopicPage() {
           <BookOpen className="h-7 w-7" aria-hidden="true" />
         </div>
         <div className="min-w-0 flex-1">
-          <span className="text-xs font-medium text-primary">{subject.shortName}</span>
+          <span className="text-xs font-medium text-primary">{domain.shortName}</span>
           <h1 className="text-2xl md:text-3xl font-semibold tracking-tight">{topic.name}</h1>
           <p className="text-muted-foreground text-sm mt-1">{topic.description}</p>
           <div className="mt-2 flex items-center gap-2">
@@ -121,14 +121,14 @@ export default function TopicPage() {
         </Card>
       </div>
 
-      {/* Back to subject */}
+      {/* Back to domain */}
       <div className="mt-8">
         <Link
-          href={`/subjects/${subject.id}`}
+          href={`/domains/${domain.id}`}
           className="inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline transition-colors"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Back to {subject.shortName}
+          Back to {domain.shortName}
         </Link>
       </div>
     </div>

@@ -3,7 +3,7 @@ import type { Question } from "@/types";
 export const questions: Question[] = [
   {
     id: "q1",
-    subjectId: "dsa",
+    domainId: "dsa",
     topicId: "t2-arrays-strings",
     title: "Sliding Window Maximum (window size k)",
     type: "coding",
@@ -16,7 +16,7 @@ export const questions: Question[] = [
   },
   {
     id: "q2",
-    subjectId: "dsa",
+    domainId: "dsa",
     topicId: "t3-linked-lists",
     title: "Reverse a linked list",
     type: "coding",
@@ -29,7 +29,7 @@ export const questions: Question[] = [
   },
   {
     id: "q3",
-    subjectId: "dsa",
+    domainId: "dsa",
     topicId: "t2-arrays-strings",
     title: "Reverse a string and check palindrome",
     type: "coding",
@@ -42,7 +42,7 @@ export const questions: Question[] = [
   },
   {
     id: "q4",
-    subjectId: "dsa",
+    domainId: "dsa",
     topicId: "t6-trees",
     title: "Right view of a binary tree",
     type: "coding",
@@ -55,7 +55,7 @@ export const questions: Question[] = [
   },
   {
     id: "q5",
-    subjectId: "dsa",
+    domainId: "dsa",
     topicId: "t10-algorithm-design-daa",
     title: "GCD-based problem",
     type: "coding",
@@ -68,7 +68,7 @@ export const questions: Question[] = [
   },
   {
     id: "q6",
-    subjectId: "dsa",
+    domainId: "dsa",
     topicId: "t10-algorithm-design-daa",
     title: "Trailing zeros in a factorial and bit rotation",
     type: "coding",
@@ -81,7 +81,7 @@ export const questions: Question[] = [
   },
   {
     id: "q7",
-    subjectId: "dbms",
+    domainId: "dbms",
     topicId: "t13-sql-hands-on",
     title: "SQL MCQs",
     type: "mcq",
@@ -101,7 +101,7 @@ export const questions: Question[] = [
   },
   {
     id: "q8",
-    subjectId: "dbms",
+    domainId: "dbms",
     topicId: "t15-data-analysis-sql",
     title: "SQL with data engineering basics",
     type: "coding",
@@ -114,7 +114,7 @@ export const questions: Question[] = [
   },
   {
     id: "q9",
-    subjectId: "dbms",
+    domainId: "dbms",
     topicId: "t15-data-analysis-sql",
     title: "Take-home task: rebuild a finance metric from raw data using joins",
     type: "assignment",
@@ -127,7 +127,7 @@ export const questions: Question[] = [
   },
   {
     id: "q10",
-    subjectId: "dsa",
+    domainId: "dsa",
     topicId: "t10-algorithm-design-daa",
     title: "Counting point pairs",
     type: "coding",
@@ -140,7 +140,7 @@ export const questions: Question[] = [
   },
   {
     id: "q11",
-    subjectId: "dsa",
+    domainId: "dsa",
     topicId: "t1-programming-language-foundations",
     title: "C++ output prediction",
     type: "output",
@@ -153,7 +153,7 @@ export const questions: Question[] = [
   },
   {
     id: "q12",
-    subjectId: "ai",
+    domainId: "ai",
     topicId: "t33-python-data-ml",
     title: "Python coding",
     type: "coding",

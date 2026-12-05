@@ -4,61 +4,61 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { BookOpen, ExternalLink, ChevronLeft, ChevronRight, Code2, Check, CheckCircle2 } from "lucide-react";
 import { useProgress } from "@/hooks/use-progress";
-import { hackerRankSubjectById } from "@/data/hackerrank-syllabus";
+import { hackerRankDomainById } from "@/data/hackerrank-syllabus";
 import { PageHeader, BreadcrumbItem, BreadcrumbSeparator } from "@/components/design/PageHeader";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 
-export default function HackerRankSubjectPage() {
-  const params = useParams<{ subjectId: string }>();
-  const subjectId = params?.subjectId ?? "";
+export default function HackerRankDomainPage() {
+  const params = useParams<{ domainId: string }>();
+  const domainId = params?.domainId ?? "";
 
-  const subject = hackerRankSubjectById[subjectId];
+  const domain = hackerRankDomainById[domainId];
   const progress = useProgress();
 
-  if (!subject) {
+  if (!domain) {
     return (
       <div className="page-container">
-        <PageHeader title="Not found" description="Subject not found." action={<Link href="/hackerrank-preparation" className="text-primary underline">← Back to HackerRank Preparation</Link>} />
+        <PageHeader title="Not found" description="Domain not found." action={<Link href="/hackerrank-preparation" className="text-primary underline">← Back to HackerRank Preparation</Link>} />
       </div>
     );
   }
 
-  // Progress tracking for this subject
-  const subjectTopicIds: string[] = [];
-  subject.units.forEach((unit) => {
+  // Progress tracking for this domain
+  const domainTopicIds: string[] = [];
+  domain.units.forEach((unit) => {
     unit.topics.forEach((topic) => {
-      subjectTopicIds.push(topic.id);
+      domainTopicIds.push(topic.id);
     });
   });
 
   // Initialize lastVisitedUnit if not set
-  const storedLastVisited = progress.getLastVisitedUnit(subjectId);
+  const storedLastVisited = progress.getLastVisitedUnit(domainId);
   if (!storedLastVisited) {
-    progress.setLastVisitedUnit(subjectId, subject.units[0]?.id ?? "");
+    progress.setLastVisitedUnit(domainId, domain.units[0]?.id ?? "");
   }
 
-  const lastVisitedUnitId = progress.getLastVisitedUnit(subjectId) ?? subject.units[0]?.id ?? "";
+  const lastVisitedUnitId = progress.getLastVisitedUnit(domainId) ?? domain.units[0]?.id ?? "";
 
   // Current unit index
-  const currentUnitIndex = subject.units.findIndex((u) => u.id === lastVisitedUnitId);
+  const currentUnitIndex = domain.units.findIndex((u) => u.id === lastVisitedUnitId);
 
-  // Total topics for this subject
-  const totalSubjectTopics = subjectTopicIds.length;
-  const { percentage: subjectPct } = progress.getSubjectProgress(totalSubjectTopics);
+  // Total topics for this domain
+  const totalDomainTopics = domainTopicIds.length;
+  const { percentage: domainPct } = progress.getDomainProgress(totalDomainTopics);
 
-  // Calculate overall completion for this subject from progress
+  // Calculate overall completion for this domain from progress
   const completedTopicCount = Object.values(progress.topicStatus).filter(
     (status) => status === "completed"
   ).length;
 
   // Determine previous and next units
-  const prevUnit = currentUnitIndex > 0 ? subject.units[currentUnitIndex - 1] : null;
-  const nextUnit = currentUnitIndex < subject.units.length - 1 ? subject.units[currentUnitIndex + 1] : null;
+  const prevUnit = currentUnitIndex > 0 ? domain.units[currentUnitIndex - 1] : null;
+  const nextUnit = currentUnitIndex < domain.units.length - 1 ? domain.units[currentUnitIndex + 1] : null;
 
-  const colorHex = subjectColorHex(subject.color);
+  const colorHex = domainColorHex(domain.color);
 
   return (
     <main className="flex-1 min-h-0">
@@ -69,7 +69,7 @@ export default function HackerRankSubjectPage() {
           <BreadcrumbSeparator />
           <BreadcrumbItem href="/hackerrank-preparation">HackerRank Preparation</BreadcrumbItem>
           <BreadcrumbSeparator />
-          <BreadcrumbItem isActive>{subject.name}</BreadcrumbItem>
+          <BreadcrumbItem isActive>{domain.name}</BreadcrumbItem>
         </nav>
 
         {/* Header section */}
@@ -79,17 +79,17 @@ export default function HackerRankSubjectPage() {
           <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-2xl">
               <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-primary">
-                <Code2 className="h-3.5 w-3.5" /> Subject guide {subject.shortName}
+                <Code2 className="h-3.5 w-3.5" /> domain guide {domain.shortName}
               </div>
-              <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{subject.name}</h1>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{subject.description}</p>
+              <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{domain.name}</h1>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{domain.description}</p>
             </div>
             <div className="flex shrink-0 items-center gap-3 rounded-xl border border-border/70 bg-background/80 px-4 py-3">
               <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${colorHex}18 text-primary`}>
                 <Code2 className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-lg font-semibold leading-none">{totalSubjectTopics}</p>
+                <p className="text-lg font-semibold leading-none">{totalDomainTopics}</p>
                 <p className="mt-1 text-xs text-muted-foreground">topics</p>
               </div>
             </div>
@@ -97,10 +97,10 @@ export default function HackerRankSubjectPage() {
           <section className="relative mt-6 max-w-lg">
             <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
               <span className="text-muted-foreground">Your progress</span>
-              <span className="font-semibold">{completedTopicCount} of {totalSubjectTopics} complete</span>
+              <span className="font-semibold">{completedTopicCount} of {totalDomainTopics} complete</span>
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-muted">
-              <Progress value={subjectPct} />
+              <Progress value={domainPct} />
             </div>
           </section>
         </section>
@@ -113,14 +113,14 @@ export default function HackerRankSubjectPage() {
               <p className="mt-1 text-sm text-muted-foreground">Work through units from basic to advanced.</p>
             </div>
             <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-              <span>{subject.units.length} units</span>
-              {subjectPct > 0 ? ` — {completedTopicCount} complete` : ""}
+              <span>{domain.units.length} units</span>
+              {domainPct > 0 ? ` — {completedTopicCount} complete` : ""}
             </div>
           </div>
 
           {/* Unit accordions */}
           <div className="space-y-3">
-            {subject.units.map((unit, unitIndex) => {
+            {domain.units.map((unit, unitIndex) => {
               const unitTopicCount = unit.topics.length;
               const unitCompletedCount = unit.topics.filter(
                 (t) => progress.topicStatus[t.id] === "completed"
@@ -175,16 +175,16 @@ export default function HackerRankSubjectPage() {
                         <div className="flex items-center gap-2">
                           {unitIndex > 0 && (
                             <button
-                              onClick={() => progress.setLastVisitedUnit(subjectId, subject.units[unitIndex - 1].id)}
+                              onClick={() => progress.setLastVisitedUnit(domainId, domain.units[unitIndex - 1].id)}
                               className="text-muted-foreground hover:text-primary transition-colors p-1 rounded-lg hover:bg-primary/5"
                               aria-label="Previous unit"
                             >
                               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                             </button>
                           )}
-                          {unitIndex < subject.units.length - 1 && (
+                          {unitIndex < domain.units.length - 1 && (
                             <button
-                              onClick={() => progress.setLastVisitedUnit(subjectId, subject.units[unitIndex + 1].id)}
+                              onClick={() => progress.setLastVisitedUnit(domainId, domain.units[unitIndex + 1].id)}
                               className="text-muted-foreground hover:text-primary transition-colors p-1 rounded-lg hover:bg-primary/5"
                               aria-label="Next unit"
                             >
@@ -290,12 +290,12 @@ export default function HackerRankSubjectPage() {
           </div>
         </section>
 
-        {/* Navigation: Previous/Next unit and Back to Subjects */}
+        {/* Navigation: Previous/Next unit and Back to Domains */}
         <section className="pt-8 border-t border-border/60">
           <div className="flex flex-wrap gap-3">
             {prevUnit && (
               <button
-                onClick={() => progress.setLastVisitedUnit(subjectId, prevUnit.id)}
+                onClick={() => progress.setLastVisitedUnit(domainId, prevUnit.id)}
                 className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-primary bg-primary/5 border border-primary/10 hover:bg-primary/10 transition-colors"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -304,7 +304,7 @@ export default function HackerRankSubjectPage() {
             )}
             {nextUnit && (
               <button
-                onClick={() => progress.setLastVisitedUnit(subjectId, nextUnit.id)}
+                onClick={() => progress.setLastVisitedUnit(domainId, nextUnit.id)}
                 className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-primary bg-primary/5 border border-primary/10 hover:bg-primary/10 transition-colors"
               >
                 <span>Next Unit: {nextUnit.title}</span>
@@ -316,7 +316,7 @@ export default function HackerRankSubjectPage() {
               className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-muted-foreground bg-muted/5 border border-muted/10 hover:bg-muted/10 transition-colors"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-              Back to Subjects
+              Back to Domains
             </Link>
           </div>
         </section>
@@ -325,7 +325,7 @@ export default function HackerRankSubjectPage() {
   );
 }
 
-function subjectColorHex(color: string): string {
+function domainColorHex(color: string): string {
   const mapping: Record<string, string> = {
     "bg-blue-500": "#2563eb",
     "bg-emerald-500": "#059669",

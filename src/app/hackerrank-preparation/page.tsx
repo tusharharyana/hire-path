@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { BookOpen, Clock, ExternalLink, ChevronRight } from "lucide-react";
 import { useProgress } from "@/hooks/use-progress";
-import { hackerRankSubjects, hackerRankStats } from "@/data/hackerrank-syllabus";
+import { hackerRankDomains, hackerRankStats } from "@/data/hackerrank-syllabus";
 import { PageHeader, BreadcrumbItem, BreadcrumbSeparator } from "@/components/design/PageHeader";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 
-function subjectBadgeColor(color: string): string {
+function getDomainBadgeColor(color: string): string {
   const mapping: Record<string, string> = {
     "bg-blue-500": "bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400",
     "bg-emerald-500": "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400",
@@ -22,7 +22,7 @@ function subjectBadgeColor(color: string): string {
   return mapping[color] ?? "bg-muted text-muted-foreground";
 }
 
-function getSubjectColorHex(color: string): string {
+function getDomainColorHex(color: string): string {
   const mapping: Record<string, string> = {
     "bg-blue-500": "#2563eb",
     "bg-emerald-500": "#059669",
@@ -38,26 +38,26 @@ function getSubjectColorHex(color: string): string {
 export default function HackerRankPreparationPage() {
   const progress = useProgress();
 
-  const subjects = hackerRankSubjects;
+  const domains = hackerRankDomains;
   const stats = hackerRankStats;
 
-  // Count total topics across all subjects for overall progress
-  const allSubjectTopicIds: string[] = [];
-  subjects.forEach((s) => {
+  // Count total topics across all domains for overall progress
+  const allDomainTopicIds: string[] = [];
+  domains.forEach((s) => {
     s.units.forEach((u) => {
       u.topics.forEach((t) => {
-        allSubjectTopicIds.push(t.id);
+        allDomainTopicIds.push(t.id);
       });
     });
   });
-  const overallProgress = progress.getOverallCompletion(allSubjectTopicIds);
+  const overallProgress = progress.getOverallCompletion(allDomainTopicIds);
   const completedTopics = Object.values(progress.topicStatus).filter(
     (status) => status === "completed"
   ).length;
 
-  const unitBySubject: Record<string, number> = {};
-  subjects.forEach((s) => {
-    unitBySubject[s.id] = s.units.length;
+  const unitByDomain: Record<string, number> = {};
+  domains.forEach((s) => {
+    unitByDomain[s.id] = s.units.length;
   });
 
 
@@ -68,7 +68,7 @@ export default function HackerRankPreparationPage() {
           title="HackerRank Preparation"
           description={
             <>
-              Guided preparation for the HackerRank assessment across {subjects.length} subjects.{" "}
+              Guided preparation for the HackerRank assessment across {domains.length} domains.{" "}
               Work through every unit from basic to advanced, track progress, and resume where you left off.
             </>
           }
@@ -100,8 +100,8 @@ export default function HackerRankPreparationPage() {
                 <Clock className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-xs font-medium text-muted-foreground">Total Subjects</p>
-                <p className="text-2xl font-semibold tracking-tight">{subjects.length}</p>
+                <p className="text-xs font-medium text-muted-foreground">Total domains</p>
+                <p className="text-2xl font-semibold tracking-tight">{domains.length}</p>
               </div>
             </div>
           </Card>
@@ -133,37 +133,37 @@ export default function HackerRankPreparationPage() {
         <section className="mb-9">
           <div className="flex items-center justify-between mb-2 text-sm">
             <span className="text-muted-foreground">Overall completion</span>
-            <span className="font-medium text-foreground">{completedTopics} / {allSubjectTopicIds.length} topics completed</span>
+            <span className="font-medium text-foreground">{completedTopics} / {allDomainTopicIds.length} topics completed</span>
           </div>
           <div className="h-2 overflow-hidden rounded-full bg-muted">
             <Progress value={overallProgress} />
           </div>
         </section>
 
-        {/* Subject cards */}
+        {/* domain cards */}
         <div className="mb-4 flex items-end justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold tracking-tight">Subjects</h2>
+            <h2 className="text-lg font-semibold tracking-tight">Domains</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Pick a subject to begin. Topics are arranged from basic to advanced.
+              Pick a domain to begin. Topics are arranged from basic to advanced.
             </p>
           </div>
 
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {subjects.map((subject) => {
-            const unitCount = unitBySubject[subject.id] ?? 0;
-            const totalTopicsInSubject = subject.units.reduce(
+          {domains.map((domain) => {
+            const unitCount = unitByDomain[domain.id] ?? 0;
+            const totalTopicsInDomain = domain.units.reduce(
               (sum, u) => sum + u.topics.length,
               0
             );
-            const { percentage } = progress.getSubjectProgress(totalTopicsInSubject);
-            const colorHex = getSubjectColorHex(subject.color);
+            const { percentage } = progress.getDomainProgress(totalTopicsInDomain);
+            const colorHex = getDomainColorHex(domain.color);
             return (
               <Link
-                key={subject.id}
-                href={`/hackerrank-preparation/subject/${subject.id}`}
+                key={domain.id}
+                href={`/hackerrank-preparation__domain_ROUTE__${domain.id}`}
                 className={cn(
                   "group relative flex flex-col rounded-2xl border border-border/80 bg-card p-5 shadow-sm card-hover",
                   "overflow-hidden"
@@ -173,20 +173,20 @@ export default function HackerRankPreparationPage() {
                 <div className="flex items-start justify-between gap-3 w-full mb-3">
                   <div className="flex items-center gap-2">
                     <div className="h-10 w-10 rounded-2xl flex items-center justify-center font-bold text-xs shadow-sm ring-4 ring-background" style={{ backgroundColor: `${colorHex}18`, color: colorHex }}>
-                      {subject.shortName.slice(0, 3).toUpperCase()}
+                      {domain.shortName.slice(0, 3).toUpperCase()}
                     </div>
                     <div className="min-w-0">
-                      <h3 className="font-semibold leading-tight">{subject.name}</h3>
+                      <h3 className="font-semibold leading-tight">{domain.name}</h3>
                       <p className="mt-1 text-[11px] text-muted-foreground leading-none">
-                        {subject.shortName}
+                        {domain.shortName}
                       </p>
                     </div>
                   </div>
-                  <span className={cn("inline-flex shrink-0 items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold", subjectBadgeColor(subject.color))}>
+                  <span className={cn("inline-flex shrink-0 items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold", getDomainBadgeColor(domain.color))}>
                     <BookOpen className="h-3 w-3" /> {unitCount} units
                   </span>
                 </div>
-                <p className="text-sm leading-relaxed text-muted-foreground line-clamp-3 mb-auto">{subject.description}</p>
+                <p className="text-sm leading-relaxed text-muted-foreground line-clamp-3 mb-auto">{domain.description}</p>
                 <div className="mt-4 pt-4 border-t border-border/60">
                   <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
                     <span>Progress</span>
@@ -198,10 +198,10 @@ export default function HackerRankPreparationPage() {
                 </div>
                 <div className="mt-4 flex items-center gap-2">
                   <span className="text-[11px] font-medium text-muted-foreground">
-                    {subject.units.reduce((sum, u) => sum + u.topics.length, 0)} topics
+                    {domain.units.reduce((sum, u) => sum + u.topics.length, 0)} topics
                   </span>
                   <Link
-                    href={`/hackerrank-preparation/subject/${subject.id}`}
+                    href={`/hackerrank-preparation__domain_ROUTE__${domain.id}`}
                     className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-primary underline-offset-4 hover:underline transition-colors"
                   >
                     Continue Learning <ChevronRight className="h-3 w-3" aria-hidden="true" />
@@ -215,7 +215,7 @@ export default function HackerRankPreparationPage() {
         {/* Footer hint */}
         <div className="mt-10 rounded-xl bg-secondary p-5 text-center text-sm">
           <p className="text-muted-foreground">
-            <span className="font-medium">Tip:</span> Start with your own subject, then spend time on DSA,
+            <span className="font-medium">Tip:</span> Start with your own domain, then spend time on DSA,
             since it appears in almost every placement test. Practise on HackerRank itself before the test
             so you are comfortable with its editor, test cases, and time limits.
           </p>

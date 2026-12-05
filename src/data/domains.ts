@@ -1,6 +1,6 @@
-import type { Subject } from "@/types";
+import type { Domain } from "@/types";
 
-export const subjects: Subject[] = [
+export const domains: Domain[] = [
   {
     id: "dsa",
     name: "Data Structures & Algorithms",
@@ -117,7 +117,7 @@ export const subjects: Subject[] = [
   },
 ];
 
-export const subjectById: Record<string, Subject> = subjects.reduce(
+export const domainById: Record<string, Domain> = domains.reduce(
   (acc, s) => ({ ...acc, [s.id]: s }),
-  {} as Record<string, Subject>
+  {} as Record<string, Domain>
 );

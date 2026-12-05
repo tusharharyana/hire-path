@@ -3,7 +3,7 @@ import type { ResourceType, ResourceDifficulty } from "@/types";
 // ============================================================
 // HackerRank Preparation Syllabus Data
 // Source: Faculty Preparation Syllabus – HackerRank Assessment (10 pages)
-// Document structure: Subject → Unit → Topic → Subtopic → Learning Resources
+// Document structure: domain → Unit → Topic → Subtopic → Learning Resources
 //
 // All resource URLs are extracted directly from the DOCX hyperlinks.
 // ============================================================
@@ -37,7 +37,7 @@ export interface SyllabusTopic {
   isOptional?: boolean;
 }
 
-export interface SyllabusSubject {
+export interface SyllabusDomain {
   id: string;
   name: string;
   shortName: string;
@@ -49,7 +49,7 @@ export interface SyllabusSubject {
 
 export interface SyllabusResource {
   id: string;
-  subjectId: string;
+  domainId: string;
   title: string;
   website: string;
   url: string;
@@ -58,13 +58,13 @@ export interface SyllabusResource {
   difficulty: ResourceDifficulty;
 }
 
-// Central registry of all subject-level resources (applicable to entire subject,
-// not mapped to a specific topic). These appear under each subject landing page.
-export const subjectLevelResources: Record<string, SyllabusResource[]> = {
+// Central registry of all domain-level resources (applicable to entire domain,
+// not mapped to a specific topic). These appear under each domain landing page.
+export const domainLevelResources: Record<string, SyllabusResource[]> = {
   "dsa-hr": [
     {
       id: "res-dsa-cses",
-      subjectId: "dsa-hr",
+      domainId: "dsa-hr",
       title: "CSES Problem Set",
       website: "CSES",
       url: "https://cses.fi/problemset/",
@@ -74,7 +74,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
     },
     {
       id: "res-dsa-codeforces",
-      subjectId: "dsa-hr",
+      domainId: "dsa-hr",
       title: "Codeforces Problemset",
       website: "Codeforces",
       url: "https://codeforces.com/problemset",
@@ -84,7 +84,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
     },
     {
       id: "res-dsa-geeksforgeeks",
-      subjectId: "dsa-hr",
+      domainId: "dsa-hr",
       title: "GeeksforGeeks",
       website: "GeeksforGeeks",
       url: "https://www.geeksforgeeks.org/explore",
@@ -94,7 +94,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
     },
     {
       id: "res-dsa-nptel",
-      subjectId: "dsa-hr",
+      domainId: "dsa-hr",
       title: "NPTEL",
       website: "NPTEL",
       url: "https://nptel.ac.in/",
@@ -104,7 +104,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
     },
     {
       id: "res-dsa-leetcode-75",
-      subjectId: "dsa-hr",
+      domainId: "dsa-hr",
       title: "LeetCode – LeetCode 75",
       website: "LeetCode",
       url: "https://leetcode.com/studyplan/leetcode-75/",
@@ -114,7 +114,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
     },
     {
       id: "res-dsa-leetcode-top-150",
-      subjectId: "dsa-hr",
+      domainId: "dsa-hr",
       title: "LeetCode – Top Interview 150",
       website: "LeetCode",
       url: "https://leetcode.com/studyplan/top-interview-150/",
@@ -124,7 +124,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
     },
     {
       id: "res-dsa-hackerrank-cert",
-      subjectId: "dsa-hr",
+      domainId: "dsa-hr",
       title: "HackerRank Skills Certification",
       website: "HackerRank",
       url: "https://www.hackerrank.com/skills-verification",
@@ -136,7 +136,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
   "fs-hr": [
     {
       id: "res-fs-geeksforgeeks",
-      subjectId: "fs-hr",
+      domainId: "fs-hr",
       title: "GeeksforGeeks",
       website: "GeeksforGeeks",
       url: "https://www.geeksforgeeks.org/explore",
@@ -146,7 +146,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
     },
     {
       id: "res-fs-nptel",
-      subjectId: "fs-hr",
+      domainId: "fs-hr",
       title: "NPTEL",
       website: "NPTEL",
       url: "https://nptel.ac.in/",
@@ -156,7 +156,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
     },
     {
       id: "res-fs-hackerrank-cert",
-      subjectId: "fs-hr",
+      domainId: "fs-hr",
       title: "HackerRank Skills Certification",
       website: "HackerRank",
       url: "https://www.hackerrank.com/skills-verification",
@@ -168,7 +168,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
   "oscn-hr": [
     {
       id: "res-oscn-geeksforgeeks",
-      subjectId: "oscn-hr",
+      domainId: "oscn-hr",
       title: "GeeksforGeeks",
       website: "GeeksforGeeks",
       url: "https://www.geeksforgeeks.org/explore",
@@ -178,7 +178,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
     },
     {
       id: "res-oscn-nptel",
-      subjectId: "oscn-hr",
+      domainId: "oscn-hr",
       title: "NPTEL",
       website: "NPTEL",
       url: "https://nptel.ac.in/",
@@ -188,7 +188,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
     },
     {
       id: "res-oscn-hackerrank-cert",
-      subjectId: "oscn-hr",
+      domainId: "oscn-hr",
       title: "HackerRank Skills Certification",
       website: "HackerRank",
       url: "https://www.hackerrank.com/skills-verification",
@@ -200,7 +200,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
   "sd-hr": [
     {
       id: "res-sd-geeksforgeeks",
-      subjectId: "sd-hr",
+      domainId: "sd-hr",
       title: "GeeksforGeeks",
       website: "GeeksforGeeks",
       url: "https://www.geeksforgeeks.org/explore",
@@ -210,7 +210,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
     },
     {
       id: "res-sd-nptel",
-      subjectId: "sd-hr",
+      domainId: "sd-hr",
       title: "NPTEL",
       website: "NPTEL",
       url: "https://nptel.ac.in/",
@@ -220,7 +220,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
     },
     {
       id: "res-sd-hackerrank-cert",
-      subjectId: "sd-hr",
+      domainId: "sd-hr",
       title: "HackerRank Skills Certification",
       website: "HackerRank",
       url: "https://www.hackerrank.com/skills-verification",
@@ -232,7 +232,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
   "ai-hr": [
     {
       id: "res-ai-geeksforgeeks",
-      subjectId: "ai-hr",
+      domainId: "ai-hr",
       title: "GeeksforGeeks",
       website: "GeeksforGeeks",
       url: "https://www.geeksforgeeks.org/explore",
@@ -242,7 +242,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
     },
     {
       id: "res-ai-nptel",
-      subjectId: "ai-hr",
+      domainId: "ai-hr",
       title: "NPTEL",
       website: "NPTEL",
       url: "https://nptel.ac.in/",
@@ -252,7 +252,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
     },
     {
       id: "res-ai-hackerrank-ai",
-      subjectId: "ai-hr",
+      domainId: "ai-hr",
       title: "HackerRank – Artificial Intelligence",
       website: "HackerRank",
       url: "https://www.hackerrank.com/domains/ai",
@@ -262,7 +262,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
     },
     {
       id: "res-ai-hackerrank-cert",
-      subjectId: "ai-hr",
+      domainId: "ai-hr",
       title: "HackerRank Skills Certification",
       website: "HackerRank",
       url: "https://www.hackerrank.com/skills-verification",
@@ -274,7 +274,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
   "dbms-hr": [
     {
       id: "res-dbms-geeksforgeeks",
-      subjectId: "dbms-hr",
+      domainId: "dbms-hr",
       title: "GeeksforGeeks",
       website: "GeeksforGeeks",
       url: "https://www.geeksforgeeks.org/explore",
@@ -284,7 +284,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
     },
     {
       id: "res-dbms-nptel",
-      subjectId: "dbms-hr",
+      domainId: "dbms-hr",
       title: "NPTEL",
       website: "NPTEL",
       url: "https://nptel.ac.in/",
@@ -294,7 +294,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
     },
     {
       id: "res-dbms-hackerrank-cert",
-      subjectId: "dbms-hr",
+      domainId: "dbms-hr",
       title: "HackerRank Skills Certification",
       website: "HackerRank",
       url: "https://www.hackerrank.com/skills-verification",
@@ -306,7 +306,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
   "devops-hr": [
     {
       id: "res-devops-geeksforgeeks",
-      subjectId: "devops-hr",
+      domainId: "devops-hr",
       title: "GeeksforGeeks",
       website: "GeeksforGeeks",
       url: "https://www.geeksforgeeks.org/explore",
@@ -316,7 +316,7 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
     },
     {
       id: "res-devops-nptel",
-      subjectId: "devops-hr",
+      domainId: "devops-hr",
       title: "NPTEL",
       website: "NPTEL",
       url: "https://nptel.ac.in/",
@@ -326,17 +326,17 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
     },
     {
       id: "res-devops-roadmap",
-      subjectId: "devops-hr",
+      domainId: "devops-hr",
       title: "roadmap.sh – DevOps",
       website: "roadmap.sh",
       url: "https://roadmap.sh/devops",
-      description: "Topic checklist for the whole subject",
+      description: "Topic checklist for the whole domain",
       type: "Article",
       difficulty: "Beginner",
     },
     {
       id: "res-devops-hackerrank-cert",
-      subjectId: "devops-hr",
+      domainId: "devops-hr",
       title: "HackerRank Skills Certification",
       website: "HackerRank",
       url: "https://www.hackerrank.com/skills-verification",
@@ -351,12 +351,12 @@ export const subjectLevelResources: Record<string, SyllabusResource[]> = {
 // 1. DSA & Competitive Coding
 // ============================================================
 
-export const dsaSyllabusSubject: SyllabusSubject = {
+export const dsaSyllabusDomain: SyllabusDomain = {
   id: "dsa-hr",
   name: "DSA & Competitive Coding",
   shortName: "DSA",
   description:
-    "This is the most heavily tested subject. The paper will have coding questions at three levels, so prepare from the foundation level upwards.",
+    "This is the most heavily tested domain. The paper will have coding questions at three levels, so prepare from the foundation level upwards.",
   icon: "BarChart3",
   color: "bg-blue-500",
   units: [
@@ -920,7 +920,7 @@ export const dsaSyllabusSubject: SyllabusSubject = {
   ],
 };
 
-// Practice note for DSA subject
+// Practice note for DSA domain
 export const dsaPracticeNote =
   "Practice: LeetCode / HackerRank medium sets for Units 2–4; hard sets and timed contests for Units 5–6.";
 
@@ -928,7 +928,7 @@ export const dsaPracticeNote =
 // 2. Full Stack Development (MERN)
 // ============================================================
 
-export const fsSyllabusSubject: SyllabusSubject = {
+export const fsSyllabusDomain: SyllabusDomain = {
   id: "fs-hr",
   name: "Full Stack Development (MERN)",
   shortName: "Full Stack",
@@ -1287,7 +1287,7 @@ export const fsPracticeNote = "";
 // 3. Operating Systems & Computer Networks
 // ============================================================
 
-export const oscnSyllabusSubject: SyllabusSubject = {
+export const oscnSyllabusDomain: SyllabusDomain = {
   id: "oscn-hr",
   name: "Operating Systems & Computer Networks",
   shortName: "OS & CN",
@@ -1708,7 +1708,7 @@ export const oscnPracticeNote = "";
 // 4. System Design (LLD & HLD)
 // ============================================================
 
-export const sdSyllabusSubject: SyllabusSubject = {
+export const sdSyllabusDomain: SyllabusDomain = {
   id: "sd-hr",
   name: "System Design (LLD & HLD)",
   shortName: "System Design",
@@ -1946,7 +1946,7 @@ export const sdPracticeNote = "";
 // 5. Artificial Intelligence (Agentic AI, RAG & LLMs)
 // ============================================================
 
-export const aiSyllabusSubject: SyllabusSubject = {
+export const aiSyllabusDomain: SyllabusDomain = {
   id: "ai-hr",
   name: "Artificial Intelligence (Agentic AI, RAG & LLMs)",
   shortName: "AI",
@@ -2288,7 +2288,7 @@ export const aiPracticeNote = "";
 // 6. DBMS (SQL, MongoDB & NoSQL)
 // ============================================================
 
-export const dbmsSyllabusSubject: SyllabusSubject = {
+export const dbmsSyllabusDomain: SyllabusDomain = {
   id: "dbms-hr",
   name: "DBMS (SQL, MongoDB & NoSQL)",
   shortName: "DBMS",
@@ -2582,7 +2582,7 @@ export const dbmsPracticeNote =
 // 7. DevOps & Cloud Computing
 // ============================================================
 
-export const devopsSyllabusSubject: SyllabusSubject = {
+export const devopsSyllabusDomain: SyllabusDomain = {
   id: "devops-hr",
   name: "DevOps & Cloud Computing",
   shortName: "DevOps & Cloud",
@@ -2899,34 +2899,34 @@ export const devopsSyllabusSubject: SyllabusSubject = {
 export const devopsPracticeNote = "";
 
 // ============================================================
-// All subjects combined
+// All domains combined
 // ============================================================
 
-export const hackerRankSubjects: SyllabusSubject[] = [
-  dsaSyllabusSubject,
-  fsSyllabusSubject,
-  oscnSyllabusSubject,
-  sdSyllabusSubject,
-  aiSyllabusSubject,
-  dbmsSyllabusSubject,
-  devopsSyllabusSubject,
+export const hackerRankDomains: SyllabusDomain[] = [
+  dsaSyllabusDomain,
+  fsSyllabusDomain,
+  oscnSyllabusDomain,
+  sdSyllabusDomain,
+  aiSyllabusDomain,
+  dbmsSyllabusDomain,
+  devopsSyllabusDomain,
 ];
 
-export const hackerRankSubjectById: Record<string, SyllabusSubject> =
-  hackerRankSubjects.reduce(
+export const hackerRankDomainById: Record<string, SyllabusDomain> =
+  hackerRankDomains.reduce(
     (acc, s) => ({ ...acc, [s.id]: s }),
-    {} as Record<string, SyllabusSubject>
+    {} as Record<string, SyllabusDomain>
   );
 
 // ============================================================
 // Aggregated stats
 // ============================================================
 
-export function computeStats(subjects: SyllabusSubject[]) {
+export function computeStats(domains: SyllabusDomain[]) {
   let totalUnits = 0;
   let totalTopics = 0;
   let totalResources = 0;
-  subjects.forEach((s) => {
+  domains.forEach((s) => {
     totalUnits += s.units.length;
     s.units.forEach((u) => {
       totalTopics += u.topics.length;
@@ -2938,4 +2938,4 @@ export function computeStats(subjects: SyllabusSubject[]) {
   return { totalUnits, totalTopics, totalResources };
 }
 
-export const hackerRankStats = computeStats(hackerRankSubjects);
+export const hackerRankStats = computeStats(hackerRankDomains);

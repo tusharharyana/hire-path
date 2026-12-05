@@ -7,7 +7,7 @@ export const companies: Company[] = [
     name: "Blue Yonder",
     description:
       "Supply chain and commerce tech company. Asked: Sliding Window Maximum (window size k), SQL MCQs, cloud MCQs, CS aptitude. Students struggled with hidden test cases on the coding question.",
-    askedInSubjects: ["dsa", "dbms", "cloud"],
+    askedInDomains: ["dsa", "dbms", "cloud"],
     askedTopics: ["Sliding Window Maximum", "SQL MCQs", "Cloud MCQs"],
     feedbackType: "experience",
     struggle: "Hidden test cases failed on coding question",
@@ -17,7 +17,7 @@ export const companies: Company[] = [
     name: "GreyB Analytics",
     description:
       "Patent research and analytics. Asked: Sliding Window Maximum, SQL, OS and system design in interview, recent technologies. Students struggled with awareness of technologies from the last 2-3 months.",
-    askedInSubjects: ["dsa", "dbms", "oscn", "sd"],
+    askedInDomains: ["dsa", "dbms", "oscn", "sd"],
     askedTopics: ["Sliding Window Maximum", "SQL", "OS", "System Design"],
     feedbackType: "experience",
     struggle: "Not aware of technologies from the last 2-3 months",
@@ -27,7 +27,7 @@ export const companies: Company[] = [
     name: "KPMG India",
     description:
       "Consulting and professional services. Asked: Linked list reversal, medium DSA, GenAI, RAG, LLM, cyber security, cloud, OS, CN, Linux, OOPS, algorithms written on notepad. Students struggled with deep CS fundamentals and project explanation.",
-    askedInSubjects: ["dsa", "ai", "oscn", "sd", "cloud"],
+    askedInDomains: ["dsa", "ai", "oscn", "sd", "cloud"],
     askedTopics: [
       "Linked list reversal",
       "Medium DSA",
@@ -48,7 +48,7 @@ export const companies: Company[] = [
     name: "Vehant Technologies",
     description:
       "AI-based video surveillance. Asked: 3 DSA questions (tree right view, counting point pairs, strings, GCD), C++ output prediction, ML basics. Students struggled with C++ output questions and tricky problems.",
-    askedInSubjects: ["dsa", "ai"],
+    askedInDomains: ["dsa", "ai"],
     askedTopics: [
       "Tree right view",
       "Counting point pairs",
@@ -65,7 +65,7 @@ export const companies: Company[] = [
     name: "Cubastion Consulting",
     description:
       "Consulting services. Asked: DSA, SQL, CN, OS, string reverse, palindromes, trailing zeros in factorial, project deep-dive. Students struggled with explaining projects with confidence.",
-    askedInSubjects: ["dsa", "dbms", "oscn", "sd"],
+    askedInDomains: ["dsa", "dbms", "oscn", "sd"],
     askedTopics: [
       "DSA",
       "SQL",
@@ -84,7 +84,7 @@ export const companies: Company[] = [
     name: "Navikenz",
     description:
       "AI and data services. Asked: SQL, data engineering basics, AI/ML, DBMS, Python coding, project cross-questioning. Students struggled with project depth.",
-    askedInSubjects: ["dsa", "dbms", "ai"],
+    askedInDomains: ["dsa", "dbms", "ai"],
     askedTopics: [
       "SQL",
       "Data engineering basics",
@@ -101,7 +101,7 @@ export const companies: Company[] = [
     name: "Xeno (GetXeno)",
     description:
       "Finance automation platform. Asked: Take-home SQL assignment (reconcile a finance metric from raw data), SQL joins, data analysis, ML. Students struggled with assignment not matching what the company wanted.",
-    askedInSubjects: ["dbms", "ai"],
+    askedInDomains: ["dbms", "ai"],
     askedTopics: [
       "Take-home SQL assignment",
       "SQL joins",
@@ -117,7 +117,7 @@ export const companies: Company[] = [
     name: "Capgemini",
     description:
       "Global consulting and IT services. Asked in: DSA, GenAI / LLM, System Design.",
-    askedInSubjects: ["dsa", "ai", "sd"],
+    askedInDomains: ["dsa", "ai", "sd"],
     askedTopics: ["DSA", "GenAI", "LLM", "System Design"],
     feedbackType: "experience",
   },
@@ -126,7 +126,7 @@ export const companies: Company[] = [
     name: "AuthBridge",
     description:
       "Identity verification and background checks. Asked in: DSA, DBMS, NoSQL, System Design, Full Stack, ML, Cloud.",
-    askedInSubjects: ["dsa", "dbms", "sd", "fs", "ai", "cloud"],
+    askedInDomains: ["dsa", "dbms", "sd", "fs", "ai", "cloud"],
     askedTopics: [
       "DSA",
       "DBMS",
@@ -143,7 +143,7 @@ export const companies: Company[] = [
     name: "Tech Mahindra",
     description:
       "IT services and consulting. Asked in: DDA, OOP, Full Stack, DBMS, Cloud, AI/ML.",
-    askedInSubjects: ["dsa", "sd", "fs", "dbms", "cloud", "ai"],
+    askedInDomains: ["dsa", "sd", "fs", "dbms", "cloud", "ai"],
     askedTopics: ["DDA", "OOPS", "Full Stack", "DBMS", "Cloud", "AI/ML"],
     feedbackType: "experience",
   },
@@ -152,7 +152,7 @@ export const companies: Company[] = [
     name: "HCL Technologies",
     description:
       "IT services and consulting. Asked in: DDA, OOP, Full Stack, Cloud, ML, OS & CN.",
-    askedInSubjects: ["dsa", "sd", "fs", "cloud", "ai", "oscn"],
+    askedInDomains: ["dsa", "sd", "fs", "cloud", "ai", "oscn"],
     askedTopics: ["DDA", "OOPS", "Full Stack", "Cloud", "AI/ML", "OS", "CN"],
     feedbackType: "experience",
   },
@@ -161,7 +161,7 @@ export const companies: Company[] = [
     name: "Myntra",
     description:
       "E-commerce fashion platform. Asked in: DDA, OOP, Full Stack, DBMS, ML.",
-    askedInSubjects: ["dsa", "sd", "fs", "dbms", "ai"],
+    askedInDomains: ["dsa", "sd", "fs", "dbms", "ai"],
     askedTopics: ["DDA", "OOPS", "Full Stack", "DBMS", "Machine Learning"],
     feedbackType: "experience",
   },
@@ -170,7 +170,7 @@ export const companies: Company[] = [
     name: "Mindsprint Digital",
     description:
       "Digital transformation services. Asked in: Full Stack, System Design, AI/ML.",
-    askedInSubjects: ["fs", "sd", "ai"],
+    askedInDomains: ["fs", "sd", "ai"],
     askedTopics: ["Full Stack", "System Design", "AI/ML"],
     feedbackType: "experience",
   },
@@ -179,7 +179,7 @@ export const companies: Company[] = [
     name: "Sigmoid Analytics",
     description:
       "Data engineering and AI services. Asked in: DDA, DBMS, Full Stack, System Design, Cloud, AI/ML.",
-    askedInSubjects: ["dsa", "dbms", "fs", "sd", "cloud", "ai"],
+    askedInDomains: ["dsa", "dbms", "fs", "sd", "cloud", "ai"],
     askedTopics: [
       "DDA",
       "DBMS",
@@ -195,7 +195,7 @@ export const companies: Company[] = [
     name: "Virtusa",
     description:
       "IT services and digital engineering. Asked in: DDA, OOP, Full Stack, OS & CN, AI/ML.",
-    askedInSubjects: ["dsa", "sd", "fs", "oscn", "ai"],
+    askedInDomains: ["dsa", "sd", "fs", "oscn", "ai"],
     askedTopics: ["DDA", "OOPS", "Full Stack", "OS", "CN", "AI/ML"],
     feedbackType: "experience",
   },
@@ -204,7 +204,7 @@ export const companies: Company[] = [
     name: "Zenmonk Software",
     description:
       "Software development services. Asked in: DDA, DBMS, NoSQL, Full Stack, Cloud.",
-    askedInSubjects: ["dsa", "dbms", "fs", "cloud"],
+    askedInDomains: ["dsa", "dbms", "fs", "cloud"],
     askedTopics: ["DDA", "DBMS", "NoSQL", "Full Stack", "Cloud"],
     feedbackType: "experience",
   },
@@ -213,7 +213,7 @@ export const companies: Company[] = [
     name: "ZenTrades.AI",
     description:
       "AI-powered trades platform. Asked in: OOP, System Design, Full Stack, DBMS.",
-    askedInSubjects: ["sd", "fs", "dbms"],
+    askedInDomains: ["sd", "fs", "dbms"],
     askedTopics: ["OOPS", "System Design", "Full Stack", "DBMS"],
     feedbackType: "experience",
   },
@@ -222,7 +222,7 @@ export const companies: Company[] = [
     name: "EPAM Systems",
     description:
       "Software engineering and digital platform engineering. Asked in: DDA, OOP, System Design, Full Stack, Cloud.",
-    askedInSubjects: ["dsa", "sd", "fs", "cloud"],
+    askedInDomains: ["dsa", "sd", "fs", "cloud"],
     askedTopics: ["DDA", "OOPS", "System Design", "Full Stack", "Cloud"],
     feedbackType: "experience",
   },
@@ -231,7 +231,7 @@ export const companies: Company[] = [
     name: "SanDisk India",
     description:
       "Flash memory and storage products. Asked in: DDA, DBMS, NoSQL, Full Stack, Cloud, AI/ML.",
-    askedInSubjects: ["dsa", "dbms", "fs", "cloud", "ai"],
+    askedInDomains: ["dsa", "dbms", "fs", "cloud", "ai"],
     askedTopics: [
       "DDA",
       "DBMS",
@@ -247,7 +247,7 @@ export const companies: Company[] = [
     name: "Schlumberger (SLB)",
     description:
       "Oilfield services and technology. Asked in: DDA, DBMS, NoSQL, Full Stack, OS & CN, Cloud, AI/ML.",
-    askedInSubjects: ["dsa", "dbms", "fs", "oscn", "cloud", "ai"],
+    askedInDomains: ["dsa", "dbms", "fs", "oscn", "cloud", "ai"],
     askedTopics: ["DDA", "DBMS", "NoSQL", "Full Stack", "OS", "CN", "Cloud", "AI/ML"],
     feedbackType: "experience",
   },
@@ -256,7 +256,7 @@ export const companies: Company[] = [
     name: "Go Comet",
     description:
       "Logistics and freight tech. Asked in: DDA, DBMS, NoSQL, Full Stack, Cloud.",
-    askedInSubjects: ["dsa", "dbms", "fs", "cloud"],
+    askedInDomains: ["dsa", "dbms", "fs", "cloud"],
     askedTopics: ["DDA", "DBMS", "NoSQL", "Full Stack", "Cloud"],
     feedbackType: "experience",
   },
@@ -265,7 +265,7 @@ export const companies: Company[] = [
     name: "Joveo Technologies",
     description:
       "Programmatic job advertising. Asked in: DDA, DBMS, NoSQL, Full Stack, AI/ML.",
-    askedInSubjects: ["dsa", "dbms", "fs", "ai"],
+    askedInDomains: ["dsa", "dbms", "fs", "ai"],
     askedTopics: ["DDA", "DBMS", "NoSQL", "Full Stack", "AI/ML"],
     feedbackType: "experience",
   },
@@ -274,7 +274,7 @@ export const companies: Company[] = [
     name: "Wizni Software (ARIVE)",
     description:
       "EdTech and assessment platform. Asked in: DDA, OOP, DBMS, Full Stack, OS & CN, Cloud, AI/ML.",
-    askedInSubjects: ["dsa", "sd", "dbms", "fs", "oscn", "cloud", "ai"],
+    askedInDomains: ["dsa", "sd", "dbms", "fs", "oscn", "cloud", "ai"],
     askedTopics: [
       "DDA",
       "OOPS",
@@ -292,7 +292,7 @@ export const companies: Company[] = [
     name: "Zscaler",
     description:
       "Cloud security company. Asked in: DDA, OOP, System Design, OS & CN.",
-    askedInSubjects: ["dsa", "sd", "oscn"],
+    askedInDomains: ["dsa", "sd", "oscn"],
     askedTopics: ["DDA", "OOPS", "System Design", "OS", "CN"],
     feedbackType: "experience",
   },
@@ -301,7 +301,7 @@ export const companies: Company[] = [
     name: "UltraViolet Cyber",
     description:
       "Cyber security services. Asked in: Full Stack, Cloud, OS & CN.",
-    askedInSubjects: ["fs", "cloud", "oscn"],
+    askedInDomains: ["fs", "cloud", "oscn"],
     askedTopics: ["Full Stack", "Cloud", "OS", "CN"],
     feedbackType: "experience",
   },
@@ -310,7 +310,7 @@ export const companies: Company[] = [
     name: "F5 Networks",
     description:
       "Application delivery and security. Asked in: Full Stack, Cloud, OS & CN.",
-    askedInSubjects: ["fs", "cloud", "oscn"],
+    askedInDomains: ["fs", "cloud", "oscn"],
     askedTopics: ["Full Stack", "Cloud", "OS", "CN"],
     feedbackType: "experience",
   },
@@ -319,7 +319,7 @@ export const companies: Company[] = [
     name: "Cywarden",
     description:
       "Cybersecurity platform. Asked in: DBMS, Full Stack, OS & CN.",
-    askedInSubjects: ["dbms", "fs", "oscn"],
+    askedInDomains: ["dbms", "fs", "oscn"],
     askedTopics: ["DBMS", "Full Stack", "OS", "CN"],
     feedbackType: "experience",
   },
@@ -328,7 +328,7 @@ export const companies: Company[] = [
     name: "Ubiquiti",
     description:
       "Networking technology. Asked in: OS & CN.",
-    askedInSubjects: ["oscn"],
+    askedInDomains: ["oscn"],
     askedTopics: ["OS", "CN"],
     feedbackType: "experience",
   },
@@ -339,9 +339,9 @@ export const companyById: Record<string, Company> = companies.reduce(
   {} as Record<string, Company>
 );
 
-// Get companies associated with a subject
-export function getCompaniesForSubject(subjectId: string): Company[] {
-  return companies.filter((c) => c.askedInSubjects.includes(subjectId));
+// Get companies associated with a domain
+export function getCompaniesForDomain(domainId: string): Company[] {
+  return companies.filter((c) => c.askedInDomains.includes(domainId));
 }
 
 // Get companies associated with a topic

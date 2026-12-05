@@ -11,7 +11,7 @@ import { Card } from "@/components/ui/card";
 
 export default function CompaniesPage() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [filterSubject, setFilterSubject] = useState<string>("all");
+  const [filterDomain, setFilterDomain] = useState<string>("all");
   const [filterType, setFilterType] = useState<string>("all");
 
   // Filter companies
@@ -20,19 +20,19 @@ export default function CompaniesPage() {
       company.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       company.description.toLowerCase().includes(searchQuery.toLowerCase());
 
-    const matchesSubject =
-      filterSubject === "all" || company.askedInSubjects.includes(filterSubject);
+    const matchesDomain =
+      filterDomain === "all" || company.askedInDomains.includes(filterDomain);
 
     const matchesType =
       filterType === "all" ||
       (filterType === "experience" && company.feedbackType === "experience") ||
       (filterType === "struggle" && company.feedbackType === "struggle");
 
-    return matchesSearch && matchesSubject && matchesType;
+    return matchesSearch && matchesDomain && matchesType;
   });
 
-  const subjects = [
-    { value: "all", label: "All Subjects" },
+  const domains = [
+    { value: "all", label: "All Domains" },
     { value: "dsa", label: "DSA" },
     { value: "dbms", label: "DBMS" },
     { value: "sd", label: "System Design" },
@@ -69,10 +69,10 @@ export default function CompaniesPage() {
             onChange={(v) => setSearchQuery(v)}
           /></div>
           <FilterSelect className="sm:max-w-[220px]"
-            label="Subject"
-            value={filterSubject}
-            onChange={(v) => setFilterSubject(v)}
-            options={subjects}
+            label="Domain"
+            value={filterDomain}
+            onChange={(v) => setFilterDomain(v)}
+            options={domains}
           />
           <FilterSelect className="sm:max-w-[190px]"
             label="Type"
@@ -115,7 +115,7 @@ function CompanyCard({
     id: string;
     name: string;
     description: string;
-    askedInSubjects: string[];
+    askedInDomains: string[];
     askedTopics: string[];
     feedbackType: string;
     struggle?: string;

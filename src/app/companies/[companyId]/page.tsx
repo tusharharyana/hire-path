@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Building2, ExternalLink, BookOpen } from "lucide-react";
-import { companies, companyById, getCompaniesForSubject } from "@/data/index";
+import { companies, companyById, getCompaniesForDomain } from "@/data/index";
 import { topics, getTopicResources } from "@/data/index";
 import type { Topic } from "@/types";
 import { PageHeader, BreadcrumbItem, BreadcrumbSeparator } from "@/components/design/PageHeader";

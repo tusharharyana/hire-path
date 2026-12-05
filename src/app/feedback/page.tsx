@@ -52,10 +52,10 @@ export default function FeedbackPage() {
           description="Insights from placement drives — what students found difficult, what worked, and what to prepare for."
           action={
             <Link
-              href="/subjects"
+              href="/domains"
               className="inline-flex items-center gap-1.5 rounded-xl border border-input bg-background px-4 py-2.5 text-sm font-medium shadow-sm transition-colors hover:bg-accent"
             >
-              Browse subjects
+              Browse domains
             </Link>
           }
         />

@@ -167,24 +167,24 @@ export function useProgress(initialState?: ProgressState) {
     });
   };
 
-  // Set last visited unit for a subject
-  const setLastVisitedUnit = (subjectId: string, unitId: string) => {
+  // Set last visited unit for a domain
+  const setLastVisitedUnit = (domainId: string, unitId: string) => {
     setState((prev) => ({
       ...prev,
       lastVisitedUnits: {
         ...prev.lastVisitedUnits,
-        [subjectId]: unitId,
+        [domainId]: unitId,
       },
     }));
   };
 
-  // Get last visited unit for a subject
-  const getLastVisitedUnit = (subjectId: string): string | undefined => {
-    return state.lastVisitedUnits?.[subjectId];
+  // Get last visited unit for a domain
+  const getLastVisitedUnit = (domainId: string): string | undefined => {
+    return state.lastVisitedUnits?.[domainId];
   };
 
-  // Get progress for a subject (completed topics / total topics)
-  const getSubjectProgress = (totalTopics: number) => {
+  // Get progress for a domain (completed topics / total topics)
+  const getDomainProgress = (totalTopics: number) => {
     if (totalTopics === 0) return { percentage: 0, completed: 0 };
     const completed = Object.values(state.topicStatus).filter(
       (status) => status === "completed"
@@ -195,7 +195,7 @@ export function useProgress(initialState?: ProgressState) {
     };
   };
 
-  // Get overall completion across all subject topics
+  // Get overall completion across all domain topics
   const getOverallCompletion = (allTopicIds: string[]) => {
     if (allTopicIds.length === 0) return 0;
     const completed = allTopicIds.filter((tid) => state.topicStatus[tid] === "completed")
@@ -219,7 +219,7 @@ export function useProgress(initialState?: ProgressState) {
     toggleTopic,
     setLastVisitedUnit,
     getLastVisitedUnit,
-    getSubjectProgress,
+    getDomainProgress,
     getOverallCompletion,
 
     // Derived

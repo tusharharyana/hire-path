@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s | HirePath",
   },
   description:
-    "HirePath - Premium placement preparation platform for CSE/IT students. Master subjects, track progress, and practice interview questions.",
+    "HirePath - Premium placement preparation platform for CSE/IT students. Master domains, track progress, and practice interview questions.",
   openGraph: {
     title: "HirePath — Placement Preparation Platform",
     description: "Prepare for technical interviews and assessments across all domains.",

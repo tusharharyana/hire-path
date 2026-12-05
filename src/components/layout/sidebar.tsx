@@ -14,13 +14,13 @@ interface SidebarProps {
 
 const menuItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/subjects", label: "Subjects", icon: Grid3X3 },
-  { href: "/hackerrank-preparation", label: "HackerRank Preparation", icon: Code2 },
+  { href: "/domains", label: "Domains", icon: Grid3X3 },
   { href: "/roadmap", label: "Roadmap", icon: ArrowUpAZ },
   { href: "/questions", label: "Questions", icon: FileText },
   { href: "/resources", label: "Resources", icon: BookOpen },
   { href: "/companies", label: "Companies", icon: Building2 },
   { href: "/feedback", label: "Feedback", icon: Heart },
+  { href: "/hackerrank-preparation", label: "HackerRank Preparation", icon: Code2 },
 ] as const;
 
 export function Sidebar({ isMobile = false, onNavigate }: SidebarProps) {

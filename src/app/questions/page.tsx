@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Bookmark, ChevronRight, SearchX, Sparkles } from "lucide-react";
-import { questions, subjects, topics } from "@/data/index";
+import { questions, domains, topics } from "@/data/index";
 import { useProgress } from "@/hooks/use-progress";
 import { PageHeader } from "@/components/design/PageHeader";
 import { SearchInput } from "@/components/design/SearchInput";
@@ -16,7 +16,7 @@ type Difficulty = "Easy" | "Medium" | "Hard";
 
 export default function QuestionsPage() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [filterSubject, setFilterSubject] = useState<string>("all");
+  const [filterDomain, setFilterDomain] = useState<string>("all");
   const [filterTopic, setFilterTopic] = useState<string>("all");
   const [filterDifficulty, setFilterDifficulty] = useState<Difficulty | "all">("all");
   const [filterType, setFilterType] = useState<QuestionType | "all">("all");
@@ -29,13 +29,13 @@ export default function QuestionsPage() {
       q.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       q.text.toLowerCase().includes(searchQuery.toLowerCase());
 
-    const matchesSubject = filterSubject === "all" || q.subjectId === filterSubject;
+    const matchesDomain = filterDomain === "all" || q.domainId === filterDomain;
     const matchesTopic = filterTopic === "all" || q.topicId === filterTopic;
     const matchesDifficulty = filterDifficulty === "all" || q.difficulty === filterDifficulty;
     const matchesType = filterType === "all" || q.type === filterType;
 
     const matchesBookmark = !bookmarkedOnly || progress.bookmarkedQuestions.includes(q.id);
-    return matchesSearch && matchesSubject && matchesTopic && matchesDifficulty && matchesType && matchesBookmark;
+    return matchesSearch && matchesDomain && matchesTopic && matchesDifficulty && matchesType && matchesBookmark;
   });
 
   const sortedQuestions = [...filteredQuestions].sort((a: typeof questions[number], b: typeof questions[number]) => {
@@ -43,18 +43,18 @@ export default function QuestionsPage() {
       const diffOrder: Record<string, number> = { Easy: 0, Medium: 1, Hard: 2 };
       return diffOrder[a.difficulty] - diffOrder[b.difficulty];
     }
-    if (sortBy === "subject") return a.subjectId.localeCompare(b.subjectId);
+    if (sortBy === "domain") return a.domainId.localeCompare(b.domainId);
     if (sortBy === "topic") return a.topicId.localeCompare(b.topicId);
     return a.title.localeCompare(b.title);
   });
 
-  const subjectTopics = filterSubject !== "all"
-    ? (subjects.find((s: typeof subjects[number]) => s.id === filterSubject)?.topicIds ?? [])
+  const domainTopics = filterDomain !== "all"
+    ? (domains.find((s: typeof domains[number]) => s.id === filterDomain)?.topicIds ?? [])
       .map((id: string) => topics.find((t: typeof topics[number]) => t.id === id))
       .filter((t): t is typeof topics[number] => Boolean(t))
     : topics;
 
-  const topicOptions = subjectTopics;
+  const topicOptions = domainTopics;
 
   return (
     <main className="flex-1 min-h-0">
@@ -63,7 +63,7 @@ export default function QuestionsPage() {
           title="Practice questions"
           description={
             <>
-              Build interview confidence with {questions.length} curated questions across every subject.
+              Build interview confidence with {questions.length} curated questions across every domain.
             </>
           }
           action={
@@ -79,7 +79,7 @@ export default function QuestionsPage() {
         <section className="relative mb-6 overflow-hidden rounded-2xl border border-primary/10 bg-gradient-to-br from-primary/[0.08] via-card to-card p-5 sm:p-7">
           <div className="absolute -right-10 -top-16 h-48 w-48 rounded-full bg-primary/[0.07] blur-2xl" />
           <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div><span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary"><Sparkles className="h-3.5 w-3.5" /> Practice library</span><h2 className="text-xl font-semibold tracking-tight">Find your next challenge</h2><p className="mt-1 text-sm text-muted-foreground">Narrow the list by subject, topic, level, or format.</p></div>
+            <div><span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary"><Sparkles className="h-3.5 w-3.5" /> Practice library</span><h2 className="text-xl font-semibold tracking-tight">Find your next challenge</h2><p className="mt-1 text-sm text-muted-foreground">Narrow the list by domain, topic, level, or format.</p></div>
             <div className="flex items-center gap-3 rounded-xl border border-border/70 bg-background/80 px-4 py-3 shadow-sm"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><Bookmark className="h-5 w-5" /></div><div><p className="text-lg font-semibold leading-none">{progress.bookmarkedQuestions.length}</p><p className="mt-1 text-xs text-muted-foreground">saved questions</p></div></div>
           </div>
         </section>
@@ -96,10 +96,10 @@ export default function QuestionsPage() {
         <div className="mb-5 rounded-2xl border border-border/70 bg-card p-3 shadow-sm sm:p-4">
         <div className="flex flex-wrap gap-2">
           <FilterSelect
-            label="Subject"
-            value={filterSubject}
-            onChange={(v) => setFilterSubject(v)}
-            options={[{ value: "all", label: "All Subjects" }, ...subjects.map((s) => ({ value: s.id, label: s.name }))]}
+            label="Domain"
+            value={filterDomain}
+            onChange={(v) => setFilterDomain(v)}
+            options={[{ value: "all", label: "All Domains" }, ...domains.map((s) => ({ value: s.id, label: s.name }))]}
           />
 
           <FilterSelect
@@ -158,7 +158,7 @@ export default function QuestionsPage() {
             onChange={(v) => setSortBy(v)}
             options={[
               { value: "difficulty", label: "Difficulty" },
-              { value: "subject", label: "Subject" },
+              { value: "domain", label: "Domain" },
               { value: "topic", label: "Topic" },
               { value: "title", label: "Title" },
             ]}
@@ -182,8 +182,8 @@ export default function QuestionsPage() {
   );
 }
 
-function QuestionCard({ question }: { question: { id: string; title: string; subjectId: string; topicId: string; type: string; difficulty: string; text: string; source?: string[]; needsReview?: boolean; practiceUrl?: string; practiceSite?: string } }) {
-  const subject = subjects.find((s) => s.id === question.subjectId);
+function QuestionCard({ question }: { question: { id: string; title: string; domainId: string; topicId: string; type: string; difficulty: string; text: string; source?: string[]; needsReview?: boolean; practiceUrl?: string; practiceSite?: string } }) {
+  const domain = domains.find((s) => s.id === question.domainId);
   const topic = topics.find((t: typeof topics[number]) => t.id === question.topicId);
 
   return (
@@ -197,9 +197,9 @@ function QuestionCard({ question }: { question: { id: string; title: string; sub
         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-primary/10 text-primary">
           <span className="capitalize">{question.type}</span>
         </span>
-        {subject && (
+        {domain && (
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-muted text-muted-foreground">
-            {subject.shortName}
+            {domain.shortName}
           </span>
         )}
         {topic && (

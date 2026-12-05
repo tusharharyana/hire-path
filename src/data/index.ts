@@ -1,27 +1,27 @@
-import { subjects, subjectById } from "./subjects";
+import { domains, domainById } from "./domains";
 import { topics } from "./topics";
 import { questions } from "./questions";
 import { feedback } from "./feedback";
 import { resources } from "./resources";
 import { roadmap } from "./roadmap";
-import { companies, companyById, getCompaniesForSubject, getCompaniesForTopic, getCompaniesWithFeedback } from "./companies";
+import { companies, companyById, getCompaniesForDomain, getCompaniesForTopic, getCompaniesWithFeedback } from "./companies";
 
-export { subjects, subjectById };
+export { domains, domainById };
 export { topics };
 export { questions };
 export { feedback };
 export { resources };
 export { roadmap };
-export { companies, companyById, getCompaniesForSubject, getCompaniesForTopic, getCompaniesWithFeedback };
+export { companies, companyById, getCompaniesForDomain, getCompaniesForTopic, getCompaniesWithFeedback };
 
 // Helper: get topic by id
 export function getTopic(topicId: string) {
   return topics.find((t) => t.id === topicId);
 }
 
-// Helper: get subject by id
-export function getSubject(subjectId: string) {
-  return subjectById[subjectId];
+// Helper: get domain by id
+export function getDomain(domainId: string) {
+  return domainById[domainId];
 }
 
 // Helper: get question by id

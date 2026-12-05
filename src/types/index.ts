@@ -8,13 +8,13 @@ export interface Company {
   id: string;
   name: string;
   description: string;
-  askedInSubjects: string[];
+  askedInDomains: string[];
   askedTopics: string[];
   feedbackType: string;
   struggle?: string;
 }
 
-export interface Subject {
+export interface Domain {
   id: string;
   name: string;
   shortName: string;
@@ -26,7 +26,7 @@ export interface Subject {
 
 export interface Topic {
   id: string;
-  subjectId: string;
+  domainId: string;
   name: string;
   description: string;
   concepts: string[];
@@ -38,7 +38,7 @@ export interface Topic {
 
 export interface Question {
   id: string;
-  subjectId: string;
+  domainId: string;
   topicId: string;
   title: string;
   type: QuestionType;

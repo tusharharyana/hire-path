@@ -15,7 +15,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useProgress } from "@/hooks/use-progress";
-import { subjects } from "@/data/index";
+import { domains } from "@/data/index";
 import { PageHeader } from "@/components/design/PageHeader";
 import { StatCard } from "@/components/design/StatCard";
 import { DifficultyBadge } from "@/components/design/badges";
@@ -26,22 +26,22 @@ import { cn } from "@/lib/utils";
 export default function Dashboard() {
   const progress = useProgress();
 
-  const allTopicIds = subjects.flatMap((s) => s.topicIds);
+  const allTopicIds = domains.flatMap((s) => s.topicIds);
   const total = allTopicIds.length;
   const overallProgress = progress.getProgressPercentage(total);
   const completedCount = progress.getCompletedCount();
 
-  // Subject progress
-  const subjectProgress = subjects.map((subject) => {
-    const subjectTopicIds = subject.topicIds;
-    const completed = subjectTopicIds.filter(
+  // domain progress
+  const domainProgress = domains.map((domain) => {
+    const domainTopicIds = domain.topicIds;
+    const completed = domainTopicIds.filter(
       (tid) => progress.topicStatus[tid] === "completed",
     ).length;
     const percentage =
-      subjectTopicIds.length > 0
-        ? Math.round((completed / subjectTopicIds.length) * 100)
+      domainTopicIds.length > 0
+        ? Math.round((completed / domainTopicIds.length) * 100)
         : 0;
-    return { subject, completed, total: subjectTopicIds.length, percentage };
+    return { domain, completed, total: domainTopicIds.length, percentage };
   });
 
   return (
@@ -53,7 +53,7 @@ export default function Dashboard() {
           description={
             <>
               Prepare for your next opportunity across{" "}
-              <span className="font-medium">{subjects.length} core domains</span> with guided learning, coding practice, and interview preparation — all in one place.
+              <span className="font-medium">{domains.length} core domains</span> with guided learning, coding practice, and interview preparation — all in one place.
             </>
           }
           action={
@@ -75,10 +75,10 @@ export default function Dashboard() {
                 <Sparkles className="h-3.5 w-3.5" /> Your next step
               </div>
               <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Small steps make strong preparation.</h2>
-              <p className="mt-2 text-sm leading-relaxed text-white/75">{completedCount.topics === 0 ? "Start with a subject that matters for your target role and complete your first topic today." : `You’ve completed ${completedCount.topics} ${completedCount.topics === 1 ? "topic" : "topics"}. Keep building your interview readiness one concept at a time.`}</p>
+              <p className="mt-2 text-sm leading-relaxed text-white/75">{completedCount.topics === 0 ? "Start with a domain that matters for your target role and complete your first topic today." : `You’ve completed ${completedCount.topics} ${completedCount.topics === 1 ? "topic" : "topics"}. Keep building your interview readiness one concept at a time.`}</p>
             </div>
-            <Link href={completedCount.topics === 0 ? "/subjects" : "/roadmap"} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-primary shadow-sm transition-transform hover:-translate-y-0.5">
-              {completedCount.topics === 0 ? "Explore subjects" : "Continue learning"}<ChevronRight className="h-4 w-4" />
+            <Link href={completedCount.topics === 0 ? "/domains" : "/roadmap"} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-primary shadow-sm transition-transform hover:-translate-y-0.5">
+              {completedCount.topics === 0 ? "Explore domains" : "Continue learning"}<ChevronRight className="h-4 w-4" />
             </Link>
           </div>
         </section>
@@ -120,9 +120,9 @@ export default function Dashboard() {
           <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             <QuickActionCard
               icon={BookOpen}
-              label="Start with a Subject"
+              label="Start with a Domain"
               description="Pick a domain and work through its topics"
-              href="/subjects"
+              href="/domains"
             />
             <QuickActionCard
               icon={ArrowUpAZ}
@@ -145,14 +145,14 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Subject overview */}
+        {/* domain overview */}
         <div className="mb-8">
-          <h2 className="text-lg font-semibold tracking-tight mb-4">Your subjects</h2>
+          <h2 className="text-lg font-semibold tracking-tight mb-4">Your domains</h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-            {subjectProgress.map(({ subject, completed, total, percentage }) => (
-              <SubjectProgressCard
-                key={subject.id}
-                subject={subject}
+            {domainProgress.map(({ domain, completed, total, percentage }) => (
+              <DomainProgressCard
+                key={domain.id}
+                domain={domain}
                 completed={completed}
                 total={total}
                 percentage={percentage}
@@ -195,13 +195,13 @@ function QuickActionCard({
   );
 }
 
-function SubjectProgressCard({
-  subject,
+function DomainProgressCard({
+  domain,
   completed,
   total,
   percentage,
 }: {
-  subject: { id: string; name: string; shortName: string; color: string };
+  domain: { id: string; name: string; shortName: string; color: string };
   completed: number;
   total: number;
   percentage: number;
@@ -210,13 +210,13 @@ function SubjectProgressCard({
     <Card className="rounded-2xl border-border/80 p-5 shadow-sm card-hover">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="font-semibold">{subject.name}</h3>
+          <h3 className="font-semibold">{domain.name}</h3>
           <p className="text-xs text-muted-foreground">
-            {subject.shortName} · {completed}/{total} topics
+            {domain.shortName} · {completed}/{total} topics
           </p>
         </div>
         <div className="flex-shrink-0 h-9 w-9 rounded-xl bg-primary/10 border border-primary/10 flex items-center justify-center text-primary">
-          <span className="text-[10px] font-semibold">{subject.shortName}</span>
+          <span className="text-[10px] font-semibold">{domain.shortName}</span>
         </div>
       </div>
       <div className="mt-3">
