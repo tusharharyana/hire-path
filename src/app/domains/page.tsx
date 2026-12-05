@@ -40,7 +40,7 @@ export default function DomainsPage() {
           title="Explore domains"
           description={
             <>
-              Build a strong interview foundation, one focused domain at a time.
+              These domains cover the topics commonly asked by companies during campus placement drives. The topics have been compiled based on feedback and experiences shared by students.
             </>
           }
           action={
@@ -58,10 +58,11 @@ export default function DomainsPage() {
           <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-xl">
               <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary"><Sparkles className="h-3.5 w-3.5" /> Your learning library</span>
-              <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">What do you want to get better at?</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Browse {domains.length} interview domains and choose a topic that fits your next step.</p>
-            </div>
-            <div className="flex shrink-0 items-center gap-3 rounded-xl border border-border/70 bg-background/80 px-4 py-3 shadow-sm">
+              <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Not sure which domain to choose?</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Honestly, if you want to succeed in placements, start with the last domain and work your way through all {domains.length} domains. Complete them at your own pace!
+              </p>
+            </div>            <div className="flex shrink-0 items-center gap-3 rounded-xl border border-border/70 bg-background/80 px-4 py-3 shadow-sm">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><Layers3 className="h-5 w-5" /></div>
               <div><p className="text-lg font-semibold leading-none">{domains.reduce((sum, domain) => sum + domain.topicIds.length, 0)}</p><p className="mt-1 text-xs text-muted-foreground">topics to explore</p></div>
             </div>

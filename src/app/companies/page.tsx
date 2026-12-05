@@ -47,7 +47,7 @@ export default function CompaniesPage() {
       <div className="page-container">
         <PageHeader
           title="Company insights"
-          description="See which topics come up in placement drives and plan your preparation with context."
+          description="These are the companies that have been shared by students based on their experiences during campus placement drives. Explore the patterns, recurring topics, and feedback shared by students."
           action={
             <Link
               href="/roadmap"
@@ -59,7 +59,7 @@ export default function CompaniesPage() {
         />
 
         {/* About */}
-        <section className="relative mb-6 overflow-hidden rounded-2xl border border-primary/10 bg-gradient-to-br from-primary/[0.08] via-card to-card p-5 sm:p-7"><div className="absolute -right-12 -top-16 h-52 w-52 rounded-full bg-primary/[0.07] blur-2xl" /><div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div><span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary"><Sparkles className="h-3.5 w-3.5" /> Placement intelligence</span><h2 className="text-xl font-semibold tracking-tight">Prepare for the interviews that matter to you</h2><p className="mt-1 max-w-xl text-sm text-muted-foreground">Explore company patterns, recurring topics, and student experiences from placement drives.</p></div><div className="flex items-center gap-3 rounded-xl border border-border/70 bg-background/80 px-4 py-3 shadow-sm"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><Building2 className="h-5 w-5" /></div><div><p className="text-lg font-semibold leading-none">{companies.length}</p><p className="mt-1 text-xs text-muted-foreground">company profiles</p></div></div></div></section>
+        <section className="relative mb-6 overflow-hidden rounded-2xl border border-primary/10 bg-gradient-to-br from-primary/[0.08] via-card to-card p-5 sm:p-7"><div className="absolute -right-12 -top-16 h-52 w-52 rounded-full bg-primary/[0.07] blur-2xl" /><div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div><span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary"><Sparkles className="h-3.5 w-3.5" /> Placement intelligence</span><h2 className="text-xl font-semibold tracking-tight">What's the best way to prepare?</h2><p className="mt-1 max-w-xl text-sm text-muted-foreground">Use AI tools to understand concepts, create your own notes, and practice regularly. Active learning can be more effective than just watching videos.</p></div><div className="flex items-center gap-3 rounded-xl border border-border/70 bg-background/80 px-4 py-3 shadow-sm"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><Building2 className="h-5 w-5" /></div><div><p className="text-lg font-semibold leading-none">{companies.length}</p><p className="mt-1 text-xs text-muted-foreground">company profiles</p></div></div></div></section>
 
         {/* Filters */}
         <div className="mb-5 rounded-2xl border border-border/70 bg-card p-3 shadow-sm sm:p-4"><div className="flex flex-wrap gap-2">

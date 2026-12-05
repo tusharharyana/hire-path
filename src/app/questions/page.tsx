@@ -63,7 +63,7 @@ export default function QuestionsPage() {
           title="Practice questions"
           description={
             <>
-              Build interview confidence with {questions.length} curated questions across every domain.
+              Comming soon...
             </>
           }
           action={
@@ -94,59 +94,59 @@ export default function QuestionsPage() {
 
         {/* Filters */}
         <div className="mb-5 rounded-2xl border border-border/70 bg-card p-3 shadow-sm sm:p-4">
-        <div className="flex flex-wrap gap-2">
-          <FilterSelect
-            label="Domain"
-            value={filterDomain}
-            onChange={(v) => setFilterDomain(v)}
-            options={[{ value: "all", label: "All Domains" }, ...domains.map((s) => ({ value: s.id, label: s.name }))]}
-          />
-
-          <FilterSelect
-            label="Topic"
-            value={filterTopic}
-            onChange={(v) => setFilterTopic(v)}
-            options={[{ value: "all", label: "All Topics" }, ...topicOptions.map((t: typeof topics[number]) => ({ value: t.id, label: t.name }))]}
-            disabled={topicOptions.length === 0}
-          />
-
-          <FilterSelect
-            label="Difficulty"
-            value={filterDifficulty}
-            onChange={(v) => setFilterDifficulty(v as Difficulty | "all")}
-            options={[
-              { value: "all", label: "All Levels" },
-              { value: "Easy", label: "Easy" },
-              { value: "Medium", label: "Medium" },
-              { value: "Hard", label: "Hard" },
-            ]}
-          />
-
-          <FilterSelect
-            label="Type"
-            value={filterType}
-            onChange={(v) => setFilterType(v as QuestionType | "all")}
-            options={[
-              { value: "all", label: "All Types" },
-              { value: "mcq", label: "MCQ" },
-              { value: "coding", label: "Coding" },
-              { value: "output", label: "Output" },
-              { value: "short-answer", label: "Short Answer" },
-              { value: "concept", label: "Concept" },
-              { value: "assignment", label: "Assignment" },
-            ]}
-          />
-
-          <label className="flex h-10 shrink-0 items-center gap-2 rounded-lg border border-input bg-background px-3 text-sm cursor-pointer">
-            <input
-              type="checkbox"
-              checked={bookmarkedOnly}
-              onChange={(e) => setBookmarkedOnly(e.target.checked)}
-              className="rounded border-input text-primary focus:ring-ring"
+          <div className="flex flex-wrap gap-2">
+            <FilterSelect
+              label="Domain"
+              value={filterDomain}
+              onChange={(v) => setFilterDomain(v)}
+              options={[{ value: "all", label: "All Domains" }, ...domains.map((s) => ({ value: s.id, label: s.name }))]}
             />
-            Bookmarked only
-          </label>
-        </div>
+
+            <FilterSelect
+              label="Topic"
+              value={filterTopic}
+              onChange={(v) => setFilterTopic(v)}
+              options={[{ value: "all", label: "All Topics" }, ...topicOptions.map((t: typeof topics[number]) => ({ value: t.id, label: t.name }))]}
+              disabled={topicOptions.length === 0}
+            />
+
+            <FilterSelect
+              label="Difficulty"
+              value={filterDifficulty}
+              onChange={(v) => setFilterDifficulty(v as Difficulty | "all")}
+              options={[
+                { value: "all", label: "All Levels" },
+                { value: "Easy", label: "Easy" },
+                { value: "Medium", label: "Medium" },
+                { value: "Hard", label: "Hard" },
+              ]}
+            />
+
+            <FilterSelect
+              label="Type"
+              value={filterType}
+              onChange={(v) => setFilterType(v as QuestionType | "all")}
+              options={[
+                { value: "all", label: "All Types" },
+                { value: "mcq", label: "MCQ" },
+                { value: "coding", label: "Coding" },
+                { value: "output", label: "Output" },
+                { value: "short-answer", label: "Short Answer" },
+                { value: "concept", label: "Concept" },
+                { value: "assignment", label: "Assignment" },
+              ]}
+            />
+
+            <label className="flex h-10 shrink-0 items-center gap-2 rounded-lg border border-input bg-background px-3 text-sm cursor-pointer">
+              <input
+                type="checkbox"
+                checked={bookmarkedOnly}
+                onChange={(e) => setBookmarkedOnly(e.target.checked)}
+                className="rounded border-input text-primary focus:ring-ring"
+              />
+              Bookmarked only
+            </label>
+          </div>
         </div>
 
         {/* Results count */}
@@ -166,14 +166,14 @@ export default function QuestionsPage() {
         </div>
 
         {/* Questions grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4">
           {sortedQuestions.length === 0 ? (
             <div className="col-span-full rounded-2xl border border-dashed border-border bg-card px-6 py-14 text-center">
               <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground"><SearchX className="h-5 w-5" /></div><p className="font-semibold">No questions found</p><p className="mt-1 text-sm text-muted-foreground">Try adjusting your search or filters.</p>
             </div>
           ) : (
             sortedQuestions.map((q: typeof questions[number]) => (
-          <QuestionCard key={q.id} question={q} />
+              <QuestionCard key={q.id} question={q} />
             ))
           )}
         </div>
