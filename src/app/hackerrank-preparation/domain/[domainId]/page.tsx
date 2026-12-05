@@ -72,6 +72,9 @@ export default function HackerRankDomainPage() {
               </div>
               <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{domain.name}</h1>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{domain.description}</p>
+              {domain.trainer && (
+                <p className="mt-1 text-sm text-muted-foreground">Trainer: {domain.trainer}</p>
+              )}
             </div>
             <div className="flex shrink-0 items-center gap-3 rounded-xl border border-border/70 bg-background/80 px-4 py-3">
               <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${colorHex}18 text-primary`}>

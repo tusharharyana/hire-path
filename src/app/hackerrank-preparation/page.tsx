@@ -182,6 +182,9 @@ export default function HackerRankPreparationPage() {
                   </span>
                 </div>
                 <p className="text-sm leading-relaxed text-muted-foreground line-clamp-3 mb-auto">{domain.description}</p>
+                {domain.trainer && (
+                  <p className="mt-1 text-[11px] text-muted-foreground">Trainer: {domain.trainer}</p>
+                )}
                 <div className="mt-4 pt-4 border-t border-border/60">
                   <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
                     <span>Progress</span>

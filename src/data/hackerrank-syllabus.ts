@@ -44,6 +44,7 @@ export interface SyllabusDomain {
   description: string;
   icon: string;
   color: string;
+  trainer?: string;
   units: SyllabusUnit[];
 }
 
@@ -359,6 +360,7 @@ export const dsaSyllabusDomain: SyllabusDomain = {
     "This is the most heavily tested domain. The paper will have coding questions at three levels, so prepare from the foundation level upwards.",
   icon: "BarChart3",
   color: "bg-blue-500",
+  trainer: "Neeraj Sharma (E19761)",
   units: [
     {
       id: "dsa-hr-unit-1",
@@ -936,6 +938,7 @@ export const fsSyllabusDomain: SyllabusDomain = {
     "SDE, software engineer and web developer JDs ask for one front-end and one back-end stack (usually MERN or Java Spring Boot / Python Django with React).",
   icon: "Code2",
   color: "bg-amber-500",
+  trainer: "Venkatesh K (19930)",
   units: [
     {
       id: "fs-hr-unit-1",
@@ -1295,6 +1298,7 @@ export const oscnSyllabusDomain: SyllabusDomain = {
     "The first four units cover Operating Systems and the next four cover Computer Networks. Revise the numericals in both – scheduling, page replacement and subnetting questions come up often.",
   icon: "Cpu",
   color: "bg-rose-500",
+  trainer: "Tushar (E19866)",
   units: [
     {
       id: "oscn-hr-unit-1",
@@ -1716,6 +1720,7 @@ export const sdSyllabusDomain: SyllabusDomain = {
     "For freshers, system design is asked at a basic level: OOP and low-level design first, then simple high-level design of a known app.",
   icon: "Network",
   color: "bg-violet-500",
+  trainer: "Venkatesh K (19930)",
   units: [
     {
       id: "sd-hr-unit-1",
@@ -1954,6 +1959,7 @@ export const aiSyllabusDomain: SyllabusDomain = {
     "ML, deep learning, LLMs, RAG, agents.",
   icon: "Brain",
   color: "bg-pink-500",
+  trainer: "Mohd Maaz Ansari (18864)",
   units: [
     {
       id: "ai-hr-unit-1",
@@ -2296,6 +2302,7 @@ export const dbmsSyllabusDomain: SyllabusDomain = {
     "SQL, normalization, transactions, MongoDB.",
   icon: "Database",
   color: "bg-emerald-500",
+  trainer: "Mohd Maaz Ansari (18864)",
   units: [
     {
       id: "dbms-hr-unit-1",
@@ -2590,6 +2597,7 @@ export const devopsSyllabusDomain: SyllabusDomain = {
     "Linux, Git, CI/CD, Docker, Kubernetes, AWS / Azure / GCP.",
   icon: "Cloud",
   color: "bg-sky-500",
+  trainer: "Tushar (E19866)",
   units: [
     {
       id: "devops-hr-unit-1",
