@@ -92,9 +92,10 @@ export function Sidebar({ isMobile = false, onNavigate }: SidebarProps) {
       {!isMobile && (
         <div className={cn("p-4 border-t border-sidebar-border", collapsed ? "hidden" : "block")}>
           <div className="rounded-xl bg-background/70 p-3">
-            <p className="text-xs font-medium text-foreground">Your progress, your pace</p>
-            <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">Progress is saved privately in this browser.</p>
-          </div>
+            <p className="text-xs font-medium text-foreground">Why to use HirePath?</p>
+            <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+              We'll <b>guide</b> you on your path to success.
+            </p>          </div>
         </div>
       )}
     </nav>

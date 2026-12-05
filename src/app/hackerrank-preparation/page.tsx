@@ -163,7 +163,7 @@ export default function HackerRankPreparationPage() {
             return (
               <Link
                 key={domain.id}
-                href={`/hackerrank-preparation__domain_ROUTE__${domain.id}`}
+                href={`/hackerrank-preparation/domain/${domain.id}`}
                 className={cn(
                   "group relative flex flex-col rounded-2xl border border-border/80 bg-card p-5 shadow-sm card-hover",
                   "overflow-hidden"
@@ -200,12 +200,9 @@ export default function HackerRankPreparationPage() {
                   <span className="text-[11px] font-medium text-muted-foreground">
                     {domain.units.reduce((sum, u) => sum + u.topics.length, 0)} topics
                   </span>
-                  <Link
-                    href={`/hackerrank-preparation__domain_ROUTE__${domain.id}`}
-                    className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-primary underline-offset-4 hover:underline transition-colors"
-                  >
+                  <span className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-primary">
                     Continue Learning <ChevronRight className="h-3 w-3" aria-hidden="true" />
-                  </Link>
+                  </span>
                 </div>
               </Link>
             );
