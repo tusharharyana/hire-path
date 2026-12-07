@@ -52,11 +52,11 @@ export default function Dashboard() {
       {/* Header */}
       <div className="page-container">
         <PageHeader
-          title="Your Path to Skills, Growth & Excellence."
+          title="Empowering Chandigarh University Faculty."
 
           description={
             <>
-              A unified skill development platform for every faculty and students to enhance their technical expertise through structured learning, domain-specific preparation, and continuous upskilling.
+              A dedicated upskilling platform for CU trainers and faculty to strengthen technical expertise through structured learning and domain-specific preparation.
             </>
           }
           action={
