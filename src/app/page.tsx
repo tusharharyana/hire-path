@@ -52,11 +52,11 @@ export default function Dashboard() {
       {/* Header */}
       <div className="page-container">
         <PageHeader
-          title="A Guided Path to Your Dream Career."
+          title="Your Path to Skills, Growth & Excellence."
+
           description={
             <>
-              Prepare for your next opportunity across{" "}
-              <span className="font-medium">{domains.length} core domains</span> with guided learning, coding practice, and interview preparation — all in one place.
+              A unified skill development platform for every faculty and students to enhance their technical expertise through structured learning, domain-specific preparation, and continuous upskilling.
             </>
           }
           action={
