@@ -477,6 +477,7 @@ export const dsaSyllabusDomain: SyllabusDomain = {
             "Built-in sort algorithms",
             "Binary search implementation",
             "Lower bound and upper bound",
+            "Sorting algorithms (bubble, selection, insertion, merge, quick sort)",
           ],
           learningResources: [
             {
@@ -616,6 +617,7 @@ export const dsaSyllabusDomain: SyllabusDomain = {
             "Stack operations (push, pop, peek)",
             "Queue operations (enqueue, dequeue)",
             "Linked list vs array comparison",
+            "Circular queues",
           ],
           learningResources: [
             {
@@ -715,6 +717,7 @@ export const dsaSyllabusDomain: SyllabusDomain = {
             "BST insertion, deletion, search",
             "Lowest Common Ancestor in BST",
             "Depth-first search on trees",
+            "Balanced tree concepts",
           ],
           learningResources: [          ],
         },
@@ -728,6 +731,9 @@ export const dsaSyllabusDomain: SyllabusDomain = {
             "Dijkstra's shortest path algorithm",
             "Union-find / disjoint set union (DSU)",
             "Topological sort of DAG",
+            "Cycle detection",
+            "Minimum spanning trees (Prim and Kruskal)",
+            "Bellman-Ford shortest path algorithm",
           ],
           learningResources: [
             {
@@ -756,6 +762,10 @@ export const dsaSyllabusDomain: SyllabusDomain = {
             "Interval scheduling",
             "Huffman coding",
             "Fractional knapsack",
+            "Divide and conquer",
+            "Memoization",
+            "Tabulation",
+            "Bit manipulation",
           ],
           learningResources: [
             {
@@ -789,6 +799,7 @@ export const dsaSyllabusDomain: SyllabusDomain = {
             "Longest Common Subsequence (LCS)",
             "Grid DP problems",
             "Partition problems",
+            "Coin change",
           ],
           learningResources: [
             {
@@ -917,6 +928,26 @@ export const dsaSyllabusDomain: SyllabusDomain = {
             },
           ],
         },
+        {
+          id: "dsa-hr-t6-4",
+          name: "Heaps and priority queues",
+          subtopics: [
+            "Heap construction (build heap)",
+            "Priority queue operations",
+            "k largest elements",
+          ],
+          learningResources: [
+            {
+              id: "res-dsa-6-7",
+              title: "HackerRank – Algorithm Practice",
+              website: "HackerRank",
+              url: "https://www.hackerrank.com/domains/algorithms",
+              description: "Algorithm problems by topic",
+              type: "Practice",
+              difficulty: "Intermediate",
+            },
+          ],
+        },
       ],
     },
   ],
@@ -952,6 +983,8 @@ export const fsSyllabusDomain: SyllabusDomain = {
             "Semantic HTML5 elements (header, nav, main, section, article, footer)",
             "Form inputs, labels, validation",
             "Accessibility attributes (aria-label, role)",
+            "Selectors and specificity",
+            "Array methods (map, filter, reduce)",
           ],
           learningResources: [
             {
@@ -1090,6 +1123,7 @@ export const fsSyllabusDomain: SyllabusDomain = {
             "State with useState",
             "Component composition",
             "Conditional rendering and lists",
+            "Component lifecycle concepts",
           ],
           learningResources: [
             {
@@ -1163,6 +1197,12 @@ export const fsSyllabusDomain: SyllabusDomain = {
             "Routing and route handlers",
             "Middleware functions",
             "REST API design principles",
+            "Request and response handling",
+            "Error handling",
+            "API validation",
+            "Pagination and filtering",
+            "JSON data exchange",
+            "CORS",
           ],
           learningResources: [
             {
@@ -1225,6 +1265,10 @@ export const fsSyllabusDomain: SyllabusDomain = {
             "Protected routes and middleware",
             "Role-based access control (RBAC)",
             "Password hashing and security",
+            "SQL/NoSQL injection",
+            "XSS",
+            "CSRF",
+            "Environment variables and secrets management",
           ],
           learningResources: [],
         },
@@ -1254,6 +1298,7 @@ export const fsSyllabusDomain: SyllabusDomain = {
             "Integration testing",
             "Testing React components",
             "Testing API endpoints",
+            "Git and GitHub integration",
           ],
           learningResources: [],
         },
@@ -1313,6 +1358,10 @@ export const oscnSyllabusDomain: SyllabusDomain = {
             "Functions of an operating system",
             "System calls and API",
             "Kernel vs user mode",
+            "OS architecture",
+            "Kernel and shell",
+            "Inter-process communication (IPC)",
+            "Waiting time and turnaround time calculations",
           ],
           learningResources: [
             {
@@ -1384,6 +1433,8 @@ export const oscnSyllabusDomain: SyllabusDomain = {
             "Semaphores (binary and counting)",
             "Producer-consumer problem",
             "Readers-writers problem",
+            "Process synchronization",
+            "Race conditions",
           ],
           learningResources: [
             {
@@ -1424,6 +1475,10 @@ export const oscnSyllabusDomain: SyllabusDomain = {
             "Paging and page tables",
             "Segmentation",
             "Translation Lookaside Buffer (TLB)",
+            "Logical and physical addresses",
+            "Page faults",
+            "Fragmentation",
+            "File systems",
           ],
           learningResources: [
             {
@@ -1502,6 +1557,8 @@ export const oscnSyllabusDomain: SyllabusDomain = {
             "LAN, MAN, WAN, PAN",
             "Circuit switching vs packet switching",
             "Connection-oriented vs connectionless",
+            "Computer network types and topologies",
+            "Network devices (hub, switch, router, gateway)",
           ],
           learningResources: [
             {
@@ -1524,6 +1581,11 @@ export const oscnSyllabusDomain: SyllabusDomain = {
             "Encapsulation and decapsulation",
             "Bandwidth, latency, throughput",
             "Jitter and delay",
+            "IPv6 fundamentals",
+            "Private and public IP addresses",
+            "ICMP",
+            "Static and dynamic routing",
+            "Distance-vector and link-state routing",
           ],
           learningResources: [],
         },
@@ -1617,6 +1679,10 @@ export const oscnSyllabusDomain: SyllabusDomain = {
             "Domain Name System (DNS)",
             "Dynamic Host Configuration Protocol (DHCP)",
             "Simple Mail Transfer Protocol (SMTP)",
+            "Ports and sockets",
+            "Flow control",
+            "FTP",
+            "Network troubleshooting commands",
           ],
           learningResources: [],
         },
@@ -1737,6 +1803,10 @@ export const sdSyllabusDomain: SyllabusDomain = {
             "Liskov Substitution Principle (LSP)",
             "Interface Segregation Principle (ISP)",
             "Dependency Inversion Principle (DIP)",
+            "Functional and non-functional requirements",
+            "Modularity",
+            "Cohesion and coupling",
+            "Association, aggregation, composition",
           ],
           learningResources: [
             {
@@ -1822,6 +1892,12 @@ export const sdSyllabusDomain: SyllabusDomain = {
           subtopics: [
             "Parking lot system design (classes, relationships)",
             "Elevator system design (states, requests)",
+            "Interface design",
+            "Reusable components",
+            "Code reusability and maintainability",
+            "Basic refactoring",
+            "Library management",
+            "Vending machine",
           ],
           learningResources: [],
         },
@@ -1849,6 +1925,12 @@ export const sdSyllabusDomain: SyllabusDomain = {
             "Load balancing algorithms",
             "Caching layers",
             "Content Delivery Network (CDN)",
+            "Layered architecture",
+            "Monolithic and microservices architecture",
+            "Event-driven architecture",
+            "REST API design",
+            "HTTP methods and status codes",
+            "Synchronous and asynchronous communication",
           ],
           learningResources: [
             {
@@ -1917,6 +1999,15 @@ export const sdSyllabusDomain: SyllabusDomain = {
           subtopics: [
             "URL shortener system design",
             "Rate limiter design (token bucket, leaky bucket)",
+            "Capacity estimation fundamentals",
+            "Fault tolerance",
+            "Redundancy",
+            "Retries and timeouts",
+            "Circuit breakers",
+            "Rate limiting",
+            "Logging",
+            "Monitoring and observability",
+            "Authentication and authorization",
           ],
           learningResources: [],
         },
@@ -1939,6 +2030,27 @@ export const sdSyllabusDomain: SyllabusDomain = {
             "Scaling existing systems",
           ],
           learningResources: [],
+        },
+        {
+          id: "sd-hr-t5-4",
+          name: "System design case studies (URL Shortener, Chat Application, E-commerce Platform, Notification System)",
+          subtopics: [
+            "URL Shortener",
+            "Chat Application",
+            "E-commerce Platform",
+            "Notification System",
+          ],
+          learningResources: [
+            {
+              id: "res-sd-4-2",
+              title: "System Design Primer (GitHub)",
+              website: "GitHub",
+              url: "https://github.com/donnemartin/system-design-primer",
+              description: "HLD concepts and solved case studies",
+              type: "Article",
+              difficulty: "Intermediate",
+            },
+          ],
         },
       ],
     },
@@ -2033,6 +2145,14 @@ export const aiSyllabusDomain: SyllabusDomain = {
             "Missing value handling",
             "Feature selection",
             "Feature scaling and encoding",
+            "Decision trees",
+            "Random forests",
+            "Support vector machines",
+            "K-nearest neighbours",
+            "Train-test split",
+            "Cross-validation",
+            "Overfitting and underfitting",
+            "Bias-variance trade-off",
           ],
           learningResources: [
             {
@@ -2125,6 +2245,41 @@ export const aiSyllabusDomain: SyllabusDomain = {
           ],
           learningResources: [],
         },
+        {
+          id: "ai-hr-t3-3",
+          name: "Model training, evaluation and deep learning",
+          subtopics: [
+            "Gradient descent",
+            "Loss functions",
+            "Regularization (L1, L2)",
+            "Model evaluation metrics (accuracy, precision, recall, F1-score, confusion matrix, MAE, MSE, RMSE)",
+            "Class imbalance",
+            "ROC-AUC",
+            "Forward propagation",
+            "Optimizers (SGD, Adam)",
+            "Dropout",
+          ],
+          learningResources: [
+            {
+              id: "res-ai-3-3",
+              title: "TensorFlow Guide",
+              website: "TensorFlow",
+              url: "https://www.tensorflow.org/guide",
+              description: "TensorFlow fundamentals",
+              type: "Article",
+              difficulty: "Intermediate",
+            },
+            {
+              id: "res-ai-3-4",
+              title: "PyTorch Tutorials",
+              website: "PyTorch",
+              url: "https://pytorch.org/tutorials/",
+              description: "PyTorch tutorials",
+              type: "Article",
+              difficulty: "Intermediate",
+            },
+          ],
+        },
       ],
     },
     {
@@ -2140,6 +2295,13 @@ export const aiSyllabusDomain: SyllabusDomain = {
             "Self-attention and multi-head attention",
             "Positional encoding",
             "BERT and masked language modeling",
+            "Generative models (GANs, VAEs and diffusion models)",
+            "Natural language processing fundamentals",
+            "Encoder and decoder architectures",
+            "Causal masking",
+            "Temperature and decoding",
+            "LLM APIs",
+            "Context management and structured outputs",
           ],
           learningResources: [
             {
@@ -2235,6 +2397,36 @@ export const aiSyllabusDomain: SyllabusDomain = {
           ],
           learningResources: [],
         },
+        {
+          id: "ai-hr-t5-4",
+          name: "RAG, AI agents and responsible AI",
+          subtopics: [
+            "Semantic search and retrieval",
+            "Similarity measures",
+            "Retrieval and response evaluation",
+            "Hallucination and grounding",
+            "Prompt chaining",
+            "Task decomposition",
+            "Responsible AI",
+            "Bias, privacy and security",
+            "Model evaluation and fine-tuning",
+            "LoRA",
+            "Quantization",
+            "AI agent architecture",
+            "Agent workflows",
+          ],
+          learningResources: [
+            {
+              id: "res-ai-5-3",
+              title: "LangChain – RAG tutorial",
+              website: "LangChain",
+              url: "https://python.langchain.com/docs/tutorials/rag/",
+              description: "Building a RAG application",
+              type: "Interactive Tutorial",
+              difficulty: "Intermediate",
+            },
+          ],
+        },
       ],
     },
     {
@@ -2317,6 +2509,9 @@ export const dbmsSyllabusDomain: SyllabusDomain = {
             "Entity-Relationship (ER) model",
             "Entities, attributes, relationships",
             "ER diagram notation",
+            "Rows and attributes",
+            "Schema and instances",
+            "Relational algebra fundamentals",
           ],
           learningResources: [
             {
@@ -2338,6 +2533,8 @@ export const dbmsSyllabusDomain: SyllabusDomain = {
             "Primary key, foreign key, candidate key",
             "Entity integrity and referential integrity",
             "Constraints (NOT NULL, UNIQUE, CHECK, DEFAULT)",
+            "Composite keys",
+            "Data types",
           ],
           learningResources: [],
         },
@@ -2356,6 +2553,12 @@ export const dbmsSyllabusDomain: SyllabusDomain = {
             "WHERE clause filtering",
             "ORDER BY sorting",
             "DISTINCT for unique values",
+            "DDL, DML, DQL commands (CREATE, ALTER, DROP, INSERT, UPDATE, DELETE)",
+            "Aggregate functions (COUNT, SUM, AVG, MIN, MAX)",
+            "NULL handling",
+            "CASE statements",
+            "String and date functions",
+            "Filtering operators",
           ],
           learningResources: [
             {
@@ -2409,6 +2612,9 @@ export const dbmsSyllabusDomain: SyllabusDomain = {
             "HAVING clause for grouped filtering",
             "Window functions (ROW_NUMBER, RANK, DENSE_RANK)",
             "Common Table Expressions (CTEs)",
+            "UNION and UNION ALL",
+            "Business-oriented SQL queries",
+            "Window functions (LAG, LEAD)",
           ],
           learningResources: [
             {
@@ -2438,6 +2644,7 @@ export const dbmsSyllabusDomain: SyllabusDomain = {
             "Third Normal Form (3NF)",
             "Boyce-Codd Normal Form (BCNF)",
             "Functional dependencies",
+            "Database anomalies",
           ],
           learningResources: [],
         },
@@ -2465,6 +2672,7 @@ export const dbmsSyllabusDomain: SyllabusDomain = {
             "Atomicity, Consistency, Isolation, Durability",
             "Isolation levels (Read Uncommitted, Read Committed, Repeatable Read, Serializable)",
             "Dirty reads, non-repeatable reads, phantom reads",
+            "Transaction states",
           ],
           learningResources: [
             {
@@ -2504,6 +2712,7 @@ export const dbmsSyllabusDomain: SyllabusDomain = {
             "Clustered vs non-clustered indexes",
             "B-tree and B+ tree internals",
             "Hash indexes",
+            "Index trade-offs",
           ],
           learningResources: [
             {
@@ -2612,6 +2821,9 @@ export const devopsSyllabusDomain: SyllabusDomain = {
             "File permissions (chmod, chown, umask)",
             "Process management (ps, top, kill, background jobs)",
             "Package management (apt, yum, dnf)",
+            "Command-line operations",
+            "User and group management",
+            "Conditions and loops",
           ],
           learningResources: [
             {
@@ -2683,6 +2895,10 @@ export const devopsSyllabusDomain: SyllabusDomain = {
             "GitHub Actions workflows",
             "Jenkins pipelines",
             "Build, test, deploy automation",
+            "Agile and DevOps basics",
+            "Build automation",
+            "Maven fundamentals",
+            "Pipeline stages",
           ],
           learningResources: [],
         },
@@ -2701,6 +2917,8 @@ export const devopsSyllabusDomain: SyllabusDomain = {
             "Writing Dockerfiles",
             "Docker Compose for multi-container apps",
             "Docker volumes and networking",
+            "ConfigMaps",
+            "Secrets",
           ],
           learningResources: [
             {
@@ -2749,6 +2967,8 @@ export const devopsSyllabusDomain: SyllabusDomain = {
             "IaaS, PaaS, SaaS comparison",
             "Public, private, hybrid cloud models",
             "Multi-cloud strategies",
+            "Cloud infrastructure fundamentals",
+            "Compute, storage and networking services",
           ],
           learningResources: [
             {
@@ -2816,6 +3036,10 @@ export const devopsSyllabusDomain: SyllabusDomain = {
             "Auto-scaling groups",
             "High availability design",
             "Multi-AZ deployment",
+            "Cloud deployment models",
+            "Cloud networking and storage",
+            "DevSecOps fundamentals",
+            "Vulnerability scanning",
           ],
           learningResources: [],
         },
@@ -2876,6 +3100,7 @@ export const devopsSyllabusDomain: SyllabusDomain = {
             "Grafana dashboards",
             "AWS CloudWatch",
             "Logging and alerting",
+            "Ansible",
           ],
           learningResources: [
             {
