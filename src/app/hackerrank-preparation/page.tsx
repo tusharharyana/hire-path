@@ -141,7 +141,14 @@ export default function HackerRankPreparationPage() {
         {/* domain cards */}
         <div className="mb-4 flex items-end justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold tracking-tight">Domains</h2>
+            <a
+              href="https://tally.so/r/0Vxz8A"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-lg font-semibold tracking-tight text-blue-600 hover:text-blue-700 hover:underline transition-colors"
+            >
+              Access Practice Materials & Notes →
+            </a>            <h2 className="text-lg font-semibold tracking-tight">Domains</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               Pick a domain to begin. Topics are arranged from basic to advanced.
             </p>
