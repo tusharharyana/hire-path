@@ -37,7 +37,7 @@ export default function DomainsPage() {
     <main className="flex-1 min-h-0">
       <div className="page-container">
         <PageHeader
-          title="Explore domains"
+          title="Explore domain"
           description={
             <>
               These domains cover the topics commonly asked by companies during campus placement drives. The topics have been compiled based on feedback and experiences shared by students.
